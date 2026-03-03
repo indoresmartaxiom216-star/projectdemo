@@ -49,7 +49,7 @@ substitutions:
   # Cloud Run Region
   _REGION: us-east4
   _REPO_REGION: us
-  _SERVICE_NAME: dev-qubisense-website-FE
+  _SERVICE_NAME: dev-qubisense-website-fe
   _REPOSITORY: dev-repo
   _MEMORY: 512Mi
   _CPU: "1"
