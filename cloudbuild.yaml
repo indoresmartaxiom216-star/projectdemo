@@ -3,7 +3,7 @@
 # --------------------------------------------
 
 steps:
-  # 1️⃣ Build Docker Image
+  #Build Docker Image
   - name: gcr.io/cloud-builders/docker
     id: Build
     args:
@@ -12,14 +12,14 @@ steps:
       - ${_REPO_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE_NAME}:latest
       - .
 
-  # 2️⃣ Push Image
+  #Push Image
   - name: gcr.io/cloud-builders/docker
     id: Push
     args:
       - push
       - ${_REPO_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE_NAME}:latest
 
-  # 3️⃣ Deploy to Cloud Run
+  #Deploy to Cloud Run
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk
     id: Deploy
     entrypoint: gcloud
@@ -48,10 +48,7 @@ images:
 substitutions:
   # Cloud Run Region
   _REGION: us-east4
-
-  # Artifact Registry Region (can be different)
   _REPO_REGION: us
-
   _SERVICE_NAME: dev-qubisense-website-FE
   _REPOSITORY: dev-repo
   _MEMORY: 512Mi
