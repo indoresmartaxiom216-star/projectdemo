@@ -12,7 +12,7 @@ COPY . .
 RUN npm run build
 
 # -------------------------
-# Stage 2: Serve Static Files
+# Stage 2: Serve Static
 # -------------------------
 FROM node:20-alpine
 
@@ -20,8 +20,9 @@ WORKDIR /app
 
 RUN npm install -g serve
 
-COPY --from=builder /app/dist/qubisense-app/browser ./app
+# Copy ONLY browser folder correctly
+COPY --from=builder /app/dist/qubisense-app/browser /app
 
 EXPOSE 8080
 
-CMD ["serve", "-s", "app", "-l", "8080"]
+CMD ["serve", "-s", ".", "-l", "8080"]
