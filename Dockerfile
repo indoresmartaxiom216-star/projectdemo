@@ -15,24 +15,40 @@ COPY . .
 # Build Angular SSR
 RUN npm run build
 
-# -------------------------
-# Stage 2: Production
-# -------------------------
 FROM node:20-alpine
 
 WORKDIR /app
 
-ENV NODE_ENV=production
+# Install lightweight static server
+RUN npm install -g serve
 
-# Copy only required files
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/package*.json ./
+# Copy built files
+COPY dist/qubisense-app/browser ./app
 
-# Install only production deps
-RUN npm ci --omit=dev
-
-# Cloud Run requires PORT
-ENV PORT=8080
 EXPOSE 8080
 
-CMD ["node", "dist/qubisense-app/server/server.mjs"]
+CMD ["serve", "-s", "app", "-l", "8080"]
+
+
+
+# -------------------------
+# Stage 2: Production
+# -------------------------
+# FROM node:20-alpine
+
+# WORKDIR /app
+
+# ENV NODE_ENV=production
+
+# # Copy only required files
+# COPY --from=builder /app/dist ./dist
+# COPY --from=builder /app/package*.json ./
+
+# # Install only production deps
+# RUN npm ci --omit=dev
+
+# # Cloud Run requires PORT
+# ENV PORT=8080
+# EXPOSE 8080
+
+# CMD ["node", "dist/qubisense-app/server/server.mjs"]
