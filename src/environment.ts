@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:5000'
+  apiUrl: 'https://dev-qubisense-website-be-852625625745.us-east4.run.app'
 };

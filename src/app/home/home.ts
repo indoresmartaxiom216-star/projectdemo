@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { environment } from '../../environment';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-home',
@@ -18,11 +19,15 @@ export class HomeComponent {
   selectedIndustry = 'logistics';
   conversationForm!: FormGroup;
   isSubmitted: boolean = false;
+  isSubmitting: boolean = false;
   //http: any;
 
   constructor(private fb: FormBuilder, private http: HttpClient) { }
 
   ngOnInit() {
+
+
+    console.log('HomeComponent initialized');
     this.conversationForm = this.fb.nonNullable.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       contact: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
@@ -35,13 +40,16 @@ export class HomeComponent {
   }
 
   onSubmit() {
+    if (this.isSubmitting) return;
     if (this.conversationForm.invalid) {
       this.conversationForm.markAllAsTouched();
       return;
     }
 
     const formData = this.conversationForm.value;
+    this.isSubmitting = true;
     this.http.post(`${environment.apiUrl}/send-mail`, formData)
+      .pipe(finalize(() => (this.isSubmitting = false)))
       .subscribe({
         next: (res: any) => {
           console.log('Mail Sent Successfully');

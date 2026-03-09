@@ -1078,7 +1078,6 @@
   align-self: flex-start;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.3);
     transform: translateY(-2px);
   }
 }
@@ -1857,6 +1856,25 @@
     transition: background-color 0.2s ease, transform 0.2s ease;
   }
   
+  .conversation-btn.is-loading {
+    gap: 10px;
+  }
+
+  .conversation-btn__spinner {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: rgba(255, 255, 255, 1);
+    animation: conversationBtnSpin 0.8s linear infinite;
+  }
+
+  @keyframes conversationBtnSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   .conversation-btn:hover {
     background: var(--primary-blue);
     transform: translateY(-1px);
@@ -2476,6 +2494,10 @@
     padding: 5px 50px !important; 
     font-size: 10px !important;
   }
+  .industry-card-button-wrapper {
+    left: 35% !important;
+    
+}
 }
 
 @media (max-width: 460px) {

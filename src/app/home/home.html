@@ -3,11 +3,11 @@
   <div class="container-custom">
     <div class="utility-content">
       <div class="utility-left">
-        <span class="utility-item">English <span class="dropdown-icon">▼</span></span>
-        <span class="utility-item">Support</span>
+        <span class="utility-item" >English <span class="dropdown-icon"></span></span>
+        <span class="utility-item"  (click)="scrollToContact()">Support</span>
       </div>
       <div class="utility-right">
-        <span class="utility-item">Blog</span>
+        <!-- <span class="utility-item" >Blog</span> -->
       </div>
     </div>
   </div>
@@ -127,7 +127,7 @@
 </section>
 
 <!-- Results Section -->
-<section class="results-section" data-testid="results-section" id="about-us">
+<section class="results-section" data-testid="results-section" >
   <div class="container-custom">
     <div class="row">
       <div class="col-lg-5 col-md-12">
@@ -233,7 +233,7 @@
 </section>
 
 <!-- Intelligence Section -->
-<section class="intelligence-section" data-testid="intelligence-section">
+<section class="intelligence-section" data-testid="intelligence-section" id="about-us">
   <div class="container-custom"
     style="background: linear-gradient(180deg, #4A9FD8 0%, #003D82 100%); border-radius: 40px; ">
     <div class="row align-items-center p-5 responsive-padding">
@@ -960,30 +960,8 @@
             operational control, this is the right place to start.
           </p>
 
-          <div class="conversation-social" aria-label="Social links">
-            <!-- <a
-              class="conversation-social-link"
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7.75 2C4.57 2 2 4.57 2 7.75v8.5C2 19.43 4.57 22 7.75 22h8.5C19.43 22 22 19.43 22 16.25v-8.5C22 4.57 19.43 2 16.25 2h-8.5zm0 2h8.5C18.22 4 20 5.78 20 7.75v8.5c0 1.97-1.78 3.75-3.75 3.75h-8.5C5.78 20 4 18.22 4 16.25v-8.5C4 5.78 5.78 4 7.75 4zm8.75 1.5a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
-              </svg>
-            </a>
-
-            <a
-              class="conversation-social-link"
-              href="https://dribbble.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Dribbble"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2a10 10 0 1010 10A10.011 10.011 0 0012 2zm7.93 9.29a15.76 15.76 0 00-6.07-.11c-.13-.31-.27-.62-.42-.93a16.14 16.14 0 005.43-4.2 7.96 7.96 0 011.06 5.24zM17.6 5.1a14.13 14.13 0 01-4.73 3.7A38.7 38.7 0 0010.31 4a7.93 7.93 0 017.29 1.1zM8.65 4.62A36.56 36.56 0 0111.2 9.3a14.97 14.97 0 01-6.36.86 7.98 7.98 0 013.81-5.54zM4.07 12c0-.1 0-.21.01-.31a17 17 0 007.99-1.27c.18.36.34.72.5 1.08a11.98 11.98 0 00-6.35 5.84A7.95 7.95 0 014.07 12zm3.3 6.64a10 10 0 015.74-5.24 26.88 26.88 0 011.63 6.11A7.96 7.96 0 017.37 18.64zM16.59 19.2a28.92 28.92 0 00-1.45-5.53 13.7 13.7 0 015.5.2 7.98 7.98 0 01-4.05 5.33z"/>
-              </svg>
-            </a> -->
+          <!-- <div class="conversation-social" aria-label="Social links">
+            
 
             <a class="conversation-social-link" href="https://www.linkedin.com/company/smartaxiom" target="_blank"
               rel="noopener noreferrer" aria-label="LinkedIn">
@@ -1000,17 +978,17 @@
                   d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
               </svg>
             </a>
-          </div>
+          </div> -->
 
-          <div class="conversation-social-meta" aria-label="Legal links">
-            <span class="conversation-social-meta-item">© 2026 Brand, Inc.</span>
+          <!-- <div class="conversation-social-meta" aria-label="Legal links">
+            <span class="conversation-social-meta-item">© 2026 QubiSense, Inc.</span>
             <span class="conversation-social-meta-dot" aria-hidden="true">•</span>
             <a class="conversation-social-meta-link" href="#" aria-label="Privacy">Privacy</a>
             <span class="conversation-social-meta-dot" aria-hidden="true">•</span>
             <a class="conversation-social-meta-link" href="#" aria-label="Terms">Terms</a>
             <span class="conversation-social-meta-dot" aria-hidden="true">•</span>
             <a class="conversation-social-meta-link" href="#" aria-label="Sitemap">Sitemap</a>
-          </div>
+          </div> -->
         </div>
 
         <div class="col-lg-6 col-md-12">
@@ -1070,8 +1048,16 @@
               </small>
             </div>
 
-            <button class="conversation-btn" type="submit" data-testid="conversation-btn">
-              Start the Conversation
+            <button
+              class="conversation-btn"
+              type="submit"
+              data-testid="conversation-btn"
+              [disabled]="isSubmitting"
+              [class.is-loading]="isSubmitting"
+              [attr.aria-busy]="isSubmitting"
+            >
+              <span *ngIf="isSubmitting" class="conversation-btn__spinner" aria-hidden="true"></span>
+              <span>Start the Conversation</span>
             </button>
           </form>
           <div *ngIf="isSubmitted" class=" thank-you-box">
@@ -1130,14 +1116,14 @@
             <!-- <li><a href="#" class="footer-link">Blog</a></li>
             <li><a href="#" class="footer-link">Help Center</a></li>
             <li><a href="#" class="footer-link">Webinars & Events</a></li> -->
-            <li><a href="#" class="footer-link">Case Studies</a></li>
+            <li><a href="#Predict-operation" class="footer-link">Case Studies</a></li>
           </ul>
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-6">
           <h4 class="footer-heading">Support & Contact</h4>
           <ul class="footer-list">
-            <li><a href="#" class="footer-link">Contact Us</a></li>
+            <li><a  (click)="scrollToContact()" class="footer-link" style="cursor: pointer;">Contact Us</a></li>
             <!-- <li><a href="#" class="footer-link">Technical Support</a></li>
             <li><a href="#" class="footer-link">Feedback</a></li>
             <li><a href="#" class="footer-link">Community Forum</a></li> -->
@@ -1148,7 +1134,7 @@
           <h4 class="footer-heading">Connect</h4>
           <ul class="footer-list">
 
-            <li><a href="https://www.linkedin.com/company/smartaxiom" class="footer-link">
+            <li><a href="https://www.linkedin.com/company/qubisense/" class="footer-link">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
                   <path
                     d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z" />
@@ -1162,7 +1148,7 @@
 
     <div class="footer-bottom">
       <div class="footer-copyright">
-        ©2023 NIMBUS - All rights reserved.
+        ©2026 QubiSense - All rights reserved.
       </div>
       <div class="footer-legal">
         <a href="#" class="footer-legal-link">Term of use</a>
