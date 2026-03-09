@@ -42,7 +42,7 @@
 <section class="hero-section" data-testid="hero-section">
   <div class="container-custom">
     <div class="row align-items-center">
-      <div class="col-lg-8 col-md-12">
+      <div class="col-lg-8 col-md-12" data-aos="zoom-out-right">
         <div class="hero-content">
           <!-- Badge -->
           <div class="badge-pill" data-testid="hero-badge">
@@ -82,7 +82,10 @@
         </div>
       </div>
 
-      <div class="col-lg-4 col-md-12">
+      <div class="col-lg-4 col-md-12" data-aos="fade-left"
+      data-aos-anchor="#example-anchor"
+      data-aos-offset="500"
+      data-aos-duration="1000">
         <!-- Illustration Placeholder -->
         <div class="hero-illustration-placeholder" data-testid="hero-illustration">
           <div class="placeholder-content">
@@ -101,7 +104,7 @@
 <section class="operations-section" data-testid="operations-section">
   <div class="container-custom">
     <div class="row align-items-center">
-      <div class="col-lg-6 col-md-12">
+      <div class="col-lg-6 col-md-12" data-aos="fade-up-right">
         <!-- Illustration Placeholder -->
         <div class="operations-illustration-placeholder" data-testid="operations-illustration">
           <div class="placeholder-content">
@@ -158,7 +161,7 @@
 
         <!-- 2x2 Grid -->
         <div class="results-grid">
-          <div class="result-card card-blue" data-testid="result-card-1">
+          <div class="result-card card-blue" data-testid="result-card-1" data-aos="flip-right">
             <div class="card-icon">
               <img src="../assets/a.png" alt="" width="50">
               <!-- <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
@@ -169,7 +172,7 @@
             <p class="card-text">Teams are reacting<br>instead of anticipating</p>
           </div>
 
-          <div class="result-card card-white" data-testid="result-card-2">
+          <div class="result-card card-white" data-testid="result-card-2" data-aos="flip-left">
             <div class="card-icon">
               <img src="../assets/c.png" alt="" width="50">
               <!-- <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
@@ -179,7 +182,7 @@
             <p class="card-text">Compliance issues<br>discovered too late.</p>
           </div>
 
-          <div class="result-card card-white" data-testid="result-card-3">
+          <div class="result-card card-white" data-testid="result-card-3" data-aos="flip-up">
             <div class="card-icon">
               <img src="../assets/b.png" alt="" width="50">
               <!-- <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
@@ -190,7 +193,7 @@
             <p class="card-text">Losses that could have<br>been prevented</p>
           </div>
 
-          <div class="result-card card-blue" data-testid="result-card-4">
+          <div class="result-card card-blue" data-testid="result-card-4" data-aos="flip-down">
             <div class="card-icon">
               <img src="../assets/b.png" alt="" width="50">
               <!-- <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
@@ -233,7 +236,7 @@
 </section>
 
 <!-- Intelligence Section -->
-<section class="intelligence-section" data-testid="intelligence-section" id="about-us">
+<section class="intelligence-section" data-testid="intelligence-section" id="about-us" data-aos="zoom-in-up">
   <div class="container-custom"
     style="background: linear-gradient(180deg, #4A9FD8 0%, #003D82 100%); border-radius: 40px; ">
     <div class="row align-items-center p-5 responsive-padding">
@@ -431,7 +434,7 @@
           efficiency are critical
         </p>
       </div>
-      <div class="col-lg-5" style="display: flex; align-items: center; justify-content: center;">
+      <div class="col-lg-5" style="display: flex; align-items: center; justify-content: center;" data-aos="zoom-in-down">
         <div class="two-main-img ">
           <img src="../assets/magnifier.png" alt="Industries" width="500">
         </div>
@@ -514,7 +517,7 @@
     <!-- Industry Use Cases -->
     <div class="industry-cases">
       <div class="row">
-        <div class="col-lg-6 col-md-12">
+        <div class="col-lg-6 col-md-12" data-aos="fade-up-right">
           <div class="industry-card" data-testid="cold-chain-card">
             <div class="industry-card-icon">
               <img src="../assets/d.png" width="50" alt="">
@@ -536,7 +539,7 @@
 
         </div>
 
-        <div class="col-lg-6 col-md-12">
+        <div class="col-lg-6 col-md-12" data-aos="fade-up-left">
           <div class="industry-card" data-testid="fleet-card">
             <div class="industry-card-icon">
               <img src="../assets/d.png" width="50" alt="">
@@ -726,7 +729,7 @@
 </section>
 
 <!-- decision latency -->
-<section class="intelligence-section mb-5" data-testid="intelligence-section">
+<section class="intelligence-section mb-5" data-testid="intelligence-section" data-aos="zoom-in-up">
   <div class="container-custom"
     style="background: linear-gradient(90deg,  #003D82 50%,#4175A6 100%); border-radius: 30px;">
     <div class="row ">
@@ -837,7 +840,7 @@
           </button>
         </div>
 
-        <div class="operational-reality-visual justify-content-center" aria-hidden="true">
+        <div class="operational-reality-visual justify-content-center" aria-hidden="true" data-aos="zoom-in-down">
           <img src="../assets/f.png" alt="" width="300px">
 
         </div>
@@ -991,7 +994,7 @@
           </div> -->
         </div>
 
-        <div class="col-lg-6 col-md-12">
+        <div class="col-lg-6 col-md-12" data-aos="fade-left">
           <form class="conversation-form" data-testid="conversation-form" [formGroup]="conversationForm"
             (ngSubmit)="onSubmit()" novalidate *ngIf="!isSubmitted">
             <div class="conversation-field-wrap">
