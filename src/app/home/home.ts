@@ -15,6 +15,7 @@ export class HomeComponent {
   showBackToTop = false;
   openFaqId: string | null = 'problems';
   showIndustrySection = false;
+  isMobileMenuOpen = false;
 
   selectedIndustry = 'logistics';
   conversationForm!: FormGroup;
@@ -403,6 +404,21 @@ Reduced verbal repetition and miscommunication during transfer `,
   scrollToContact(): void {
     const contactSection = document.getElementById('contact-us');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  toggleMobileMenu(): void {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  closeMobileMenu(): void {
+    this.isMobileMenuOpen = false;
+  }
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (window.innerWidth >= 1000 && this.isMobileMenuOpen) {
+      this.isMobileMenuOpen = false;
+    }
   }
 
 
