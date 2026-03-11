@@ -15,7 +15,7 @@
   </div>
 
   <!-- Navigation Bar -->
-  <nav class="navbar  mt-2 ms-5 me-5">
+  <nav class="navbar mt-2 ms-lg-5 me-lg-5">
     <div class="container-custom p-2" style="border-bottom: 1px solid var(--border-gray);">
       <div class="navbar-content mb-3">
         <div class="navbar-brand ">
@@ -68,9 +68,9 @@
 </header>
 <!-- <div class="divider ms-5 me-5" style="border-bottom: 1px solid var(--border-gray);"></div> -->
 <!-- Hero Section -->
-<section class="hero-section " data-testid="hero-section" style="min-height: 70vh;">
-  <div class="container-custom d-flex justify-content-center mt-2" >
-    <div class="row align-items-center" style="max-width: 925px;">
+<section class="hero-section" data-testid="hero-section">
+  <div class="container-custom hero-container">
+    <div class="row align-items-center hero-inner">
       <div class="col-lg-12 col-md-12 mt-4" data-aos="zoom-out-right">
         <div class="hero-content text-center">
           <!-- Badge -->
@@ -125,11 +125,13 @@
   </div>
 </section>
 <!-- hero section half image -->
-    <div class="row half-image" style="margin-top: -150px;">
-      <div class="col-lg-12 col-md-12 d-flex justify-content-center align-items-center">            
-        <img class="hero-half-image" src="../assets/P.png" alt="Gear Warning">      
-      </div>
+<div class="container-custom hero-media">
+  <div class="row">
+    <div class="col-lg-12 col-md-12 d-flex justify-content-center align-items-center">
+      <img class="hero-half-image" src="../assets/P.png" alt="Gear Warning">
     </div>
+  </div>
+</div>
 
 
 <!-- Why Large Operations Section -->
@@ -401,7 +403,7 @@
   background: linear-gradient(90deg, #497cb1 0%, #1a3979 100%); border-radius: 40px; padding: 0 0px !important;">
     <div class="row align-items-center">
       <div class="col-lg-6 col-md-12 ">
-        <h2 class="architecture-heading ms-5">
+        <h2 class="architecture-heading ms-lg-5">
           Why This<br>
           Architecture Matters
         </h2>
