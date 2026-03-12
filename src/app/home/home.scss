@@ -717,7 +717,7 @@
 
   .intelligence-description {
     max-width: 62ch;
-    text-align: left;
+    text-align: justify;
     margin-bottom: 14px;
   }
 
@@ -732,6 +732,36 @@
     display: flex;
     align-items: stretch;
     justify-content: stretch;
+  }
+
+  // This section uses a generic "illustration placeholder" class elsewhere that
+  // adds padding/margins. Here we want the image to be full-bleed (no side gaps).
+  .intelligence-illustration-placeholder {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    min-height: 100% !important;
+    border-radius: 0 !important;
+    background: none !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+  }
+
+  .intelligence-illustration-placeholder .placeholder-content,
+  .intelligence-illustration-placeholder .server-stack {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    flex: 1 1 auto;
+  }
+
+  .intelligence-illustration-placeholder img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
   }
 
   .intelligence-card__media,
@@ -936,7 +966,7 @@
   line-height: 1.7;
   color: white;
   margin-bottom: 24px;
-  text-align: left;
+  text-align: justify;
 }
 
 .edge-details-text-full {
@@ -948,7 +978,7 @@
     line-height: 1.8;
     color: white;
     // max-width: 1100px;
-    text-align: left;
+    text-align: justify;
     margin: 0;
   }
 }
@@ -996,6 +1026,7 @@
   line-height: 1.7;
   color: rgba(187, 187, 187, 0.95);
   margin: 0;
+  text-align: justify;
 }
 
 .architecture-illustration-placeholder {
@@ -1073,6 +1104,7 @@
   color: var(--text-gray);
   max-width: 900px;
   margin-bottom: 20px;
+  text-align: justify;
 }
 
 .industry-badges {
@@ -1164,6 +1196,7 @@
   font-size: 20px;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.95);
+  text-align: justify;
   margin: 0;
 }
 .industry-card-button-wrapper {
@@ -1228,6 +1261,7 @@
   color: rgba(120, 120, 120, 0.95);
   // margin: 0 auto;
   // max-width: 900px;
+  text-align: justify;
 }
 
 .predictive-subtitle {
@@ -1241,6 +1275,7 @@
   font-size: 20px;
   line-height: 1.8;
   color: rgba(120, 120, 120, 0.95);
+  text-align: justify;
   // margin: 0 0 22px;
   // max-width: 980px;
 }
@@ -1283,6 +1318,7 @@
   line-height: 1.8;
   color: rgba(120, 120, 120, 0.95);
   margin: 26px 0 18px;
+  text-align: justify;
 }
 
 .predictive-cta {
@@ -1329,6 +1365,7 @@
   line-height: 1.7;
   color: rgba(40, 40, 40, 0.78);
   margin: 0;
+  text-align: justify;
 }
 
 .outcomes-card-text--tight {
@@ -1488,6 +1525,7 @@
   line-height: 1.7;
   color: white;
   margin-bottom: 16px;
+  text-align: justify;
 }
 
 /* ========================================
@@ -1643,7 +1681,7 @@
   line-height: 1.7;
   color: white;
   margin-bottom: 32px;
-  // text-align: justify;
+  text-align: justify;
 }
 
 .decision-scale-grid {
@@ -1658,7 +1696,7 @@
   line-height: 1.7;
   color: white;
   margin: 0 0 4px;
-  // text-align: justify;
+  text-align: justify;
 }
 
 .decision-scale-right {
@@ -1885,6 +1923,7 @@
   color: white;
   margin: 0 0 22px;
   max-width: 52ch;
+  text-align: justify;
 }
 
 .purpose-right {
@@ -2030,6 +2069,7 @@
     line-height: 1.8;
     color: var(--text-gray);
     max-width: 52ch;
+    text-align: justify;
   }
 /* ========================================
    CONVERSATION SECTION (BELOW FAQ)
@@ -2058,6 +2098,7 @@
     line-height: 1.8;
     color: var(--text-gray);
     max-width: 52ch;
+    text-align: justify;
   }
   
   .conversation-social {
