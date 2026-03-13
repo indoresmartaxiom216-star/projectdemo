@@ -21,15 +21,16 @@
         <div class="navbar-brand ">
           <div class="logo-icon">
 
-            <img src="assets/qbsense-logo.png" alt="QubiSense Logo" width="200" height="40">
+            <img src="assets/logo-QB.png" alt="QubiSense Logo" width="200" height="40">
           </div>
           <div class="navbar-center">
             <a href="" class="nav-link">Technology</a>
             <a href="" class="nav-link">Products</a>
             <a href="#Predict-operation" class="nav-link">Industries</a>
+            <a  class="nav-link" (click)="scrollToPartners()">Partners</a>
             <a href="" class="nav-link">Blog</a>
             <a href="#about-us" class="nav-link">About</a>
-            <a  (click)="scrollToContact()" class="nav-link">Contact</a>
+            <a (click)="scrollToContact()" class="nav-link">Contact</a>
           </div>
 
         </div>
@@ -59,9 +60,10 @@
         <a href="" class="nav-link" >Technology</a>
         <a href="" class="nav-link" >Products</a>
         <a href="#Predict-operation" class="nav-link" >Industries</a>
+        <a  class="nav-link" (click)="scrollToPartners()">Partners</a>
         <a href="" class="nav-link" >Blog</a>
         <a href="#about-us" class="nav-link" >About</a>
-        <a  class="nav-link" (click)="closeMobileMenu()">Contact</a>
+        <a class="nav-link" (click)="scrollToContact()">Contact</a>
       </div>
     </div>
   </nav>
@@ -928,6 +930,31 @@
   </div>
 </section>
 
+<!-- partners section -->
+<section class="partners-section" data-testid="partners-section" id="partners-section">
+  <div class="container-custom">
+    <div class="partners-inner">
+      <div class="partners-layout">
+        <div class="partners-copy">
+          <h2 class="partners-heading">
+            Our Business Partners
+          </h2>
+
+          <p class="partners-text">
+            We work with trusted partners to deliver reliable deployments and better outcomes across complex operations.
+          </p>
+        </div>
+
+        <ul class="partners-logos" role="list" aria-label="Business partners">
+          <li class="partner-logo" role="listitem" *ngFor="let partner of partners; trackBy: trackByPartnerName">
+            <img class="partner-logo__img" [src]="partner.src" [alt]="partner.name" loading="lazy" decoding="async" />
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ Section -->
 <section class="faq-section" data-testid="faq-section">
   <div class="container-custom">
@@ -1105,7 +1132,7 @@
         <div class="col-lg-3 col-md-6 col-sm-6">
           <div class="footer-brand">
             <div class="footer-logo">
-              <img src="assets/qbsense-logo.png" alt="QubiSense Logo" width="200" height="40">
+              <img src="assets/logo-QB.png" alt="QubiSense Logo" width="200" height="40">
             </div>
           </div>
         </div>
@@ -1113,9 +1140,10 @@
 
       <div class="row footer-links">
         <div class="col-lg-3 col-md-6 col-sm-6">
-          <h4 class="footer-heading">About Neuros</h4>
+          <h4 class="footer-heading">About QubiSense</h4>
           <ul class="footer-list">
             <li><a href="#" class="footer-link">Company Overview</a></li>
+            <li><a  (click)="scrollToPartners()" class="footer-link" style="cursor: pointer;">Partners</a></li>
             <!-- <li><a href="#" class="footer-link">Careers</a></li>
             <li><a href="#" class="footer-link">Press & Media</a></li>
             <li><a href="#" class="footer-link">Testimonials</a></li> -->
@@ -1123,12 +1151,12 @@
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-6">
-          <h4 class="footer-heading">Resources</h4>
+          <h4 class="footer-heading">Office Address</h4>
           <ul class="footer-list">
-            <!-- <li><a href="#" class="footer-link">Blog</a></li>
-            <li><a href="#" class="footer-link">Help Center</a></li>
-            <li><a href="#" class="footer-link">Webinars & Events</a></li> -->
-            <li><a href="#Predict-operation" class="footer-link">Case Studies</a></li>
+            <li><a href="https://www.google.com/maps/search/28+Geary+St,+STE+650+,+PMB+554,+San+Francisco+,+CA+94108+US/@37.784363,-122.4096922,16z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MDMxMC4wIKXMDSoASAFQAw%3D%3D" 
+              class="footer-link"> 🏢  28 Geary St, STE 650 , PMB 554,<br> San Feancisco , CA 94108 US </a></li>
+            <li><a href="" class="footer-link"> 📞 +1(775)250-1322</a></li>
+            <li><a href="" class="footer-link"> ✉️ info@qubisense.com</a></li>
           </ul>
         </div>
 

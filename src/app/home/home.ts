@@ -17,6 +17,14 @@ export class HomeComponent {
   showIndustrySection = false;
   isMobileMenuOpen = false;
 
+  readonly partners: Array<{ name: string; src: string }> = [
+    { name: 'Renesas', src: 'assets/renesas.jpg' },
+    { name: 'MPS', src: 'assets/mps.png' },
+    { name: 'Intas Pharmaceuticals', src: 'assets/intas.png' },
+    { name: 'Honeywell', src: 'assets/honeywell.svg' },
+    { name: 'Intel', src: 'assets/intel.png' },
+  ];
+
   selectedIndustry = 'logistics';
   conversationForm!: FormGroup;
   isSubmitted: boolean = false;
@@ -394,6 +402,10 @@ Reduced verbal repetition and miscommunication during transfer `,
     return item.id;
   }
 
+  trackByPartnerName(_index: number, item: { name: string }): string {
+    return item.name;
+  }
+
   scrollToTop(): void {
     window.scrollTo({
       top: 0,
@@ -404,6 +416,11 @@ Reduced verbal repetition and miscommunication during transfer `,
   scrollToContact(): void {
     const contactSection = document.getElementById('contact-us');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  scrollToPartners(): void {
+    const partnersSection = document.getElementById('partners-section');
+    partnersSection?.scrollIntoView({ behavior: 'smooth' });
   }
 
   toggleMobileMenu(): void {
