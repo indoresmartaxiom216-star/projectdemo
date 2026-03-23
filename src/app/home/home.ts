@@ -18,9 +18,11 @@ export class HomeComponent {
   isMobileMenuOpen = false;
 
   readonly partners: Array<{ name: string; src: string }> = [
-    { name: 'Renesas', src: 'assets/renesas.jpg' },
-    { name: 'MPS', src: 'assets/mps.png' },
     { name: 'Intas Pharmaceuticals', src: 'assets/intas.png' },
+    { name: 'MPS', src: 'assets/mps.png' },
+    { name: 'RingCentral', src: 'assets/ringcentral.png' },
+    { name: 'Zariot', src: 'assets/zariot.png' },
+    { name: 'Renesas', src: 'assets/renesas.jpg' },
     { name: 'Honeywell', src: 'assets/honeywell.svg' },
     { name: 'Intel', src: 'assets/intel.png' },
   ];
@@ -280,37 +282,6 @@ Reduced verbal repetition and miscommunication during transfer `,
     }
 
   };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
