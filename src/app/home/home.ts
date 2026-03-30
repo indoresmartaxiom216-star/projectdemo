@@ -32,11 +32,15 @@ export class HomeComponent {
   isSubmitted: boolean = false;
   isSubmitting: boolean = false;
   //http: any;
+  fullText: string = `Our Business Partners`;
+  displayedText: string = '';
+  index: number = 0;
+  speed: number = 150;
 
   constructor(private fb: FormBuilder, private http: HttpClient) { }
 
   ngOnInit() {
-
+    this.typeWriter();
 
     console.log('HomeComponent initialized');
     this.conversationForm = this.fb.nonNullable.group({
@@ -48,6 +52,17 @@ export class HomeComponent {
   }
   get f() {
     return this.conversationForm.controls;
+  }
+
+  typeWriter() {
+    if (this.index < this.fullText.length) {
+      this.displayedText += this.fullText.charAt(this.index);
+      this.index++;
+  
+      setTimeout(() => {
+        this.typeWriter();
+      }, this.speed);
+    }
   }
 
   onSubmit() {
@@ -392,6 +407,17 @@ Reduced verbal repetition and miscommunication during transfer `,
   scrollToPartners(): void {
     const partnersSection = document.getElementById('partners-section');
     partnersSection?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  scrollToAbout(): void {
+    const aboutSection = document.getElementById('about-us');
+    aboutSection?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  
+  scrollToPredict(): void {
+    const predictSection = document.getElementById('Predict-operation');
+    predictSection?.scrollIntoView({ behavior: 'smooth' });
   }
 
   toggleMobileMenu(): void {

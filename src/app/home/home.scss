@@ -1385,7 +1385,17 @@
   justify-content: end;
   align-items: center;
 }
+.cursor {
+  display: inline-block;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
 
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
 .outcomes-card-image {
   width: 100%;
   // max-width: 370px;
