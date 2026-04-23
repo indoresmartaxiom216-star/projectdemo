@@ -84,3 +84,11 @@ button {
     padding: 0 24px;
   }
 }
+.hide-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.hide-scroll {
+  -ms-overflow-style: none;  /* IE */
+  scrollbar-width: none;     /* Firefox */
+}

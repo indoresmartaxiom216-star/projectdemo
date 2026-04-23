@@ -932,7 +932,7 @@
 }
 
 .results-title-highlight {
-  color: var(--primary-blue);
+  color: #1F4282;
 }
 
 .results-subtitle {
@@ -965,6 +965,7 @@
   line-height: 1.75;
   color: var(--text-gray);
   margin-bottom: 28px;
+  text-align: justify;
 }
 
 .results-list {
@@ -1001,6 +1002,7 @@
   line-height: 1.75;
   color: var(--text-gray);
   margin-bottom: 32px;
+  text-align: justify;
 }
 
 .results-cta-btn {
@@ -1068,7 +1070,7 @@
 }
 
 .platform-name {
-  color: #2e82c8;
+  color: #1F4282;
 }
 
 .platform-subtitle {
@@ -1248,7 +1250,7 @@
 }
 
 .arch-highlight {
-  color: #2D84C8;
+  color: #1F4282;
 }
 
 .arch-subtitle {
@@ -1281,6 +1283,7 @@
   line-height: 1.75;
   color: #555;
   margin: 0;
+  text-align: justify;
 }
 
 .architecture-illustration-placeholder {
@@ -1482,7 +1485,7 @@
 }
 
 .core-cap-title-accent {
-  color: #1C6FBF;
+  color: #1F4282;
 }
 
 .core-cap-subtitle {
@@ -1551,6 +1554,7 @@
   line-height: 1.7;
   color: #666;
   margin: 0;
+  text-align: justify;
 }
 
 
@@ -1926,7 +1930,7 @@
    CONTROL FLOW SECTION
    ======================================== */
 .control-flow {
-  padding: 80px 0;
+  padding: 40px 0;
   background-color: var(--bg-white);
 }
 
@@ -1970,7 +1974,7 @@
 }
 
 .control-flow-heading-highlight {
-  color: #1A5FCC;
+  color: #1F4282;
   font-weight: 700;
 }
 
@@ -2235,7 +2239,7 @@
 }
 
 .outcomes-heading-blue {
-  color: #1C4283;
+  color: #1F4282;
 }
 
 .outcomes-desc {
@@ -2244,6 +2248,7 @@
   color: var(--text-gray);
   margin: 0;
   padding-top: 8px;
+  text-align: justify;
 }
 
 /* Carousel */
@@ -2330,6 +2335,8 @@
   line-height: 1.7;
   color: var(--text-gray);
   margin: 0;
+  text-align: justify;
+  height: 110px;
 }
 
 .outcome-tags {
@@ -2495,7 +2502,7 @@
 }
 
 .operational-reality-heading-accent {
-  color: var(--primary-blue);
+  color: #1F4282;
 }
 
 .operational-reality-subtitle {
@@ -2510,6 +2517,7 @@
   line-height: 1.75;
   color: var(--text-gray);
   margin: 0 0 16px;
+  text-align: justify;
 }
 
 .operational-reality-btn {

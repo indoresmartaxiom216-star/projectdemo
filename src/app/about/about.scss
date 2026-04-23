@@ -207,6 +207,7 @@ $border:      rgba(27, 106, 255, 0.12);
   color: $text-body;
   line-height: 1.75;
   margin-bottom: 24px;
+  text-align: justify;
 }
 
 .ab-story-card__list {
@@ -399,6 +400,7 @@ $border:      rgba(27, 106, 255, 0.12);
   font-size: 16px;
   color: $text-body;
   line-height: 1.65;
+  text-align: justify;
 }
 
 /* ══════════════════════════════════════════════
@@ -629,7 +631,7 @@ $border:      rgba(27, 106, 255, 0.12);
 .ab-mv-card__title {
   font-size: 45px;
   font-weight: 700;
-  color: #6ab4ff;
+  color: #82B6DB;
   margin-bottom: 14px;
   letter-spacing: -0.2px;
 
@@ -796,6 +798,104 @@ $border:      rgba(27, 106, 255, 0.12);
   color: $text-muted;
   margin: 0;
   line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════════
+   OUR CULTURE SECTION
+══════════════════════════════════════════════ */
+.ab-culture {
+  background: #f8faff;
+  padding: 100px 0;
+  
+  @media (max-width: 768px) {
+    padding: 60px 0;
+  }
+}
+
+.ab-culture__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  
+  @media (max-width: 991px) {
+    gap: 60px;
+  }
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* Left side - Image */
+.ab-culture__left {
+  position: relative;
+}
+
+.ab-culture__img-wrap {
+  width: 100%;
+  height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a3490 0%, #4a7fd4 100%);
+  position: relative;
+  
+  @media (max-width: 768px) {
+    height: 350px;
+  }
+}
+
+.ab-culture__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right side - Content */
+.ab-culture__right {
+  max-width: 520px;
+  margin-left: auto;
+  
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
+}
+
+.ab-culture__title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: $blue-dark;
+  margin-bottom: 32px;
+  line-height: 1.1;
+  
+  @media (max-width: 768px) {
+    font-size: 2rem;
+    margin-bottom: 24px;
+  }
+}
+
+.ab-culture__content {
+  // background: rgba(255, 255, 255, 0.9);
+  
+  @media (max-width: 768px) {
+    padding: 28px 24px;
+  }
+}
+
+.ab-culture__text {
+  font-size: 13px;
+  color: $blue-dark;
+  line-height: 1.8;
+  margin: 0;
+  font-weight: 500;
+  text-align: justify;
+  
+  @media (max-width: 768px) {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
 }
 
 /* ========================================

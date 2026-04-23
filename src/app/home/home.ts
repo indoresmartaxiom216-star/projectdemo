@@ -2,13 +2,12 @@ import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
 import { environment } from '../../environment';
 import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, ReactiveFormsModule, HttpClientModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, HttpClientModule],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
