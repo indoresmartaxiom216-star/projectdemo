@@ -1,607 +1,593 @@
-<header class="site-header">
-  <!-- Top Utility Bar -->
-  <div class="utility-bar">
-    <div class="container-custom">
-      <div class="utility-content">
-        <div class="utility-left">
-          <span class="utility-item" >English <span class="dropdown-icon"></span></span>
-          <span class="utility-item"  (click)="scrollToContact()">Support</span>
+
+
+<!-- Hero Wrapper: navbar floats over the full-screen slider -->
+<div class="hero-wrapper">
+
+<!-- Navigation Bar -->
+<!-- <nav class="navbar" [class.mobile-nav-open]="mobileMenuOpen">
+  <div class="navbar-inner container-custom" style="background: #DEEEFF; border-radius: 50px;">
+
+    <a class="navbar-logo" href="#">
+      <img src="assets/qubisense1.png" alt="QubiSense Logo" height="36">
+    </a>
+
+    <div class="nav-links" [class.open]="mobileMenuOpen">
+
+      <a href="#technology" class="nav-link" (click)="mobileMenuOpen=false">TECHNOLOGY</a>
+
+      <div class="nav-dropdown" [class.active]="openDropdown==='products'"
+           (mouseenter)="setDropdown('products')" (mouseleave)="setDropdown(null)">
+        <span class="nav-link dropdown-trigger" (click)="toggleDropdown('products')">
+          PRODUCTS
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Edge AI Platform</a>
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">IoT Gateway</a>
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Analytics Dashboard</a>
         </div>
-        <div class="utility-right">
-          <!-- <span class="utility-item" >Blog</span> -->
+      </div>
+
+      <div class="nav-dropdown" [class.active]="openDropdown==='usecases'"
+           (mouseenter)="setDropdown('usecases')" (mouseleave)="setDropdown(null)">
+        <span class="nav-link dropdown-trigger" (click)="toggleDropdown('usecases')">
+          USE CASES
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="dropdown-menu">
+          <a href="#Predict-operation" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Manufacturing</a>
+          <a href="#Predict-operation" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Logistics</a>
+          <a href="#Predict-operation" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Healthcare</a>
+          <a href="#Predict-operation" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Utilities</a>
+          <a href="#Predict-operation" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Emergency Services</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown" [class.active]="openDropdown==='company'"
+           (mouseenter)="setDropdown('company')" (mouseleave)="setDropdown(null)">
+        <span class="nav-link dropdown-trigger" (click)="toggleDropdown('company')">
+          COMPANY
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="dropdown-menu">
+          <a routerLink="/about" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">About Us</a>
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Careers</a>
+          <a href="#contact-us" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Contact</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown" [class.active]="openDropdown==='partners'"
+           (mouseenter)="setDropdown('partners')" (mouseleave)="setDropdown(null)">
+        <span class="nav-link dropdown-trigger" (click)="toggleDropdown('partners')">
+          PARTNERS
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="dropdown-menu">
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Technology Partners</a>
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Integration Partners</a>
+        </div>
+      </div>
+
+      <a href="#" class="nav-link" (click)="mobileMenuOpen=false">BLOGS</a>
+    </div>
+
+    <button class="btn-get-demo" data-testid="get-demo-btn" type="button" (click)="scrollToContact()">
+      GET A DEMO
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button class="hamburger" type="button" (click)="toggleMobileMenu()" aria-label="Toggle menu">
+      <span [class.open]="mobileMenuOpen"></span>
+      <span [class.open]="mobileMenuOpen"></span>
+      <span [class.open]="mobileMenuOpen"></span>
+    </button>
+
+  </div>
+</nav> -->
+<!-- Hero Slider Section -->
+<section class="hero-slider" data-testid="hero-section">
+
+  <!-- Slide 1 -->
+  <div class="slide slide-1" [class.active]="currentSlide === 0">
+    <div class="container-custom slide-container">
+      <div class="row align-items-center slide-row text-center">
+        <div class="col-lg-12 col-md-12">
+          <div class="slide-text-col">
+            
+            <h1 class="slide-heading" data-testid="hero-heading">
+              Distributed Intelligence<br>
+              Fabric with Sparsity<br>
+            </h1>
+            <p class="slide-desc">
+              Tenacious delivers a distributed and decentralized intelligence framework that <br> enables real‑time detection, sub‑model
+              execution, and contextual understanding directly within the physical world
+            </p>
+            <button class="btn-slider-cta" type="button" (click)="scrollToContact()">
+              START THE CONVERSATION
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="btn-slider-cta ms-1" type="button" (click)="scrollToContact()" style="background: #82B6DB !important;">
+              UNDERSTAND ARCHITECTURE 
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide slide-2" [class.active]="currentSlide === 1">
+    <div class="container-custom slide-container">
+      <div class="row align-items-center slide-row text-center">
+        <div class="col-lg-12 col-md-12">
+          <div class="slide-text-col">
+            <h1 class="slide-heading">
+              Run Operations in Real Time,<br>
+              <span >Not After the Event</span>
+            </h1>
+            <p class="slide-desc">
+              QubiSense enables AI-driven decisioning at the edge so your
+              operations can respond <br>instantly, reduce losses, and operate
+              with precision across distributed environments.
+            </p>
+            <button class="btn-slider-cta" type="button" (click)="scrollToContact()">
+              See How Real-Time Decisions Change Outcomes
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide slide-3" [class.active]="currentSlide === 2">
+    <div class="container-custom slide-container">
+      <div class="row align-items-center slide-row text-center">
+        
+        <div class="col-lg-12 col-md-12">
+          <div class="slide-text-col">
+            <h1 class="slide-heading">
+              Cut Operational Losses by<br>
+             <span >Up to 40% with Edge AI</span>
+            </h1>
+            <p class="slide-desc">
+              From cold-chain spoilage to fleet breakdowns, QubiSense turns
+              real-world signals <br> into timely actions that protect revenue
+              and improve efficiency.
+            </p>
+            <button class="btn-slider-cta" type="button" (click)="scrollToContact()">
+              Identify Where Losses Occur in Your Operations
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Navigation Bar -->
-  <nav class="navbar mt-2 ms-lg-5 me-lg-5">
-    <div class="container-custom p-2" style="border-bottom: 1px solid var(--border-gray);">
-      <div class="navbar-content mb-3">
-        <div class="navbar-brand ">
-          <div class="logo-icon">
-
-            <img src="assets/logo-QB.png" alt="QubiSense Logo" width="200" height="40">
-          </div>
-          <div class="navbar-center">
-            <a href="" class="nav-link">Technology</a>
-            <a href="" class="nav-link">Products</a>
-            <a (click)="scrollToPredict()" style="cursor: pointer;" class="nav-link">Industries</a>
-            <a  class="nav-link" (click)="scrollToPartners()" style="cursor: pointer;">Partners</a>
-            <a href="" class="nav-link">Blog</a>
-            <a (click)="scrollToAbout()" class="nav-link" style="cursor: pointer;">About</a>
-            <a (click)="scrollToContact()" class="nav-link" style="cursor: pointer;">Contact</a>
-          </div>
-
-        </div>
-        <div class="navbar-right ">
-          <button
-            class="navbar-menu-toggle"
-            type="button"
-            (click)="toggleMobileMenu()"
-            [attr.aria-expanded]="isMobileMenuOpen"
-            aria-controls="navbar-mobile-menu"
-            aria-label="Toggle navigation menu"
-          >
-            <svg *ngIf="!isMobileMenuOpen" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <svg *ngIf="isMobileMenuOpen" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </button>
-          <button class="btn btn-outline" data-testid="get-demo-btn" type="button" (click)="scrollToContact(); closeMobileMenu()">
-            Demo
-          </button>
-          <!-- <button class="btn btn-primary" data-testid="start-trial-btn">Start your free trial</button> -->
-        </div>
-      </div>
-      <div id="navbar-mobile-menu" class="navbar-mobile-menu" [class.is-open]="isMobileMenuOpen">
-        <a href="" class="nav-link" >Technology</a>
-        <a href="" class="nav-link" >Products</a>
-        <a (click)="scrollToPredict()" style="cursor: pointer;" class="nav-link" >Industries</a>
-        <a  class="nav-link" (click)="scrollToPartners()" style="cursor: pointer;">Partners</a>
-        <a href="" class="nav-link" >Blog</a>
-        <a  class="nav-link" (click)="scrollToAbout()" style="cursor: pointer;">About</a>
-        <a class="nav-link" (click)="scrollToContact()" style="cursor: pointer;">Contact</a>
-      </div>
-    </div>
-  </nav>
-</header>
-<!-- <div class="divider ms-5 me-5" style="border-bottom: 1px solid var(--border-gray);"></div> -->
-<!-- Hero Section -->
-<section class="hero-section" data-testid="hero-section">
-  <div class="container-custom hero-container">
-    <div class="row align-items-center hero-inner">
-      <div class="col-lg-12 col-md-12 mt-4" data-aos="zoom-out-right">
-        <div class="hero-content text-center">
-          <!-- Badge -->
-          <div class="badge-pill" data-testid="hero-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-              <!-- Main Sparkle -->
-              <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" />
-
-              <!-- Small Top Right Sparkle -->
-              <path d="M18 2L18.8 4.2L21 5L18.8 5.8L18 8L17.2 5.8L15 5L17.2 4.2L18 2Z" />
-
-              <!-- Small Bottom Left Sparkle -->
-              <path d="M6 14L6.8 16.2L9 17L6.8 17.8L6 20L5.2 17.8L3 17L5.2 16.2L6 14Z" />
-            </svg>
-            <span>Generative Business Intelligence for Op Risk</span>
-          </div>
-
-          <!-- Heading -->
-          <h1 class="hero-heading" data-testid="hero-heading">
-            <span class="heading-line-1">Predict operational risk before</span>
-            <span class="heading-line-2"> it becomes operational loss.</span>
-            <!-- <span class="heading-line-3"></span> -->
-          </h1>
-
-          <!-- Description -->
-          <p class="hero-description text-center" data-testid="hero-description">
-            QubiSense brings distributed edge AI to where work happens,
-            enabling faster decisions, safer outcomes, and up to 40 percent
-            reduction in losses. We power real-time, distributed intelligence
-            across complex operations, helping enterprises move from
-            reactive monitoring to proactively control
-          </p>
-
-          <!-- CTA Button -->
-          <button class="btn btn-cta" data-testid="hero-cta-btn" type="button" (click)="scrollToContact()">
-            Turn operational signals into real-time action
-          </button>
-        </div>
-      </div>
-
-      <!-- <div class="col-lg-12 col-md-12" >        
-        <div class="hero-illustration-placeholder" data-testid="hero-illustration">
-          <div class="placeholder-content">
-            <div class="illustration-element gear-warning">
-              <img src="../assets/predict.png" alt="Gear Warning" width="400">
-            </div>
-          </div>
-        </div>
-      </div> -->
-
-    </div>
+  <!-- Dot Navigation -->
+  <div class="slider-dots">
+    <button class="slider-dot" [class.active]="currentSlide === 0" (click)="goToSlide(0)" aria-label="Go to slide 1"></button>
+    <button class="slider-dot" [class.active]="currentSlide === 1" (click)="goToSlide(1)" aria-label="Go to slide 2"></button>
+    <button class="slider-dot" [class.active]="currentSlide === 2" (click)="goToSlide(2)" aria-label="Go to slide 3"></button>
   </div>
+
 </section>
-<!-- hero section half image -->
-<div class="container-custom hero-media">
-  <div class="row">
-    <div class="col-lg-12 col-md-12 d-flex justify-content-center align-items-center">
-      <img class="hero-half-image" src="../assets/qbsense1.jpeg" alt="Gear Warning">
-    </div>
-  </div>
-</div>
 
+</div>
+<!-- End hero-wrapper -->
 
 <!-- Why Large Operations Section -->
-<section class="operations-section" data-testid="operations-section" style="background: black;">
+<section class="operations-section" data-testid="operations-section">
   <div class="container-custom">
-    <div class="row align-items-center">
-      <!-- <div class="col-lg-6 col-md-12" data-aos="fade-up-right">
-      
-        <div class="operations-illustration-placeholder" data-testid="operations-illustration">
-          <div class="placeholder-content">
-            <img src="../assets/operation.png" alt="" width="500">
+    <div class="row align-items-center d-flex justify-content-center">
+       
 
+          <div class="operations-stats-bar"  style="max-width: 1250px;">
+            <div class="stats-item">
+              <span class="stats-value">40%</span>
+              <span class="stats-label">Reduction in product losses</span>
+            </div>
+            <span class="stats-divider">✦</span>
+            <div class="stats-item">
+              <span class="stats-value">$2M</span>
+              <span class="stats-label">Saved in spoilage</span>
+            </div>
+            <span class="stats-divider">✦</span>
+            <div class="stats-item">
+              <span class="stats-value">45%</span>
+              <span class="stats-label">Reduction in cargo theft</span>
+            </div>
           </div>
-        </div>
-      </div> -->
 
-      <div class="col-lg-12 col-md-12 mt-5">
-        <div class="operations-content">
-          <h2 class="section-heading" data-testid="operations-heading">
-            Why Large Operations Become <br>
-            Harder to
-            Control Over Time
-          </h2>
-          <p class="results-description text-center">
-            As enterprises scale, their operations become more
-            distributed, more dynamic,  <br>and more exposed to risk.
-          </p>
-
-
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
 <!-- Results Section -->
-<section class="results-section" data-testid="results-section" >
+<section class="results-section" data-testid="results-section">
   <div class="container-custom">
-    <div class="row">
+    <div class="row align-items-center g-5">
+
+      <!-- Left: Title + Subtitle + Image -->
       <div class="col-lg-5 col-md-12">
-        <div class="results-content">
-          <p class="results-description">
-            
-            Shipments move across borders, Facilities operate
-            continuously, and fleets and equipment generate vast
-            streams of data. Frontline teams depend on timely
-            coordination to respond to rapidly changing conditions.
-            Yet operational decision-making often remains
-            centralized and delayed. <br><br>
-
-            Many organizations rely on cloud-only systems, periodic
-            audits, and manual escalation processes. These
-            approaches assume stable connectivity, predictable
-            environments, and time to respond. Real-world
-            operations rarely provide any of these
-          </p>
-        </div>
-      </div>
-
-      <div class="col-lg-7 col-md-12">
-        <div class="results-header">
-          <h3 class="results-title" data-testid="results-title">The result is familiar</h3>
-        </div>
-
-        <!-- 2x2 Grid -->
-        <div class="results-grid">
-          <div class="result-card card-blue" data-testid="result-card-1" >
-            <div class="card-icon">
-              <img src="../assets/a.png" alt="" width="50">
-              <!-- <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" />
-                <path d="M15 20L18 23L25 16" stroke="currentColor" stroke-width="2" />
-              </svg> -->
-            </div>
-            <p class="card-text">Teams are reacting<br>instead of anticipating</p>
-          </div>
-
-          <div class="result-card card-white" data-testid="result-card-2">
-            <div class="card-icon">
-              <img src="../assets/c.png" alt="" width="50">
-              <!-- <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                <path d="M20 5L12 15L20 25L28 15L20 5Z" stroke="currentColor" stroke-width="2" />
-              </svg> -->
-            </div>
-            <p class="card-text">Compliance issues<br>discovered too late.</p>
-          </div>
-
-          <div class="result-card card-white" data-testid="result-card-3" >
-            <div class="card-icon">
-              <img src="../assets/b.png" alt="" width="50">
-              <!-- <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                <rect x="10" y="10" width="20" height="20" stroke="currentColor" stroke-width="2" />
-                <path d="M15 20L20 25L25 15" stroke="currentColor" stroke-width="2" />
-              </svg> -->
-            </div>
-            <p class="card-text">Losses that could have<br>been prevented</p>
-          </div>
-
-          <div class="result-card card-blue" data-testid="result-card-4" >
-            <div class="card-icon">
-              <img src="../assets/b.png" alt="" width="50">
-              <!-- <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                <circle cx="20" cy="12" r="3" stroke="currentColor" stroke-width="2" />
-                <circle cx="12" cy="28" r="3" stroke="currentColor" stroke-width="2" />
-                <circle cx="28" cy="28" r="3" stroke="currentColor" stroke-width="2" />
-                <path d="M20 15L12 25M20 15L28 25" stroke="currentColor" stroke-width="2" />
-              </svg> -->
-            </div>
-            <p class="card-text">Decisions made without<br>real-time visibility</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Solution Description -->
-<section class="solution-description-section">
-  <div class="container-custom text-center">
-    <div class="row">
-      <div class="col-lg-5 col-md-12">
-        <img src="../assets/ProblemSection.png" alt=""  style="border-radius: 16px; height: 300px; width: 90%;">
-      </div>
-      <div class="col-lg-7 col-md-12">
-        <p class="solution-text">
-          QubiSense helps enterprises regain control by changing where and how decisions are made. It shifts intelligence
-          from
-          centralized systems to distributed edge nodes.
-        </p>
-    
-        <p class="solution-text">
-          AI models process sensor, video, audio, and language data locally, enabling real-time inference, semantic
-          analysis, and anomaly
-          detection. Cloud systems support orchestration, analytics, and simulation, ensuring resilient, secure operations
-          that continue
-          performing even when connectivity is inconsistent.
-        </p>
-      </div>
-    </div>
-    
-
-    <button class="btn btn-cta-secondary mt-5" data-testid="reassess-btn" style="font-size: 18px;" type="button"
-      (click)="scrollToContact()">
-      Reassess how your organization currently responds to risk
-    </button>
-  </div>
-</section>
-
-<!-- Intelligence Section -->
-<section class="intelligence-section intelligence-section--platform" data-testid="intelligence-section" id="about-us"
-  >
-  <div class="container-custom">
-    <div class="intelligence-card">
-      <div class="row g-0 intelligence-card__row">
-        <div class="col-lg-7 col-md-12 intelligence-card__left">
-          <div class="intelligence-content responsive-padding">
-          <!-- Badge -->
-          <div class="badge-pill badge-white">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-              <!-- Main Sparkle -->
-              <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" />
-
-              <!-- Small Top Right Sparkle -->
-              <path d="M18 2L18.8 4.2L21 5L18.8 5.8L18 8L17.2 5.8L15 5L17.2 4.2L18 2Z" />
-
-              <!-- Small Bottom Left Sparkle -->
-              <path d="M6 14L6.8 16.2L9 17L6.8 17.8L6 20L5.2 17.8L3 17L5.2 16.2L6 14Z" />
-            </svg>
-            <span>Our Platform</span>
-          </div>
-
-          <h2 class="intelligence-heading" data-testid="intelligence-heading">
-            Intelligence That<br>
-            Operates Where Work<br>
-            Actually Happens
+        <div class="results-left">
+          <h2 class="results-main-title" data-testid="results-title">
+            Why Current <br>Systems Fail in <br><span class="results-title-highlight">Real-World<br> Operations</span>
           </h2>
-
-          <p class="intelligence-description mt-5">
-            QubiSense is built for operational environments where decisions
-            cannot wait for centralized processing. The platform operates as
-            a distributed network of AI-powered edge nodes that analyze
-            data locally, close to physical assets, people, and processes.
+          <p class="results-subtitle">
+            <em>Centralized Intelligence cannot Support Distributed Operations</em>
           </p>
-
-          <p class="intelligence-description mt-5">
-            Sensors continuously generate signals across temperature,
-            location, vibration, humidity, motion, audio, and video. Instead of
-            transmitting raw data upstream, QubiSense performs real-time
-            inference at the edge, enabling immediate insight and action.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-lg-5 col-md-12 intelligence-card__right">
-        <!-- Server/Database Illustration Placeholder -->
-        <div class="intelligence-illustration-placeholder intelligence-card__media" data-testid="intelligence-illustration">
-          <div class="placeholder-content">
-            <div class="server-stack">
-              <img src="../assets/PlatformSection.png" alt="db">
-
-            </div>
+          <div class="results-image-wrapper">
+            <img src="../assets/operations.png" alt="IoT Network" class="results-img">
           </div>
         </div>
       </div>
+
+      <!-- Right: Card with description, bullet list, conclusion, CTA -->
+      <div class="col-lg-7 col-md-12">
+        <div class="results-card-container">
+          <p class="results-description">
+            Enterprise systems have evolved to collect more data than ever before.
+            However, most of this data is still processed after it has already lost its operational value. In distributed
+            environments such as logistics networks, industrial facilities, and emergency response systems, delays in
+            decision-making create compounding risks.
+          </p>
+
+          <ul class="results-list">
+            <li class="results-list-item" data-testid="result-card-1" >
+              <div class="results-list-icon">
+                <img src="../assets/a.png" alt="" width="32">
+              </div>
+              <span>Data is collected continuously, but acted upon intermittently</span>
+            </li>
+            <li class="results-list-item" data-testid="result-card-2"  data-aos-delay="100">
+              <div class="results-list-icon">
+                <img src="../assets/c.png" alt="" width="32">
+              </div>
+              <span>Cloud-dependent systems introduce latency at critical moments</span>
+            </li>
+            <li class="results-list-item" data-testid="result-card-3"  data-aos-delay="200">
+              <div class="results-list-icon">
+                <img src="../assets/b.png" alt="" width="32">
+              </div>
+              <span>Manual audits create gaps in compliance and visibility</span>
+            </li>
+            <li class="results-list-item" data-testid="result-card-4"  data-aos-delay="300">
+              <div class="results-list-icon">
+                <img src="../assets/b.png" alt="" width="32">
+              </div>
+              <span>Fragmented systems fail to provide a unified operational view</span>
+            </li>
+          </ul>
+
+          <p class="results-conclusion">
+          This results in a consistent gap between what is happening on the ground and how quickly organizations can respond.
+          QubiSense addresses this gap by enabling decision-making at the point of data generation.
+          </p>
+
+          <a href="#" class="results-cta-btn">ASSESS WHERE DELAYS EXIST &#8594;</a>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- Edge Intelligence Details Section -->
-<section class="edge-details-section">
-  <div class="container-custom text-center">
-    <div class="row">
-      <div class="col-lg-6 col-md-12">
-        <p class="edge-details-text">
-          Each edge node is purpose-built to handle specific
-          intelligence tasks. Video analysis nodes perform object
-          recognition and tracking. Audio nodes analyze voice
-          signals and sentiment. Language nodes conduct
-          semantic analysis on text and spoken input.
-        </p>
 
-        <p class="edge-details-text">
-          These nodes work together as a coordinated intelligence
-          fabric, converting raw physical signals into structured,
-          contextual understanding in real time.
-        </p>
+
+<!-- Platform Section -->
+<section class="platform-section" data-testid="intelligence-section" id="about-us" >
+  <div class="container-custom">
+
+    <!-- Top: Heading + Description -->
+    <div class="row platform-intro align-items-start">
+      <div class="col-lg-6 col-md-12 platform-intro-left">
+        <h2 class="platform-heading">The <span class="platform-name">QubiSense</span><br>Platform</h2>
+        <p class="platform-subtitle">A Distributed Edge AI Platform for Operational Intelligence</p>
       </div>
-
-      <div class="col-lg-6 col-md-12">
-        <p class="edge-details-text">
-          Cloud systems remain an integral part of the architecture,
-          providing orchestration, advanced analytics, long-term
-          modeling, and enterprise system integration. However,
-          operational decisions do not depend on continuous
-          connectivity.
-        </p>
-
-        <p class="edge-details-text">
-          Edge nodes continue to function independently during
-          network disruptions, synchronizing insights when
-          connectivity is restored. This ensures continuity,
-          resilience, and predictable performance across
-          distributed environments.
+      <div class="col-lg-6 col-md-12 platform-intro-right">
+        <p class="platform-intro-text">
+          QubiSense is designed as a unified platform that connects physical
+          operations with real-time digital intelligence. It processes data at the
+          edge, applies AI models locally, and enables systems to respond without
+          relying entirely on centralized infrastructure. The platform integrates
+          multiple layers of technology to create a continuous decisioning loop.
         </p>
       </div>
     </div>
 
-    <div class="edge-details-text-full">
-      <p>
-        In practical terms, this architecture enables operations to detect anomalies early, trigger corrective actions
-        automatically, and
-        generate auditable records without manual intervention. By blending edge-based intelligence with cloud-level
-        oversight,
-        QubiSense allows enterprises to move from reactive monitoring to continuous, predictive operational control at
-        scale
+    <!-- Feature Cards -->
+    <div class="row platform-features g-4">
+      <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+        <div class="platform-feature-card">
+          <div class="feature-top">
+            <div class="feature-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="9" height="9" rx="1.5" stroke="white" stroke-width="1.5"/>
+                <rect x="13" y="2" width="9" height="9" rx="1.5" stroke="white" stroke-width="1.5"/>
+                <rect x="2" y="13" width="9" height="9" rx="1.5" stroke="white" stroke-width="1.5"/>
+                <rect x="13" y="13" width="9" height="9" rx="1.5" stroke="white" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="feature-divider"></div>
+          </div>
+          <h4 class="feature-title">Edge AI models</h4>
+          <p class="feature-desc">Process data locally and generate immediate insights</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+        <div class="platform-feature-card">
+          <div class="feature-top">
+            <div class="feature-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="3" stroke="white" stroke-width="1.5"/>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="feature-divider"></div>
+          </div>
+          <h4 class="feature-title">Agentic AI frameworks</h4>
+          <p class="feature-desc">Coordinate actions across systems and workflows.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+        <div class="platform-feature-card">
+          <div class="feature-top">
+            <div class="feature-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11 4.5-.85 8-5.75 8-11V6L12 2z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="feature-divider"></div>
+          </div>
+          <h4 class="feature-title">Blockchain-Based Security</h4>
+          <p class="feature-desc">Ensure device trust and data integrity.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+        <div class="platform-feature-card">
+          <div class="feature-top">
+            <div class="feature-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="3" width="20" height="5" rx="1.5" stroke="white" stroke-width="1.5"/>
+                <rect x="2" y="10" width="20" height="5" rx="1.5" stroke="white" stroke-width="1.5"/>
+                <rect x="2" y="17" width="20" height="4" rx="1.5" stroke="white" stroke-width="1.5"/>
+                <circle cx="18" cy="5.5" r="1" fill="white"/>
+                <circle cx="18" cy="12.5" r="1" fill="white"/>
+              </svg>
+            </div>
+            <div class="feature-divider"></div>
+          </div>
+          <h4 class="feature-title">Proprietary Hardware</h4>
+          <p class="feature-desc">Enable scalable and flexible sensor integration.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Text + CTA -->
+    <div class="platform-footer">
+      <p class="platform-footer-text">
+        This integrated approach allows organizations to move beyond monitoring and build systems that can interpret, decide, and act in real time.
       </p>
+      <button class="btn btn-platform-cta" type="button" (click)="scrollToContact()">
+        EXPLORE THE PLATFORM ARCHITECTURE
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 8l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
     </div>
 
-    <button class="btn btn-cta-secondary" data-testid="edge-decisions-btn" type="button" (click)="scrollToContact()">
-      See why edge-first decisions matter
-    </button>
   </div>
 </section>
 
 <!-- Architecture Matters Section -->
 <section class="architecture-section" data-testid="architecture-section">
-  <div class="container-custom  responsive-padding" style="
-  background: linear-gradient(90deg, #497cb1 0%, #1a3979 100%); border-radius: 40px; padding: 0 0px !important;">
-    <div class="row align-items-center">
-      <div class="col-lg-6 col-md-12 ">
-        <h2 class="architecture-heading ms-lg-5">
-          Why This<br>
-          Architecture Matters
+  <div class="container-custom">
+
+    <!-- Top: heading + description row -->
+    <div class="arch-top-row">
+      <div class="arch-top-left">
+        <h2 class="architecture-heading">
+          How
+          <span class="arch-highlight">Qubisense</span>
+          Works
         </h2>
+        <p class="arch-subtitle">Continuous Data Processing with Local Intelligence</p>
       </div>
-
-      <div class="col-lg-6 col-md-12">
-        <div class="architecture-illustration-placeholder mt-5 mb-5" data-testid="architecture-illustration">
-          <div class="architecture-content">
-
-            <p class="architecture-description">
-              Most operational systems assume constant connectivity
-              and delayed decision-making. Real-world operations
-              rarely work that way.
-            </p>
-            <br>
-
-            <p class="architecture-description">
-              By moving intelligence closer to assets, people, and
-              environments, this architecture enables decisions to be
-              made instantly, not after data travels back and forth. The
-              result is fewer disruptions, earlier intervention, lower
-              losses, and operations that continue performing even
-              when networks are unreliable
-            </p>
-          </div>
-          
-        </div>
+      <div class="arch-top-right">
+        <p class="architecture-description">
+          This data is transmitted to edge gateways equipped with QubiSense’s proprietary processing layer, where AI models
+          analyze patterns, detect anomalies, and generate insights in real time. Based on these insights, the system can:
+        
+        </p>
       </div>
     </div>
+
+    <!-- Cards grid -->
+    <div class="arch-cards-grid">
+
+      <div class="arch-card arch-card--tall">
+        <span class="arch-card-number">01</span>
+        <h3 class="arch-card-title">Trigger alerts to<br>relevant<br>stakeholders</h3>
+        <div class="arch-card-img-wrap">
+          <img src="assets/1.png" alt="Local Intelligence" class="arch-card-img" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <div class="arch-card arch-card--short">
+        <div class="arch-card-img-wrap">
+          <img src="assets/2.png" alt="Continuous Operations" class="arch-card-img" onerror="this.style.display='none'">
+        </div>
+        <span class="arch-card-number">02</span>
+        <h3 class="arch-card-title">Initiate workflows<br>based on insights</h3>
+      </div>
+
+      <div class="arch-card arch-card--short">
+        <span class="arch-card-number">03</span>
+        <h3 class="arch-card-title">Generate Summaries <br> for operational teams</h3>
+        <div class="arch-card-img-wrap">
+          <img src="assets/3.png" alt="Bandwidth Efficiency" class="arch-card-img" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <div class="arch-card arch-card--tall">
+        <div class="arch-card-img-wrap">
+          <img src="assets/4.png" alt="Continuous Operations" class="arch-card-img" onerror="this.style.display='none'">
+        </div>
+        <span class="arch-card-number">04</span>
+        <h3 class="arch-card-title">Enforce rules and<br>compliance conditions</h3>
+        
+      </div>
+
+    </div>
+
+    <!-- Bottom summary + CTA -->
+    <div class="arch-bottom">
+      <p class="arch-bottom-text">
+        Only relevant events and summarised insights are transmitted to centralised systems, reducing bandwidth
+        usage while maintaining full visibility. This <br> ensures that decisions are not delayed by data movement
+        or centralised processing constraints.
+      </p>
+      <a href="#" class="arch-cta-btn">SEE HOW THIS WORKFLOW APPLIES &nbsp;&#8594;</a>
+    </div>
+
   </div>
 </section>
 
 <!-- Industries Section -->
 <section class="industries-section" data-testid="industries-section" id="Predict-operation">
   <div class="container-custom">
-    <div class="row" style="display: flex;  gap: 20px;">
-      <div class="col-lg-6">
-        <div class="industries-badge">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <!-- Main Sparkle -->
-            <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" />
+    <div class="industries-dark-card">
 
-            <!-- Small Top Right Sparkle -->
-            <path d="M18 2L18.8 4.2L21 5L18.8 5.8L18 8L17.2 5.8L15 5L17.2 4.2L18 2Z" />
+      <!-- Top two-column layout -->
+      <div class="industries-card-body">
 
-            <!-- Small Bottom Left Sparkle -->
-            <path d="M6 14L6.8 16.2L9 17L6.8 17.8L6 20L5.2 17.8L3 17L5.2 16.2L6 14Z" />
-          </svg>
-          <span>Industries</span>
+        <!-- Left: Text content -->
+        <div class="industries-card-left" >
+          <h2 class="industries-card-heading">
+            Distributed Architecture<br>for Real-World Conditions
+          </h2>
+          <p class="industries-card-subtitle fw-bold">Architecture Built for Scale, Reliability, and Control</p>
+          <p class="industries-card-text">
+            QubiSense follows a distributed architecture specifically designed for multi-location, sensor-rich environments.
+          </p>
+          <p class="industries-card-text">
+            At the lowest level, the platform interacts with physical assets and environments through a wide range of sensors and connected devices. These devices are integrated via proprietary boards and drivers, enabling organizations to connect diverse sensor types without compatibility constraints.
+          </p>
+          <p class="industries-card-text">
+            At the edge layer, AI models process data locally. This includes anomaly detection, predictive analysis, and rule-based decisioning. By processing data at this level, the platform eliminates latency and ensures continuity even in low-connectivity conditions. A dedicated security layer uses blockchain-based mechanisms to authenticate devices, secure communications,<br>and maintain data integrity across the network.
+          </p>
+          <p class="industries-card-text">
+            At the top layer, the platform integrates with enterprise systems, including ERP systems, analytics platforms, and compliance tools. This enables organizations to maintain centralized visibility while retaining decentralized control.
+          </p>
         </div>
 
-        <h2 class="industries-heading">
-          Built for Industries Where<br>
-          Decisions Cannot Wait
-        </h2>
-
-        <p class="industries-description">
-          Different industries face different operational challenges, but all share a common
-          dependency on timely, reliable decision-making. When intelligence arrives late,
-          operations become reactive, regardless of sector or scale.
-        </p>
-
-        <p class="industries-description">
-          QubiSense is designed to adapt to these realities. The platform supports
-          organizations across multiple sectors where operational continuity, safety, and
-          efficiency are critical
-        </p>
-      </div>
-      <div class="col-lg-5 industries-image" style="display: flex; align-items: center; justify-content: end;" >
-        <div class="two-main-img ">
-          <img src="../assets/IndustriesSection.png" alt="Industries" width="370">
-        </div>
-      </div>
-    </div>
-    <!-- Industry Badges -->
-    <div class="industry-badges">
-      <button class="industry-badge active" data-testid="industry-logistics" (click)="selectedIndustry = 'logistics'"
-        [class.active]="selectedIndustry === 'logistics'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <!-- Main Sparkle -->
-          <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" />
-
-          <!-- Small Top Right Sparkle -->
-          <path d="M18 2L18.8 4.2L21 5L18.8 5.8L18 8L17.2 5.8L15 5L17.2 4.2L18 2Z" />
-
-          <!-- Small Bottom Left Sparkle -->
-          <path d="M6 14L6.8 16.2L9 17L6.8 17.8L6 20L5.2 17.8L3 17L5.2 16.2L6 14Z" />
-        </svg>
-        Logistics and Supply Chain
-      </button>
-      <button class="industry-badge" data-testid="industry-manufacturing" (click)="selectedIndustry = 'manufacturing'"
-        [class.active]="selectedIndustry === 'manufacturing'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <!-- Main Sparkle -->
-          <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" />
-
-          <!-- Small Top Right Sparkle -->
-          <path d="M18 2L18.8 4.2L21 5L18.8 5.8L18 8L17.2 5.8L15 5L17.2 4.2L18 2Z" />
-
-          <!-- Small Bottom Left Sparkle -->
-          <path d="M6 14L6.8 16.2L9 17L6.8 17.8L6 20L5.2 17.8L3 17L5.2 16.2L6 14Z" />
-        </svg>
-        Manufacturing and Industrial Automation
-      </button>
-      <button class="industry-badge" data-testid="industry-utilities" (click)="selectedIndustry = 'utilities'"
-        [class.active]="selectedIndustry === 'utilities'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <!-- Main Sparkle -->
-          <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" />
-
-          <!-- Small Top Right Sparkle -->
-          <path d="M18 2L18.8 4.2L21 5L18.8 5.8L18 8L17.2 5.8L15 5L17.2 4.2L18 2Z" />
-
-          <!-- Small Bottom Left Sparkle -->
-          <path d="M6 14L6.8 16.2L9 17L6.8 17.8L6 20L5.2 17.8L3 17L5.2 16.2L6 14Z" />
-        </svg>
-        Utilities and Infrastructure
-      </button>
-      <button class="industry-badge" data-testid="industry-healthcare" (click)="selectedIndustry = 'healthcare'"
-        [class.active]="selectedIndustry === 'healthcare'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <!-- Main Sparkle -->
-          <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" />
-
-          <!-- Small Top Right Sparkle -->
-          <path d="M18 2L18.8 4.2L21 5L18.8 5.8L18 8L17.2 5.8L15 5L17.2 4.2L18 2Z" />
-
-          <!-- Small Bottom Left Sparkle -->
-          <path d="M6 14L6.8 16.2L9 17L6.8 17.8L6 20L5.2 17.8L3 17L5.2 16.2L6 14Z" />
-        </svg>
-        Healthcare and Pharmaceuticals
-      </button>
-      <button class="industry-badge" data-testid="industry-emergency" (click)="selectedIndustry = 'emergency'"
-        [class.active]="selectedIndustry === 'emergency'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <!-- Main Sparkle -->
-          <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" />
-
-          <!-- Small Top Right Sparkle -->
-          <path d="M18 2L18.8 4.2L21 5L18.8 5.8L18 8L17.2 5.8L15 5L17.2 4.2L18 2Z" />
-
-          <!-- Small Bottom Left Sparkle -->
-          <path d="M6 14L6.8 16.2L9 17L6.8 17.8L6 20L5.2 17.8L3 17L5.2 16.2L6 14Z" />
-        </svg>
-        Emergency Services and Public Safety
-      </button>
-    </div>
-
-    <!-- Industry Use Cases -->
-    <div class="industry-cases">
-      <div class="row">
-        <div class="col-lg-6 col-md-12" >
-          <div class="industry-card" data-testid="cold-chain-card">
-            <div class="industry-card-icon">
-              <img src="../assets/d.png" width="50" alt="">
-              <!-- <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                <rect x="8" y="8" width="16" height="16" stroke="white" stroke-width="2" />
-                <path d="M12 12V20M16 12V20M20 12V20" stroke="white" stroke-width="2" />
-              </svg> -->
+        <!-- Right: Feature items -->
+        <div class="industries-card-right" >
+          <div class="industries-feature-item">
+            <div class="industries-feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 6V3M15 6V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M9 21V18M15 21V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M6 9H3M6 15H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M21 9H18M21 15H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="9" y="9" width="6" height="6" rx="0.5" fill="currentColor" opacity="0.4"/>
+              </svg>
             </div>
-            <h3 class="industry-card-title">{{ industries[selectedIndustry].first.title }}</h3>
-            <p class="industry-card-text">
-              {{ industries[selectedIndustry].first.description }}
-            </p>
-            <div class="industry-card-button-wrapper">
-              <button class="btn btn-cta-secondary industry-card-btn" type="button" (click)="toggleIndustrySection()">
-                Click to see real-world use
-              </button>
-            </div>
+            <p class="industries-feature-text">Real-time decision-making without dependency on cloud latency</p>
           </div>
-
-        </div>
-
-        <div class="col-lg-6 col-md-12" >
-          <div class="industry-card" data-testid="fleet-card">
-            <div class="industry-card-icon">
-              <img src="../assets/d.png" width="50" alt="">
-              <!-- <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                <rect x="8" y="12" width="16" height="8" stroke="white" stroke-width="2" />
-                <circle cx="12" cy="24" r="2" fill="white" />
-                <circle cx="20" cy="24" r="2" fill="white" />
-              </svg> -->
+          <div class="industries-feature-item">
+            <div class="industries-feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 6V3M15 6V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M9 21V18M15 21V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M6 9H3M6 15H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M21 9H18M21 15H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="9" y="9" width="6" height="6" rx="0.5" fill="currentColor" opacity="0.4"/>
+              </svg>
             </div>
-            <h3 class="industry-card-title">{{ industries[selectedIndustry].second.title }}</h3>
-            <p class="industry-card-text">
-              {{ industries[selectedIndustry].second.description }}
-            </p>
-            <div class="industry-card-button-wrapper">
-              <button class="btn btn-cta-secondary industry-card-btn" type="button" (click)="toggleIndustrySection()">
-                Click to see real-world use
-              </button>
+            <p class="industries-feature-text">Scalable deployments across thousands of devices and locations</p>
+          </div>
+          <div class="industries-feature-item">
+            <div class="industries-feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 6V3M15 6V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M9 21V18M15 21V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M6 9H3M6 15H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M21 9H18M21 15H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="9" y="9" width="6" height="6" rx="0.5" fill="currentColor" opacity="0.4"/>
+              </svg>
             </div>
+            <p class="industries-feature-text">Secure and verifiable data flows across distributed environments</p>
+          </div>
+          <div class="industries-feature-item">
+            <div class="industries-feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 6V3M15 6V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M9 21V18M15 21V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M6 9H3M6 15H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M21 9H18M21 15H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="9" y="9" width="6" height="6" rx="0.5" fill="currentColor" opacity="0.4"/>
+              </svg>
+            </div>
+            <p class="industries-feature-text">Continuous operation even under network constraints</p>
           </div>
         </div>
       </div>
+
+      <!-- Bottom: Full-width image -->
+      <div class="industries-card-image-wrap mb-5" >
+        <img src="../assets/2.png" alt="Distributed Architecture" class="industries-card-img">
+      </div>
+
+      <!-- CTA Button -->
+     
+
     </div>
+
+  <!-- Bottom: Full-width image with CTA overlaid -->
+  <div class="industries-card-image-wrap">
+   
+    <div class="industries-card-cta-wrap">
+      <button class="industries-cta-pill-btn" type="button">
+        UNDERSTAND HOW THE ARCHITECTURE SUPPORTS
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -678,286 +664,534 @@
   </div>
 </section>
 
-<!-- Monitoring to Outcomes Section -->
-<section class="outcomes-section" data-testid="outcomes-section">
+
+
+
+<!-- ========================================
+   CORE CAPABILITIES SECTION
+   Figma design match - 3x2 grid cards
+   Replace your outcomes-section with this
+======================================== -->
+<section class="core-cap-section" data-testid="core-capabilities-section">
   <div class="container-custom">
-    <div class="outcomes-wrap">
-      <div class="outcomes-card">
-        <div class="row align-items-center g-4">
-          <div class="col-lg-8 ">
-            <div class="outcomes-card-copy">
-              <p class="outcomes-card-text">
-                Many platforms focus on dashboards and alerts, leaving teams to interpret what needs to happen next.
-                QubiSense is designed to close this gap. The platform converts live operational data into decisions and
-                executes those decisions through automated workflows. Responses are coordinated across teams and
-                locations, and every action is recorded for audit and accountability.
-              </p>
 
-              <p class="outcomes-card-text outcomes-card-text--tight">
-                This shift from observation to control has delivered measurable impact. Enterprises using QubiSense have
-                reduced incident response times by approximately 30 percent while eliminating the manual reporting
-                burden that slows down frontline teams. This is how organizations move from reacting to events to staying
-                ahead of them.
-              </p>
-            </div>
-          </div>
+    <!-- Section Header -->
+    <div class="core-cap-header">
+      <h2 class="core-cap-title">Core <span class="core-cap-title-accent">Capabilities</span></h2>
+      <p class="core-cap-subtitle">Capabilities Designed for Real-Time Operations</p>
+    </div>
 
-          <div class="col-lg-4">
-            <div class="outcomes-card-media">
-              <img class="outcomes-card-image" src="../assets/FillerSection.png" alt="Operational outcomes illustration" />
-            </div>
-          </div>
+    <!-- Cards Grid -->
+    <div class="core-cap-grid">
+
+      <!-- Card 1 -->
+      <div class="core-cap-card">
+        <div class="core-cap-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5" />
+            <path d="M14 17.5H21M17.5 14V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
         </div>
-      </div>
-
-      <div class="outcomes-lower">
-        <h2 class="outcomes-card-heading">
-          From Monitoring Conditions<br />
-          to Managing Outcomes
-        </h2>
-
-        <p class="outcomes-subtitle">
-          Visibility alone does not prevent loss;<br />
-          action does..
+        <h3 class="core-cap-card-title">Real-Time Monitoring</h3>
+        <p class="core-cap-card-text">
+          The platform continuously tracks assets, environmental conditions, and system performance,
+          providing immediate visibility into operational states.
         </p>
-
-        <button class="btn btn-outcomes" data-testid="visibility-btn" type="button" (click)="scrollToContact()">
-          Move beyond visibility
-        </button>
-
-        <span class="outcomes-spark" aria-hidden="true"></span>
       </div>
+
+      <!-- Card 2 -->
+      <div class="core-cap-card">
+        <div class="core-cap-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="core-cap-card-title">Predictive Intelligence</h3>
+        <p class="core-cap-card-text">
+          AI models analyze historical and real-time data to forecast failures, identify risks,
+          and recommend proactive actions.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="core-cap-card">
+        <div class="core-cap-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 12l2.5 2.5L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M12 3v1M12 20v1M3 12h1M20 12h1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="core-cap-card-title">Automated Decisioning</h3>
+        <p class="core-cap-card-text">
+          The system can trigger workflows, alerts, and actions based on predefined rules and
+          real-time insights, reducing reliance on manual intervention.
+        </p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="core-cap-card">
+        <div class="core-cap-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M7 7V5a5 5 0 0110 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="12" cy="14" r="2" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </div>
+        <h3 class="core-cap-card-title">Edge Resilience</h3>
+        <p class="core-cap-card-text">
+          By processing data locally, QubiSense ensures uninterrupted operation even in
+          environments with limited or unstable connectivity.
+        </p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="core-cap-card">
+        <div class="core-cap-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" stroke="currentColor"
+              stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="core-cap-card-title">Decentralized Security</h3>
+        <p class="core-cap-card-text">
+          Blockchain-based mechanisms secure devices, data, and communication channels,
+          reducing vulnerabilities and ensuring compliance.
+        </p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="core-cap-card">
+        <div class="core-cap-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 12c2.5-4 7-4 7-4s0 4.5-3 7-7 3-7 3-1-4 3-6z" stroke="currentColor" stroke-width="1.5"
+              stroke-linejoin="round" />
+            <path d="M12 12c-2.5-4-7-4-7-4s0 4.5 3 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="12" cy="5" r="1.5" fill="currentColor" opacity="0.5" />
+            <circle cx="5" cy="8" r="1" fill="currentColor" opacity="0.4" />
+            <circle cx="19" cy="8" r="1" fill="currentColor" opacity="0.4" />
+          </svg>
+        </div>
+        <h3 class="core-cap-card-title">Sensor Integration at Scale</h3>
+        <p class="core-cap-card-text">
+          The platform supports integration of multiple sensor types through proprietary hardware,
+          enabling flexible and scalable deployments.
+        </p>
+      </div>
+
     </div>
   </div>
 </section>
+
+
+
+
 
 <!-- add new sections-->
 <!-- control-follows -->
 <section class="control-flow">
   <div class="container-custom">
-    <div class="row align-items-center control-flow-row">
+    <div class="row control-flow-row">
       <div class="col-lg-6 col-md-12">
         <div class="control-flow-left">
           <h2 class="control-flow-heading">
-            When Intelligence Is<br>
-            Distributed, Control<br>
-            Follows
+            Industries where
+            <span class="control-flow-heading-highlight">Real-Time Intelligence</span>
+            is critical
           </h2>
+          <p class="control-flow-subtitle">Designed for High-Stakes Operational Environments</p>
           <button class="btn control-flow-btn" type="button" (click)="scrollToContact()">
-            Strengthen operational control
+            EXPLORE INDUSTRY-SPECIFIC APPLICATIONS &nbsp;&#x279C;
           </button>
         </div>
       </div>
 
       <div class="col-lg-6 col-md-12">
         <div class="control-flow-right">
-          <p class="control-flow-text">
-            Operational control is not about seeing more data. It is about acting sooner, closer to where risk emerges.
-            Distributed AI removes centralized bottlenecks and enables faster, localized decisions across complex
-            operations.
-          </p>
-          <p class="control-flow-text">
-            As organizations scale, delayed decisions compound losses. QubiSense is designed to reduce that delay and
-            restore control where it matters most.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- decision latency -->
-<section class="intelligence-section mb-5" data-testid="intelligence-section" >
-  <div class="container-custom"
-    style="background: linear-gradient(90deg,  #003D82 50%,#4175A6 100%); border-radius: 30px;">
-    <div class="row ">
-      <div class="col-lg-7 col-md-12" style="background: #003D82; border-radius: 30px;">
-        <div class="intelligence-content p-5 responsive-padding">
-
-
-          <h2 class="intelligence-heading" data-testid="intelligence-heading">
-            Innovation That Removes<br>
-            Decision Latency
-          </h2>
-
-          <p class="intelligence-description">
-            QubiSense innovation focuses on one challenge:
-            reducing the time between signal, decision, and action.
-            Traditional systems treat AI as an analytical layer,
-            QubiSense treats AI as an operational participant.
-          </p>
-
-          <p class="intelligence-description">
-            By distributing intelligence to the edge,
-            decisions are made in real time using live operational signals.
-            This approach improves accuracy, reduces dependency on connectivity,
-            and allows operations to adapt continuously to changing conditions.
-          </p>
-          <button class="btn control-flow-btn mt-4" style="background: #6279A1;" type="button"
-            (click)="scrollToContact()">
-            Strengthen operational control
-          </button>
-        </div>
-      </div>
-
-      <div class="col-lg-5 col-md-12">
-        <!-- Server/Database Illustration Placeholder -->
-        <div class="intelligence-illustration-placeholder" data-testid="intelligence-illustration"
-          style="background: none !important;">
-          <div class="placeholder-content">
-            <div class="server-stack">
-              <img src="../assets/e.png" alt="db" width="300">
-
+          <div class="control-flow-card">
+            <div class="control-flow-card-body">
+              <h4 class="control-flow-card-title">Logistic and Supply Chain</h4>
+              <p class="control-flow-card-text">
+                QubiSense is deployed across industries where delays, inefficiencies, and lack of visibility directly impact revenue,
+                safety, and compliance.
+              </p>
+            </div>
+            <div class="control-flow-card-img-wrap">
+              <img src="assets/logistics.png" alt="Localized Decision Intelligence" class="control-flow-card-img" />
             </div>
           </div>
+          
+          <div class="control-flow-card">
+            <div class="control-flow-card-body">
+              <h4 class="control-flow-card-title">Manufacturing and Industrial Automation</h4>
+              <p class="control-flow-card-text">
+                Reduce downtime, improve production efficiency, and detect anomalies in real time across equipment and processes.
+              </p>
+            </div>
+            <div class="control-flow-card-img-wrap">
+              <img src="assets/automation.png" alt="Scalable Operational Control" class="control-flow-card-img" />
+            </div>
+          </div>
+
+          <div class="control-flow-card">
+            <div class="control-flow-card-body">
+              <h4 class="control-flow-card-title">Healthcare and Pharmaceutical</h4>
+              <p class="control-flow-card-text">
+                Enable faster response, improve patient outcomes, and maintain compliance in critical environments.
+              </p>
+            </div>
+            <div class="control-flow-card-img-wrap">
+              <img src="assets/healthcare.png" alt="Scalable Operational Control" class="control-flow-card-img" />
+            </div>
+          </div>
+
+          <div class="control-flow-card">
+            <div class="control-flow-card-body">
+              <h4 class="control-flow-card-title">Utilities and Infrastructure</h4>
+              <p class="control-flow-card-text">
+                Monitor distributed assets, predict failures, and maintain service continuity across large-scale infrastructure.
+              </p>
+            </div>
+            <div class="control-flow-card-img-wrap">
+              <img src="assets/utlities.png" alt="Scalable Operational Control" class="control-flow-card-img" />
+            </div>
+          </div>
+
+          <div class="control-flow-card">
+            <div class="control-flow-card-body">
+              <h4 class="control-flow-card-title">Emergency Services and Public Safety</h4>
+              <p class="control-flow-card-text">
+                Support real-time decision-making, improve response times, and enhance situational awareness in mission-critical
+                scenarios.
+              </p>
+            </div>
+            <div class="control-flow-card-img-wrap">
+              <img src="assets/safety.png" alt="Scalable Operational Control" class="control-flow-card-img" />
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- desision at scale -->
+
+
+<!-- Measured Outcomes Section -->
 <section class="decision-section-scale">
   <div class="container-custom">
     <div class="decision-scale-wrap">
-      <h2 class="decision-scale-heading">
-        Designed for Real–Time Decisions at Scale
-      </h2>
 
-      <p class="decision-scale-intro">
-        QubiSense is architected for environments where latency, connectivity gaps, and scale are unavoidable realities.
-        The platform is composed of three tightly integrated layers. At the edge, AI-powered nodes process sensor,
-        video,
-        audio, and language data locally, enabling real-time inference and anomaly detection. These nodes operate
-        independently during network disruptions, ensuring decisions continue uninterrupted.
-      </p>
-
-      <div class="decision-scale-grid">
-        <p class="decision-scale-text">
-          At the intelligence layer, distributed models coordinate insights across nodes, enabling pattern recognition,
-          prediction, and automated response across locations and assets. At the cloud layer, orchestration, analytics,
-          simulation, and enterprise integrations provide visibility, governance, and long-term optimization without
-          becoming a dependency for real-time action.
-        </p>
-
-        <div class="decision-scale-right">
-          <p class="decision-scale-text">
-            This architecture allows enterprises to scale intelligence without centralizing risk, delivering resilience,
-            continuity, and predictable performance across distributed operations.
-          </p>
-
-          <button class="btn decision-scale-btn" type="button" type="button" (click)="scrollToContact()">
-            Understand the architecture
-          </button>
+      <!-- Header Row -->
+      <div class="outcomes-header">
+        <div class="outcomes-title-col">
+          <h2 class="outcomes-heading">
+            Measured Outcomes<br>
+            <span class="outcomes-heading-blue">Across Real Deployments</span>
+          </h2>
         </div>
+        <div class="outcomes-desc-col">
+          <p class="outcomes-desc">
+            QubiSense has been implemented across multiple operational environments where real-time decision-making
+            directly impacts cost, safety, and compliance. The results reflect a consistent shift toward predictive,
+            data-driven operations.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cards Carousel -->
+      <div class="outcomes-carousel-wrap">
+        <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()" aria-label="Previous">&#8249;</button>
+
+        <div class="outcomes-track-outer">
+          <div class="outcomes-track" [style.transform]="'translateX(-' + outcomeSlide * 20 + '%)'">
+
+            <!-- Card 1 -->
+            <div class="outcome-card">
+              <div class="outcome-card-inner">
+                <div class="outcome-card-img">
+                  <img src="assets/coldchain.png" alt="Cold Chain and Shelf-Life Optimization">
+                </div>
+                <div class="outcome-card-body">
+                  <h3 class="outcome-card-title">Cold Chain and Shelf-Life Optimization</h3>
+                  <p class="outcome-card-desc">In temperature-sensitive supply chains, small deviations can result in
+                    large-scale losses. QubiSense enables continuous environmental monitoring and predictive shelf-life
+                    analysis.</p>
+                  <div class="outcome-tags">
+                    <span class="outcome-tag">Extended life across shipments</span>
+                    <span class="outcome-tag">Elimination of manual audits</span>
+                    <span class="outcome-tag">Up to 40% reduction in losses</span>
+                    <span class="outcome-tag">Reduced regulatory &amp; brand risks</span>
+                  </div>
+                  <div class="outcome-result">
+                    <span class="outcome-result-label">Outcome</span>
+                    <p class="outcome-result-text">Every shipment arrives within compliance thresholds, improving
+                      profitability and reliability.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="outcome-card">
+              <div class="outcome-card-inner">
+                <div class="outcome-card-img">
+                  <img src="assets/anomaly.png" alt="Logistics Visibility and Anomaly Detection">
+                </div>
+                <div class="outcome-card-body">
+                  <h3 class="outcome-card-title">Logistics Visibility and Anomaly Detection</h3>
+                  <p class="outcome-card-desc">In logistics operations, a lack of real-time visibility increases the risk
+                    of theft, delays, and customer dissatisfaction. QubiSense processes large volumes of sensor data and
+                    identifies anomalies as they occur.</p>
+                  <div class="outcome-tags">
+                    <span class="outcome-tag">Extended life across shipments</span>
+                    <span class="outcome-tag">Elimination of manual audits</span>
+                    <span class="outcome-tag">Up to 40% reduction in losses</span>
+                    <span class="outcome-tag">Reduced regulatory &amp; brand risks</span>
+                  </div>
+                  <div class="outcome-result">
+                    <span class="outcome-result-label">Outcome</span>
+                    <p class="outcome-result-text">Improved shipment security, reduced losses, and enhanced customer
+                      trust.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="outcome-card">
+              <div class="outcome-card-inner">
+                <div class="outcome-card-img">
+                  <img src="assets/coldchain.png" alt="Predictive Maintenance for Fleet and Equipment">
+                </div>
+                <div class="outcome-card-body">
+                  <h3 class="outcome-card-title">Predictive Maintenance for Fleet and Equipment</h3>
+                  <p class="outcome-card-desc">Equipment failures often occur without warning, leading to downtime and
+                    increased operational costs. QubiSense analyzes vibration, engine, and operational data to forecast
+                    failures before they occur.</p>
+                  <div class="outcome-tags">
+                    <span class="outcome-tag">Up to 60% fewer unexpected failures</span>
+                    <span class="outcome-tag">Reduced maintenance costs</span>
+                    <span class="outcome-tag">Up to 40% reduction in losses</span>
+                    <span class="outcome-tag">Improved asset reliability and availability</span>
+                  </div>
+                  <div class="outcome-result">
+                    <span class="outcome-result-label">Outcome</span>
+                    <p class="outcome-result-text">More predictable operations and reduced disruption across fleets and
+                      industrial systems.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="outcome-card">
+              <div class="outcome-card-inner">
+                <div class="outcome-card-img">
+                  <img src="assets/healthcare.png" alt="Healthcare Asset and Patient Monitoring">
+                </div>
+                <div class="outcome-card-body">
+                  <h3 class="outcome-card-title">Healthcare Asset and Patient Monitoring</h3>
+                  <p class="outcome-card-desc">In healthcare environments, misplaced equipment and unmonitored patient
+                    conditions increase risk and cost. QubiSense tracks medical assets in real time and monitors facility
+                    conditions continuously.</p>
+                  <div class="outcome-tags">
+                    <span class="outcome-tag">Real-time asset location tracking</span>
+                    <span class="outcome-tag">Automated compliance documentation</span>
+                    <span class="outcome-tag">Faster emergency response</span>
+                    <span class="outcome-tag">Reduced regulatory exposure</span>
+                  </div>
+                  <div class="outcome-result">
+                    <span class="outcome-result-label">Outcome</span>
+                    <p class="outcome-result-text">Improved patient safety, reduced equipment loss, and continuous
+                      regulatory compliance without manual effort.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="outcome-card">
+              <div class="outcome-card-inner">
+                <div class="outcome-card-img">
+                  <img src="assets/utlities.png" alt="Smart Energy and Utilities Monitoring">
+                </div>
+                <div class="outcome-card-body">
+                  <h3 class="outcome-card-title">Smart Energy and Utilities Monitoring</h3>
+                  <p class="outcome-card-desc">Utility networks span wide areas where faults and inefficiencies go
+                    undetected until they cause outages. QubiSense deploys distributed edge nodes to monitor grid
+                    health and detect anomalies locally.</p>
+                  <div class="outcome-tags">
+                    <span class="outcome-tag">Early fault detection</span>
+                    <span class="outcome-tag">Reduced unplanned outages</span>
+                    <span class="outcome-tag">Optimized energy distribution</span>
+                    <span class="outcome-tag">Lower operational costs</span>
+                  </div>
+                  <div class="outcome-result">
+                    <span class="outcome-result-label">Outcome</span>
+                    <p class="outcome-result-text">Greater grid resilience, faster fault resolution, and measurable
+                      reduction in energy waste across distributed infrastructure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()" aria-label="Next">&#8250;</button>
+      </div>
+
+      <!-- Footer -->
+      <div class="outcomes-footer">
+        <p class="outcomes-tagline">The value of QubiSense is not in the data it collects, but in the decisions it
+          enables.</p>
+        <button class="btn outcomes-cta-btn" type="button" (click)="scrollToContact()">
+          SEE OPERATIONAL IMPACT <span class="outcomes-cta-arrow">&#8594;</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- trusted brands -->
+<section class="trusted-company">
+  <div class="trusted-company__wrapper">
+    <div class="trusted-company__track">
+      <!-- First set -->
+      <div class="trusted-company__logo-item">
+        <img src="assets/intas.png" alt="IntasPharma" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/mps.png" alt="MPS" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/ringcentral.png" alt="RingCentral" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/zariot.png" alt="Zariot" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/renesas.jpg" alt="Renesas" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/honeywell.svg" alt="Honeywell" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/intel.png" alt="Intel" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/hcl.jpeg" alt="HCLTech" />
+      </div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="trusted-company__logo-item">
+        <img src="assets/intas.png" alt="IntasPharma" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/mps.png" alt="MPS" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/ringcentral.png" alt="RingCentral" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/zariot.png" alt="Zariot" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/renesas.jpg" alt="Renesas" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/honeywell.svg" alt="Honeywell" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/intel.png" alt="Intel" />
+      </div>
+      <div class="trusted-company__logo-item">
+        <img src="assets/hcl.jpeg" alt="HCLTech" />
       </div>
     </div>
   </div>
 </section>
 
 <!-- Built for Operational Reality Section (Above Purpose) -->
-<!-- <section class="operational-reality-section mb-5" data-testid="operational-reality-section">
+<section class="operational-reality-section mb-5" data-testid="operational-reality-section">
   <div class="container-custom">
-    <div class="operational-reality-card">
-      <div class="operational-reality-layout">
-        <div class="operational-reality-copy">
-          <h2 class="operational-reality-heading">
-            Built for Operational Reality,<br>
-            Not Ideal Conditions
-          </h2>
-          <p class="operational-reality-text">
-            Operational environments are dynamic and unpredictable. Systems
-            designed for stable conditions fail under real-world pressure.
-            QubiSense is built around operational constraints rather than
-            assumptions. The result is intelligence that performs reliably in
-            motion, at scale, and under uncertainty.
-          </p>
-          <button class="operational-reality-btn" data-testid="operational-reality-btn" type="button"
-            (click)="scrollToContact()">
-            See how it performs
-          </button>
-        </div>
-
-        <div class="operational-reality-visual justify-content-center" aria-hidden="true" >
-          <img src="../assets/f.png" alt="" width="300px">
-
-        </div>
+    <div class="operational-reality-layout">
+      <div class="operational-reality-copy">
+        <h2 class="operational-reality-heading">
+          Rethink How Your<br>
+          <span class="operational-reality-heading-accent">Operations Respond</span>
+        </h2>
+        <p class="operational-reality-subtitle">
+          <em>Operational Systems Need to Act, Not Just Report</em>
+        </p>
+        <p class="operational-reality-text">
+          As operations become more distributed and complex, the ability to
+          respond in real time becomes a defining factor for efficiency, safety, and
+          competitiveness.
+        </p>
+        <p class="operational-reality-text">
+          Organizations that continue to rely on delayed insights and manual
+          processes will face increasing operational challenges. QubiSense enables
+          systems that continuously sense, interpret, and act, allowing organizations
+          to operate with greater control and confidence.
+        </p>
+        <button class="operational-reality-btn" data-testid="operational-reality-btn" type="button"
+          (click)="scrollToContact()">
+          EVALUATE YOUR OPERATIONAL READINESS
+          <span class="operational-reality-btn-arrow" aria-hidden="true">&#8599;</span>
+        </button>
       </div>
-    </div>
-  </div>
-</section> -->
 
-<!-- Purpose Section (Above FAQ) -->
-<section class="purpose-section" data-testid="purpose-section">
-  <div class="container-custom">
-    <div class="purpose-inner">
-      <div class="purpose-grid">
-        <div class="purpose-left">
-          <div class="purpose-copy">
-            <p class="purpose-text">
-              QubiSense was founded on a recurring insight: operational
-              failures are rarely caused by missing data, but by decisions that
-              arrive too late. The founding team brings deep experience in
-              distributed systems, applied AI, and large-scale operations. Every
-              design choice reflects a single goal: move intelligence to where
-              work happens and enable earlier action.
-            </p>
-
-            <p class="purpose-text">
-              QubiSense works with enterprises managing complex, high-risk
-              operations where speed, resilience, and compliance matter.
-            </p>
-          </div>
-        </div>
-
-        <div class="purpose-right">
-          <div class="purpose-right-content">
-            <div class="purpose-title-wrap">
-              <h3 class="purpose-title">
-                Built to Solve Delayed Decisions<br>
-              </h3>
-            </div>
-
-            <div class="purpose-cta mt-4">
-              <button class="purpose-btn" type="button" (click)="scrollToContact()" data-testid="purpose-btn">
-                Understand our purpose
-              </button>
-            </div>
-          </div>
-        </div>
+      <div class="operational-reality-visual" aria-hidden="true">
+        <img class="operational-reality-img" src="../assets/respond.png" alt="">
       </div>
     </div>
   </div>
 </section>
 
-<!-- partners section -->
-<section class="partners-section" data-testid="partners-section" id="partners-section">
-  <div class="container-custom">
-    <div class="partners-inner">
-      <div class="partners-layout">
-        <div class="partners-copy">
-          <h2 class="partners-heading">
-            <span [innerHTML]="displayedText"></span>
-            <span class="cursor"> |</span>
-          </h2>
+<!-- Purpose Section (Above FAQ) -->
+<section class="purpose-section" data-testid="purpose-section">
+  <div class="purpose-banner">
+    <!-- Decorative wave SVGs -->
+    <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)" stroke-width="60" fill="none"/>
+      <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)" stroke-width="50" fill="none"/>
+    </svg>
+    <svg class="purpose-wave purpose-wave--right" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M-20 100 C 60 30, 120 170, 200 100 S 300 30, 360 100" stroke="rgba(255,255,255,0.08)" stroke-width="60" fill="none"/>
+      <path d="M0 160 C 80 90, 140 230, 220 160 S 320 90, 380 160" stroke="rgba(255,255,255,0.05)" stroke-width="50" fill="none"/>
+    </svg>
 
-          <p class="partners-text">
-            We work with trusted partners to deliver reliable deployments and better outcomes across complex operations.
-          </p>
-        </div>
-
-        <ul class="partners-logos" role="list" aria-label="Business partners">
-          <li class="partner-logo" role="listitem" *ngFor="let partner of partners; trackBy: trackByPartnerName">
-            <img class="partner-logo__img" [src]="partner.src" [alt]="partner.name" loading="lazy" decoding="async" />
-          </li>
-        </ul>
+    <div class="purpose-banner-content">
+      <h2 class="purpose-banner-title">See Your Operations in Real Time</h2>
+      <p class="purpose-banner-sub">
+        Understand how QubiSense can help reduce losses, improve efficiency,<br class="purpose-br">
+        and enable real-time decision-making across your operations.
+      </p>
+      <div class="purpose-banner-cta">
+        <button class="purpose-btn-dark" type="button" (click)="scrollToContact()" data-testid="purpose-btn-demo">
+          REQUEST A DEMO &nbsp;&#10148;
+        </button>
+        <button class="purpose-btn-outline" type="button" (click)="scrollToContact()" data-testid="purpose-btn-architect">
+          SPEAK WITH A SOLUTION ARCHITECT &nbsp;&#10148;
+        </button>
       </div>
     </div>
   </div>
 </section>
 
 <!-- FAQ Section -->
-<section class="faq-section" data-testid="faq-section">
+<!-- <section class="faq-section" data-testid="faq-section">
   <div class="container-custom">
     <div class="faq-container">
       <div class="faq-header">
@@ -1002,10 +1236,10 @@
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- Conversation Section (Below FAQ) -->
-<section class="conversation-section" data-testid="conversation-section" id="contact-us">
+<!-- <section class="conversation-section" data-testid="conversation-section" id="contact-us">
   <div class="container-custom">
     <div class="conversation-inner">
       <div class="row align-items-start">
@@ -1030,7 +1264,7 @@
           
         </div>
 
-        <div class="col-lg-6 col-md-12" 
+        <div class="col-lg-6 col-md-12" data-aos="fade-up"
         data-aos-anchor-placement="center-center">
           <form class="conversation-form" data-testid="conversation-form" [formGroup]="conversationForm"
             (ngSubmit)="onSubmit()" novalidate *ngIf="!isSubmitted">
@@ -1123,92 +1357,72 @@
 
 
 
-</section>
+</section> -->
 
 <!-- Footer -->
-<footer class="footer" data-testid="footer">
+<!-- <footer class="footer" data-testid="footer">
   <div class="container-custom">
     <div class="footer-content">
       <div class="row">
-        <div class="col-lg-3 col-md-6 col-sm-6">
+
+        <div class="col-lg-5 col-md-6 col-sm-12 footer-brand-col">
           <div class="footer-brand">
             <div class="footer-logo">
-              <img src="assets/logo-QB.png" alt="QubiSense Logo" width="200" height="40">
+              <img src="assets/qubisense1.png" alt="QubiSense Logo" style="width: 240px;">
             </div>
+            <p class="footer-tagline">The most trusted enterprise IoT platform for securely connecting, managing, and analyzing devices at global scale.</p>
           </div>
         </div>
-      </div>
 
-      <div class="row footer-links">
-        <div class="col-lg-3 col-md-6 col-sm-6">
-          <h4 class="footer-heading">About QubiSense</h4>
+        <div class="col-lg-2 col-md-4 col-sm-4 col-6">
+          <h4 class="footer-heading">Products</h4>
           <ul class="footer-list">
-            <li><a (click)="scrollToTop()" class="footer-link" style="cursor: pointer;">Company Overview</a></li>
-            <li><a  (click)="scrollToPartners()" class="footer-link" style="cursor: pointer;">Partners</a></li>
-            <!-- <li><a href="#" class="footer-link">Careers</a></li>
-            <li><a href="#" class="footer-link">Press & Media</a></li>
-            <li><a href="#" class="footer-link">Testimonials</a></li> -->
+            <li><a href="#" class="footer-link">Device Management</a></li>
+            <li><a href="#" class="footer-link">Edge Computing</a></li>
+            <li><a href="#" class="footer-link">Data Analytics</a></li>
+            <li><a href="#" class="footer-link">Security</a></li>
+            <li><a href="#" class="footer-link">Pricing</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-3 col-md-6 col-sm-6">
-          <h4 class="footer-heading">USA Office Address</h4>
+        <div class="col-lg-3 col-md-4 col-sm-4 col-6">
+          <h4 class="footer-heading">Use Cases</h4>
           <ul class="footer-list">
-            <li><a href="https://www.google.com/maps/search/28+Geary+St,+STE+650+,+PMB+554,+San+Francisco+,+CA+94108+US/@37.784363,-122.4096922,16z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MDMxMC4wIKXMDSoASAFQAw%3D%3D" 
-              class="footer-link"> 🏢  28 Geary St, STE 650 , PMB 554,<br> San Francisco , CA 94108 USA </a></li>
-            <li><a href="tel:+17752501322" class="footer-link"> 📞 +1(775)250-1322</a></li>
-            <li><a href="mailto:info@qubisense.com" class="footer-link"> ✉️ info@qubisense.com</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-          <h4 class="footer-heading">India Office Address</h4>
-          <ul class="footer-list">
-            <li><a href="https://www.google.com/maps/place/Apollo+Premier/@22.7442622,75.883195,13z/data=!4m10!1m2!2m1!1sapollo+vijay+nagar!3m6!1s0x39630390e137d0d7:0x5bef82fe270e4409!8m2!3d22.7499954!4d75.8967761!15sChJhcG9sbG8gdmlqYXkgbmFnYXJaFCISYXBvbGxvIHZpamF5IG5hZ2FykgEQY29ycG9yYXRlX29mZmljZeABAA!16s%2Fg%2F11gy4_gsw6?entry=ttu&g_ep=EgoyMDI2MDMxOC4xIKXMDSoASAFQAw%3D%3D" 
-              class="footer-link"> 🏢  216/2nd Floor, Apollo Premier , Vijay Nagar,<br> Indore , MP 452010 IN </a></li>
-            <li><a href="tel:+917313601090" class="footer-link"> 📞 +91 73136-01090</a></li>
-            <li><a href="mailto:info@qubisense.com" class="footer-link"> ✉️ info@qubisense.com</a></li>
+            <li><a href="#" class="footer-link">Manufacturing</a></li>
+            <li><a href="#" class="footer-link">Energy &amp; Utilities</a></li>
+            <li><a href="#" class="footer-link">Smart Cities</a></li>
+            <li><a href="#" class="footer-link">Logistics &amp; Supply</a></li>
+            <li><a href="#" class="footer-link">Healthcare</a></li>
           </ul>
         </div>
 
-        <!-- <div class="col-lg-3 col-md-6 col-sm-6">
-          <h4 class="footer-heading">Support & Contact</h4>
+        <div class="col-lg-2 col-md-4 col-sm-4 col-6">
+          <h4 class="footer-heading">Company</h4>
           <ul class="footer-list">
-          </ul>
-        </div> -->
-
-        <div class="col-lg-3 col-md-6 col-sm-6">
-          <h4 class="footer-heading">Connect</h4>
-          <ul class="footer-list">
-
-            <li><a href="https://www.linkedin.com/company/qubisense/" class="footer-link">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                  <path
-                    d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z" />
-                </svg>
-                Linkedin
-              </a></li>
-              <li>
-                
-                <a  (click)="scrollToContact()" class="footer-link" style="cursor: pointer;">📞 Contact Us</a></li>
+            <li><a href="#" class="footer-link">About Us</a></li>
+            <li><a href="#" class="footer-link">Careers</a></li>
+            <li><a href="#" class="footer-link">Partners</a></li>
+            <li><a (click)="scrollToContact()" class="footer-link" style="cursor: pointer;">Contact</a></li>
           </ul>
         </div>
+
       </div>
     </div>
 
     <div class="footer-bottom">
       <div class="footer-copyright">
-        ©2026 QubiSense - All rights reserved.
+        &copy; 2026 QubiSense Platforms, Inc. All rights reserved.
       </div>
       <div class="footer-legal">
-        <a  class="footer-legal-link">Term of use</a>
-        <a  class="footer-legal-link">Privacy policy</a>
-        <a  class="footer-legal-link">Security</a>
+        <a href="#" class="footer-legal-link">Privacy Policy</a>
+        <a href="#" class="footer-legal-link">Terms of Service</a>
+        <a href="#" class="footer-legal-link">Cookie Settings</a>
       </div>
     </div>
   </div>
-</footer>
+</footer> -->
 
 <!-- Back to top button -->
-<button class="back-to-top" *ngIf="showBackToTop" (click)="scrollToTop()" aria-label="Back to top">
-  ⇧
-</button>
+<!-- <button class="back-to-top" *ngIf="showBackToTop" (click)="scrollToTop()" aria-label="Back to top">
+  ⬆
+</button> -->

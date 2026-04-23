@@ -1,68 +1,82 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 import { environment } from '../../environment';
 import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, ReactiveFormsModule, HttpClientModule],
+  imports: [CommonModule, ReactiveFormsModule, HttpClientModule, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit, OnDestroy {
   showBackToTop = false;
   openFaqId: string | null = 'problems';
   showIndustrySection = false;
-  isMobileMenuOpen = false;
-
-  readonly partners: Array<{ name: string; src: string }> = [
-    { name: 'Intas Pharmaceuticals', src: 'assets/intas.png' },
-    { name: 'MPS', src: 'assets/mps.png' },
-    { name: 'RingCentral', src: 'assets/ringcentral.png' },
-    { name: 'Zariot', src: 'assets/zariot.png' },
-    { name: 'Renesas', src: 'assets/renesas.jpg' },
-    { name: 'Honeywell', src: 'assets/honeywell.svg' },
-    { name: 'Intel', src: 'assets/intel.png' },
-  ];
+  mobileMenuOpen = false;
+  openDropdown: string | null = null;
 
   selectedIndustry = 'logistics';
   conversationForm!: FormGroup;
   isSubmitted: boolean = false;
   isSubmitting: boolean = false;
-  //http: any;
-  fullText: string = `Our Business Partners`;
-  displayedText: string = '';
-  index: number = 0;
-  speed: number = 150;
+
+  currentSlide = 0;
+  totalSlides = 3;
+  private sliderInterval: ReturnType<typeof setInterval> | null = null;
+
+  outcomeSlide = 0;
+  totalOutcomeSlides = 5;
+
+  private getMaxOutcomeSlide(): number {
+    if (typeof window === 'undefined') return 2;
+    if (window.innerWidth >= 768) return this.totalOutcomeSlides - 3;  // 2
+    if (window.innerWidth >= 576) return this.totalOutcomeSlides - 2;  // 3
+    return this.totalOutcomeSlides - 1;                                 // 4
+  }
+
+  prevOutcomeSlide(): void {
+    if (this.outcomeSlide > 0) this.outcomeSlide--;
+  }
+
+  nextOutcomeSlide(): void {
+    const max = this.getMaxOutcomeSlide();
+    if (this.outcomeSlide < max) this.outcomeSlide++;
+  }
 
   constructor(private fb: FormBuilder, private http: HttpClient) { }
 
   ngOnInit() {
-    this.typeWriter();
-
-    console.log('HomeComponent initialized');
     this.conversationForm = this.fb.nonNullable.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       contact: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
       email: ['', [Validators.required, Validators.email]],
       message: ['', [Validators.required, Validators.minLength(10)]],
     });
-  }
-  get f() {
-    return this.conversationForm.controls;
+    this.startSlider();
   }
 
-  typeWriter() {
-    if (this.index < this.fullText.length) {
-      this.displayedText += this.fullText.charAt(this.index);
-      this.index++;
-  
-      setTimeout(() => {
-        this.typeWriter();
-      }, this.speed);
-    }
+  ngOnDestroy(): void {
+    if (this.sliderInterval) clearInterval(this.sliderInterval);
+  }
+
+  startSlider(): void {
+    if (this.sliderInterval) clearInterval(this.sliderInterval);
+    this.sliderInterval = setInterval(() => {
+      this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
+    }, 5000);
+  }
+
+  goToSlide(index: number): void {
+    this.currentSlide = index;
+    this.startSlider();
+  }
+
+  get f() {
+    return this.conversationForm.controls;
   }
 
   onSubmit() {
@@ -77,7 +91,7 @@ export class HomeComponent {
     this.http.post(`${environment.apiUrl}/send-mail`, formData)
       .pipe(finalize(() => (this.isSubmitting = false)))
       .subscribe({
-        next: (res: any) => {
+        next: () => {
           console.log('Mail Sent Successfully');
           this.conversationForm.reset();
           this.isSubmitted = true;
@@ -301,6 +315,37 @@ Reduced verbal repetition and miscommunication during transfer `,
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   toggleIndustrySection() {
     this.showIndustrySection = !this.showIndustrySection;
   }
@@ -388,10 +433,6 @@ Reduced verbal repetition and miscommunication during transfer `,
     return item.id;
   }
 
-  trackByPartnerName(_index: number, item: { name: string }): string {
-    return item.name;
-  }
-
   scrollToTop(): void {
     window.scrollTo({
       top: 0,
@@ -402,37 +443,19 @@ Reduced verbal repetition and miscommunication during transfer `,
   scrollToContact(): void {
     const contactSection = document.getElementById('contact-us');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  scrollToPartners(): void {
-    const partnersSection = document.getElementById('partners-section');
-    partnersSection?.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  scrollToAbout(): void {
-    const aboutSection = document.getElementById('about-us');
-    aboutSection?.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  
-  scrollToPredict(): void {
-    const predictSection = document.getElementById('Predict-operation');
-    predictSection?.scrollIntoView({ behavior: 'smooth' });
+    this.mobileMenuOpen = false;
   }
 
   toggleMobileMenu(): void {
-    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+    this.mobileMenuOpen = !this.mobileMenuOpen;
   }
 
-  closeMobileMenu(): void {
-    this.isMobileMenuOpen = false;
+  toggleDropdown(name: string): void {
+    this.openDropdown = this.openDropdown === name ? null : name;
   }
 
-  @HostListener('window:resize')
-  onWindowResize(): void {
-    if (window.innerWidth >= 1000 && this.isMobileMenuOpen) {
-      this.isMobileMenuOpen = false;
-    }
+  setDropdown(name: string | null): void {
+    this.openDropdown = name;
   }
 
 

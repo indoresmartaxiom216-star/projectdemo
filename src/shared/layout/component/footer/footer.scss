@@ -1,0 +1,135 @@
+/* ========================================
+   FOOTER — Exact CSS from home.scss
+   ======================================== */
+.footer {
+  background-color: #EEF4FB;
+  padding: 56px 0 0;
+  border-top: 1px solid #D6E4F0;
+}
+
+.footer-content {
+  .row {
+    align-items: flex-start;
+  }
+}
+
+.footer-brand-col {
+  padding-right: 24px;
+}
+
+.footer-brand {
+  margin-bottom: 0;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+
+  img {
+    width: 130px;
+    height: auto;
+  }
+}
+
+.footer-tagline {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #5A6A7A;
+  margin: 0;
+  max-width: 220px;
+}
+
+.footer-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1A2A3A;
+  margin-bottom: 16px;
+  margin-top: 4px;
+  letter-spacing: 0.1px;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    margin-bottom: 10px;
+  }
+}
+
+.footer-link {
+  font-size: 13px;
+  color: #5A6A7A;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    color: #0050B3;
+  }
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  padding: 18px 0;
+  border-top: 1px solid #D6E4F0;
+}
+
+.footer-copyright {
+  font-size: 12.5px;
+  color: #5A6A7A;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-legal-link {
+  font-size: 12.5px;
+  color: #5A6A7A;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #0050B3;
+  }
+}
+
+/* ========================================
+   RESPONSIVE — from home.scss @media block
+   ======================================== */
+@media (max-width: 767px) {
+  .footer {
+    padding: 40px 0 0;
+  }
+
+  .footer-brand-col {
+    padding-right: 15px;
+    margin-bottom: 32px;
+  }
+
+  .footer-tagline {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 16px 0;
+  }
+
+  .footer-legal {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+}
