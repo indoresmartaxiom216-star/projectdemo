@@ -1934,6 +1934,26 @@
   background-color: var(--bg-white);
 }
 
+.control-flow-section {
+  max-height: 50vh;
+  overflow: hidden;
+
+  @media (max-width: 991px) {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.control-flow-scroll-col {
+  max-height: 39vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  @media (max-width: 991px) {
+    max-height: 60vh;
+  }
+}
+
 .control-flow-row {
   gap: 0;
   flex-wrap: nowrap;
@@ -2336,7 +2356,7 @@
   color: var(--text-gray);
   margin: 0;
   text-align: justify;
-  height: 110px;
+  min-height: 110px;
 }
 
 .outcome-tags {
