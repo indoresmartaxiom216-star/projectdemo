@@ -12,6 +12,7 @@ export class Navbar {
 
  mobileMenuOpen = false;
   openDropdown: string | null = null;
+  openSubmenu: string | null = null;
  
   toggleMobileMenu(): void {
     this.mobileMenuOpen = !this.mobileMenuOpen;
@@ -23,6 +24,15 @@ export class Navbar {
  
   setDropdown(name: string | null): void {
     this.openDropdown = name;
+    if (!name) this.openSubmenu = null;
+  }
+
+  toggleSubmenu(name: string): void {
+    this.openSubmenu = this.openSubmenu === name ? null : name;
+  }
+
+  setSubmenu(name: string | null): void {
+    this.openSubmenu = name;
   }
  
  

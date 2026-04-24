@@ -24,8 +24,26 @@
         </span>
         <div class="dropdown-menu">
           <a routerLink="/products/q-robo" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Q-Robo</a>
-          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">IoT Gateway</a>
-          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Analytics Dashboard</a>
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">QubiSparse Fabric</a>
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">QubiModel</a>
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">QubiSecure</a>
+          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">AI Inference</a>
+          <div class="dropdown-submenu" [class.active]="openSubmenu==='hardware'"
+               (mouseenter)="setSubmenu('hardware')" (mouseleave)="setSubmenu(null)">
+            <span class="dropdown-item submenu-trigger" (click)="toggleSubmenu('hardware')">
+              Hardware
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="submenu">
+              <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null;openSubmenu=null">Tracker</a>
+              <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null;openSubmenu=null">QubiGateway</a>
+              <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null;openSubmenu=null">Tags</a>
+            </div>
+          </div>
+
+
         </div>
       </div>
 

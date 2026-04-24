@@ -723,69 +723,86 @@
         </div>
       </div>
 
-      <div class="col-lg-6 col-md-12 hide-scroll control-flow-scroll-col">
-        <div class="control-flow-right">
+      <div class="col-lg-6 col-md-12">
+        <div class="control-flow-carousel"
+             (mouseenter)="pauseCardSlider()"
+             (mouseleave)="resumeCardSlider()">
 
-          <div class="control-flow-card">
-            <div class="control-flow-card-body">
-              <h4 class="control-flow-card-title">Logistic and Supply Chain</h4>
-              <p class="control-flow-card-text">
-                QubiSense is deployed across industries where delays, inefficiencies, and lack of visibility directly impact revenue,
-                safety, and compliance.
-              </p>
+          <div class="control-flow-carousel-track"
+               [style.transform]="'translateX(-' + (currentCardIndex * 100) + '%)'">
+
+            <div class="control-flow-card">
+              <div class="control-flow-card-body">
+                <h4 class="control-flow-card-title">Logistic and Supply Chain</h4>
+                <p class="control-flow-card-text">
+                  QubiSense is deployed across industries where delays, inefficiencies, and lack of visibility directly impact revenue,
+                  safety, and compliance.
+                </p>
+              </div>
+              <div class="control-flow-card-img-wrap">
+                <img src="assets/logistics.png" alt="Logistic and Supply Chain" class="control-flow-card-img" />
+              </div>
             </div>
-            <div class="control-flow-card-img-wrap">
-              <img src="assets/logistics.png" alt="Localized Decision Intelligence" class="control-flow-card-img" />
+
+            <div class="control-flow-card">
+              <div class="control-flow-card-body">
+                <h4 class="control-flow-card-title">Manufacturing and Industrial Automation</h4>
+                <p class="control-flow-card-text">
+                  Reduce downtime, improve production efficiency, and detect anomalies in real time across equipment and processes.
+                </p>
+              </div>
+              <div class="control-flow-card-img-wrap">
+                <img src="assets/automation.png" alt="Manufacturing and Industrial Automation" class="control-flow-card-img" />
+              </div>
             </div>
-          </div>
-          
-          <div class="control-flow-card">
-            <div class="control-flow-card-body">
-              <h4 class="control-flow-card-title">Manufacturing and Industrial Automation</h4>
-              <p class="control-flow-card-text">
-                Reduce downtime, improve production efficiency, and detect anomalies in real time across equipment and processes.
-              </p>
+
+            <div class="control-flow-card">
+              <div class="control-flow-card-body">
+                <h4 class="control-flow-card-title">Healthcare and Pharmaceutical</h4>
+                <p class="control-flow-card-text">
+                  Enable faster response, improve patient outcomes, and maintain compliance in critical environments.
+                </p>
+              </div>
+              <div class="control-flow-card-img-wrap">
+                <img src="assets/healthcare.png" alt="Healthcare and Pharmaceutical" class="control-flow-card-img" />
+              </div>
             </div>
-            <div class="control-flow-card-img-wrap">
-              <img src="assets/automation.png" alt="Scalable Operational Control" class="control-flow-card-img" />
+
+            <div class="control-flow-card">
+              <div class="control-flow-card-body">
+                <h4 class="control-flow-card-title">Utilities and Infrastructure</h4>
+                <p class="control-flow-card-text">
+                  Monitor distributed assets, predict failures, and maintain service continuity across large-scale infrastructure.
+                </p>
+              </div>
+              <div class="control-flow-card-img-wrap">
+                <img src="assets/utlities.png" alt="Utilities and Infrastructure" class="control-flow-card-img" />
+              </div>
             </div>
+
+            <div class="control-flow-card">
+              <div class="control-flow-card-body">
+                <h4 class="control-flow-card-title">Emergency Services and Public Safety</h4>
+                <p class="control-flow-card-text">
+                  Support real-time decision-making, improve response times, and enhance situational awareness in mission-critical
+                  scenarios.
+                </p>
+              </div>
+              <div class="control-flow-card-img-wrap">
+                <img src="assets/safety.png" alt="Emergency Services and Public Safety" class="control-flow-card-img" />
+              </div>
+            </div>
+
           </div>
 
-          <div class="control-flow-card">
-            <div class="control-flow-card-body">
-              <h4 class="control-flow-card-title">Healthcare and Pharmaceutical</h4>
-              <p class="control-flow-card-text">
-                Enable faster response, improve patient outcomes, and maintain compliance in critical environments.
-              </p>
-            </div>
-            <div class="control-flow-card-img-wrap">
-              <img src="assets/healthcare.png" alt="Scalable Operational Control" class="control-flow-card-img" />
-            </div>
-          </div>
+          <button class="cf-arrow cf-arrow-prev" (click)="prevCard()" aria-label="Previous">&#8249;</button>
+          <button class="cf-arrow cf-arrow-next" (click)="nextCard()" aria-label="Next">&#8250;</button>
 
-          <div class="control-flow-card">
-            <div class="control-flow-card-body">
-              <h4 class="control-flow-card-title">Utilities and Infrastructure</h4>
-              <p class="control-flow-card-text">
-                Monitor distributed assets, predict failures, and maintain service continuity across large-scale infrastructure.
-              </p>
-            </div>
-            <div class="control-flow-card-img-wrap">
-              <img src="assets/utlities.png" alt="Scalable Operational Control" class="control-flow-card-img" />
-            </div>
-          </div>
-
-          <div class="control-flow-card mb-5">
-            <div class="control-flow-card-body">
-              <h4 class="control-flow-card-title">Emergency Services and Public Safety</h4>
-              <p class="control-flow-card-text">
-                Support real-time decision-making, improve response times, and enhance situational awareness in mission-critical
-                scenarios.
-              </p>
-            </div>
-            <div class="control-flow-card-img-wrap">
-              <img src="assets/safety.png" alt="Scalable Operational Control" class="control-flow-card-img" />
-            </div>
+          <div class="cf-dots">
+            <span *ngFor="let d of cardDots"
+                  class="cf-dot"
+                  [class.active]="d === currentCardIndex"
+                  (click)="goToCard(d)"></span>
           </div>
 
         </div>

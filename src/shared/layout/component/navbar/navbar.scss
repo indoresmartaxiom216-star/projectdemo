@@ -170,6 +170,60 @@
     display: block;
   }
 
+  /* Submenu (nested under a dropdown-item) */
+  .dropdown-submenu {
+    position: relative;
+
+    .submenu-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+
+      svg {
+        flex-shrink: 0;
+        transition: transform 0.2s;
+      }
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(27, 106, 255, 0.15);
+      border-radius: 10px;
+      padding: 8px 0;
+      min-width: 160px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      z-index: 200;
+
+      @media (max-width: 1030px) {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-top: 1px solid rgba(27, 106, 255, 0.1);
+        border-radius: 0;
+        padding: 4px 0 4px 16px;
+        background: transparent;
+      }
+    }
+
+    &:hover .submenu,
+    &.active .submenu {
+      display: block;
+    }
+
+    &.active .submenu-trigger svg {
+      transform: rotate(90deg);
+
+      @media (max-width: 1030px) {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
   &.active .dropdown-trigger svg {
     transform: rotate(180deg);
   }

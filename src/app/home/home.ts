@@ -30,6 +30,11 @@ export class HomeComponent implements OnInit, OnDestroy {
   outcomeSlide = 0;
   totalOutcomeSlides = 5;
 
+  currentCardIndex = 0;
+  totalCards = 5;
+  cardDots = [0, 1, 2, 3, 4];
+  private cardSliderInterval: ReturnType<typeof setInterval> | null = null;
+
   private getMaxOutcomeSlide(): number {
     if (typeof window === 'undefined') return 2;
     if (window.innerWidth >= 768) return this.totalOutcomeSlides - 3;  // 2
@@ -56,10 +61,12 @@ export class HomeComponent implements OnInit, OnDestroy {
       message: ['', [Validators.required, Validators.minLength(10)]],
     });
     this.startSlider();
+    this.startCardSlider();
   }
 
   ngOnDestroy(): void {
     if (this.sliderInterval) clearInterval(this.sliderInterval);
+    if (this.cardSliderInterval) clearInterval(this.cardSliderInterval);
   }
 
   startSlider(): void {
@@ -72,6 +79,39 @@ export class HomeComponent implements OnInit, OnDestroy {
   goToSlide(index: number): void {
     this.currentSlide = index;
     this.startSlider();
+  }
+
+  startCardSlider(): void {
+    if (this.cardSliderInterval) clearInterval(this.cardSliderInterval);
+    this.cardSliderInterval = setInterval(() => {
+      this.currentCardIndex = (this.currentCardIndex + 1) % this.totalCards;
+    }, 5000);
+  }
+
+  pauseCardSlider(): void {
+    if (this.cardSliderInterval) {
+      clearInterval(this.cardSliderInterval);
+      this.cardSliderInterval = null;
+    }
+  }
+
+  resumeCardSlider(): void {
+    this.startCardSlider();
+  }
+
+  prevCard(): void {
+    this.currentCardIndex = (this.currentCardIndex - 1 + this.totalCards) % this.totalCards;
+    this.startCardSlider();
+  }
+
+  nextCard(): void {
+    this.currentCardIndex = (this.currentCardIndex + 1) % this.totalCards;
+    this.startCardSlider();
+  }
+
+  goToCard(index: number): void {
+    this.currentCardIndex = index;
+    this.startCardSlider();
   }
 
   get f() {
