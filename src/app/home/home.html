@@ -23,16 +23,16 @@
               execution, and contextual understanding directly within the physical world
             </p>
             <button class="btn-slider-cta" type="button" (click)="scrollToContact()">
-              START THE CONVERSATION
+              START THE CONVERSATION &#8599;
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> -->
               </svg>
             </button>
             <button class="btn-slider-cta ms-1" type="button" (click)="scrollToContact()" style="background: #82B6DB !important;">
-              UNDERSTAND ARCHITECTURE 
+              UNDERSTAND ARCHITECTURE  &#8599;
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" />
+                <!-- <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" /> -->
               </svg>
             </button>
           </div>
@@ -58,9 +58,9 @@
               with precision across distributed environments.
             </p>
             <button class="btn-slider-cta" type="button" (click)="scrollToContact()">
-              See How Real-Time Decisions Change Outcomes
+              See How Real-Time Decisions Change Outcomes &#8599;
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> -->
               </svg>
             </button>
           </div>
@@ -87,9 +87,9 @@
               and improve efficiency.
             </p>
             <button class="btn-slider-cta" type="button" (click)="scrollToContact()">
-              Identify Where Losses Occur in Your Operations
+              Identify Where Losses Occur in Your Operations &#8599;
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> -->
               </svg>
             </button>
           </div>
@@ -199,7 +199,7 @@
           QubiSense addresses this gap by enabling decision-making at the point of data generation.
           </p>
 
-          <a href="#" class="results-cta-btn">ASSESS WHERE DELAYS EXIST &#8594;</a>
+          <a href="#" class="results-cta-btn">ASSESS WHERE DELAYS EXIST &#8599;</a>
         </div>
       </div>
 
@@ -305,10 +305,10 @@
         This integrated approach allows organizations to move beyond monitoring and build systems that can interpret, decide, and act in real time.
       </p>
       <button class="btn btn-platform-cta" type="button" (click)="scrollToContact()">
-        EXPLORE THE PLATFORM ARCHITECTURE
+        EXPLORE THE PLATFORM ARCHITECTURE &#8599;
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M10 8l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/> -->
+          <!-- <path d="M10 8l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> -->
         </svg>
       </button>
     </div>
@@ -384,7 +384,7 @@
         usage while maintaining full visibility. This <br> ensures that decisions are not delayed by data movement
         or centralised processing constraints.
       </p>
-      <a href="#" class="arch-cta-btn">SEE HOW THIS WORKFLOW APPLIES &nbsp;&#8594;</a>
+      <a href="#" class="arch-cta-btn">SEE HOW THIS WORKFLOW APPLIES &#8599;</a>
     </div>
 
   </div>
@@ -490,8 +490,8 @@
    
     <div class="industries-card-cta-wrap">
       <button class="industries-cta-pill-btn" type="button">
-        UNDERSTAND HOW THE ARCHITECTURE SUPPORTS
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        UNDERSTAND HOW THE ARCHITECTURE SUPPORTS &#8599;
+        <svg width="0" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" />
         </svg>
@@ -501,78 +501,7 @@
   </div>
 </section>
 
-<!-- industries section colapse -->
-<section class="industries-section-colapse" *ngIf="showIndustrySection">
-  <div class="container-custom">
-    <div class="predictive-wrap" data-testid="predictive-wrap">
-      <header class="predictive-header">
-        <h2 class="predictive-title">{{ industryContent[selectedIndustry].title }}<br>Predictive Maintenance</h2>
-        <p class="predictive-lead">
-          {{ industryContent[selectedIndustry].lead }}
-        </p>
-      </header>
 
-      <h3 class="predictive-subtitle">{{ industryContent[selectedIndustry].subtitle }}</h3>
-      <p class="predictive-paragraph">
-        {{ industryContent[selectedIndustry].paragraph }}
-      </p>
-
-      <div class="predictive-grid">
-        <div class="predictive-col">
-          <p class="predictive-kicker">{{ industryContent[selectedIndustry].leftTitle }}</p>
-
-
-          <ul class="predictive-pills">
-            <li class="predictive-pill" *ngFor="let point of industryContent[selectedIndustry].leftPoints">
-              {{ point }}
-            </li>
-          </ul>
-          <!-- <ul class="predictive-pills" aria-label="Early visibility signals">
-            <li class="predictive-pill">Bearing wear and imbalance detected through spectral vibration analysis</li>
-            <li class="predictive-pill">Motor overheating and electrical anomalies identified through current monitoring
-            </li>
-            <li class="predictive-pill">Alignment drift and mechanical stress flagged before failure thresholds</li>
-            <li class="predictive-pill">Abnormal usage patterns that accelerate component degradation</li>
-          </ul> -->
-        </div>
-
-        <div class="predictive-col">
-          <!-- <p class="predictive-kicker">By embedding Distributed AI directly into production environments, organizations
-            can achieve measurable improvements:</p> -->
-          <p class="predictive-kicker">
-            {{ industryContent[selectedIndustry].rightTitle }}
-          </p>
-
-
-          <!-- <ul class="predictive-pills" aria-label="Measurable improvements">
-            <li class="predictive-pill">Up to 30 percent reduction in unplanned downtime</li>
-            <li class="predictive-pill">20 to 40 percent lower maintenance costs through condition-based servicing</li>
-            <li class="predictive-pill">Extended asset life by reducing unnecessary part replacements</li>
-            <li class="predictive-pill">Automated compliance documentation and maintenance logs</li>
-          </ul> -->
-
-          <ul class="predictive-pills">
-            <li class="predictive-pill" *ngFor="let point of industryContent[selectedIndustry].rightPoints">
-              {{ point }}
-            </li>
-          </ul>
-
-
-        </div>
-      </div>
-
-
-      <p class="predictive-footnote">
-        {{ industryContent[selectedIndustry].footnote }}
-        <br><br>
-        {{ industryContent[selectedIndustry].footnote1 }}
-      </p>
-      <button class="btn btn-cta predictive-cta" type="button" type="button" (click)="scrollToContact()">
-        Reclaim control over downtime
-      </button>
-    </div>
-  </div>
-</section>
 
 
 
@@ -718,7 +647,7 @@
           </h2>
           <p class="control-flow-subtitle">Designed for High-Stakes Operational Environments</p>
           <button class="btn control-flow-btn" type="button" (click)="scrollToContact()">
-            EXPLORE INDUSTRY-SPECIFIC APPLICATIONS &nbsp;&#x279C;
+            EXPLORE INDUSTRY-SPECIFIC APPLICATIONS &#8599;
           </button>
         </div>
       </div>
@@ -730,6 +659,18 @@
 
           <div class="control-flow-carousel-track"
                [style.transform]="'translateX(-' + (currentCardIndex * 100) + '%)'">
+
+            <div class="control-flow-card">
+              <div class="control-flow-card-body">
+                <h4 class="control-flow-card-title">Manufacturing and Industrial Automation</h4>
+                <p class="control-flow-card-text">
+                  Reduce downtime, improve production efficiency, and detect anomalies in real time across equipment and processes.
+                </p>
+              </div>
+              <div class="control-flow-card-img-wrap">
+                <img src="assets/automation.png" alt="Manufacturing and Industrial Automation" class="control-flow-card-img" />
+              </div>
+            </div>
 
             <div class="control-flow-card">
               <div class="control-flow-card-body">
@@ -746,13 +687,13 @@
 
             <div class="control-flow-card">
               <div class="control-flow-card-body">
-                <h4 class="control-flow-card-title">Manufacturing and Industrial Automation</h4>
+                <h4 class="control-flow-card-title">Utilities and Infrastructure</h4>
                 <p class="control-flow-card-text">
-                  Reduce downtime, improve production efficiency, and detect anomalies in real time across equipment and processes.
+                  Monitor distributed assets, predict failures, and maintain service continuity across large-scale infrastructure.
                 </p>
               </div>
               <div class="control-flow-card-img-wrap">
-                <img src="assets/automation.png" alt="Manufacturing and Industrial Automation" class="control-flow-card-img" />
+                <img src="assets/utlities.png" alt="Utilities and Infrastructure" class="control-flow-card-img" />
               </div>
             </div>
 
@@ -766,19 +707,7 @@
               <div class="control-flow-card-img-wrap">
                 <img src="assets/healthcare.png" alt="Healthcare and Pharmaceutical" class="control-flow-card-img" />
               </div>
-            </div>
-
-            <div class="control-flow-card">
-              <div class="control-flow-card-body">
-                <h4 class="control-flow-card-title">Utilities and Infrastructure</h4>
-                <p class="control-flow-card-text">
-                  Monitor distributed assets, predict failures, and maintain service continuity across large-scale infrastructure.
-                </p>
-              </div>
-              <div class="control-flow-card-img-wrap">
-                <img src="assets/utlities.png" alt="Utilities and Infrastructure" class="control-flow-card-img" />
-              </div>
-            </div>
+            </div>           
 
             <div class="control-flow-card">
               <div class="control-flow-card-body">
@@ -983,7 +912,7 @@
         <p class="outcomes-tagline">The value of QubiSense is not in the data it collects, but in the decisions it
           enables.</p>
         <button class="btn outcomes-cta-btn" type="button" (click)="scrollToContact()">
-          SEE OPERATIONAL IMPACT <span class="outcomes-cta-arrow">&#8594;</span>
+          SEE OPERATIONAL IMPACT <span class="outcomes-cta-arrow">&#8599;</span>
         </button>
       </div>
 
@@ -1107,10 +1036,10 @@
       </p>
       <div class="purpose-banner-cta">
         <button class="purpose-btn-dark" type="button" (click)="scrollToContact()" data-testid="purpose-btn-demo">
-          REQUEST A DEMO &nbsp;&#10148;
+          REQUEST A DEMO &#8599;
         </button>
         <button class="purpose-btn-outline" type="button" (click)="scrollToContact()" data-testid="purpose-btn-architect">
-          SPEAK WITH A SOLUTION ARCHITECT &nbsp;&#10148;
+          SPEAK WITH A SOLUTION ARCHITECT &#8599;
         </button>
       </div>
     </div>
