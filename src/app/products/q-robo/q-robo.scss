@@ -144,72 +144,62 @@
 }
 
 /* ══════════════════════════════════════════════
-   Q-CE — image left (sticky), two blocks right
+   Q-CE — What This Changes + What It Enables
 ══════════════════════════════════════════════ */
 .q-ce {
-  padding: 50px 0;
   background: #fff;
+}
 
-  @media (max-width: 768px) { padding: 64px 0; }
+.q-ce__part {
+  padding: 80px 0 60px;
+
+  @media (max-width: 768px) { padding: 60px 0 40px; }
 }
 
 .q-ce__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 64px;
-  align-items: stretch;
+  align-items: center;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 40px;
   }
 }
 
-/* Left image — sticky so it stays in view while the right side scrolls */
 .q-ce__media {
-  // position: sticky;
-  // top: 100px;
-  width: auto;
-  height: 1100px;
-  align-self: flex-start;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 8px 40px rgba(0, 80, 179, 0.12);
-
-  @media (max-width: 900px) {
-    position: static;
-  }
 }
 
 .q-ce__img {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   display: block;
   border-radius: 16px;
 }
 
-/* Right column: two blocks stacked with a divider */
-.q-ce__right {
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
-}
-
-.q-ce__block {
+.q-ce__content {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+.q-ce__accent {
+  color: #1F4282;
+}
+
 .q-ce__title {
-  font-size: 2.4rem;
+  font-size: 2.6rem;
   font-weight: 800;
   color: #0d0d0d;
   line-height: 1.15;
   letter-spacing: -0.5px;
 
-  @media (max-width: 1024px) { font-size: 2rem; }
+  @media (max-width: 1024px) { font-size: 2.2rem; }
   @media (max-width: 768px)  { font-size: 1.75rem; }
 }
 
@@ -217,6 +207,13 @@
   font-size: 0.95rem;
   color: #4a4a4a;
   line-height: 1.8;
+
+  &--center {
+    text-align: center;
+    // max-width: 580px;
+    margin: 0 auto;
+    font-style: italic;
+  }
 
   @media (max-width: 768px) { font-size: 0.9rem; }
 }
@@ -246,43 +243,86 @@
   }
 }
 
-/* Feature cards (What It Enables) */
-.q-ce__cards {
+.q-ce__enables {
+  padding: 60px 0 80px;
+
+  @media (max-width: 768px) { padding: 40px 0 60px; }
+}
+
+.q-ce__enables-header {
+  text-align: center;
+  margin-bottom: 48px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
+}
+
+/* Feature cards: 2+2 left/middle, 1 tall card on right */
+.q-ce__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+
+  .q-ce__card:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .q-ce__card:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .q-ce__card:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .q-ce__card:nth-child(4) { grid-column: 2; grid-row: 2; }
+  .q-ce__card:nth-child(5) { grid-column: 3; grid-row: 1 / 3; }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+
+    .q-ce__card:nth-child(n) {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  @media (max-width: 540px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .q-ce__card {
   display: flex;
-  align-items: center;
-  gap: 16px;
+  flex-direction: column;
+  gap: 12px;
   background: #F0F0F0;
-  border-radius: 10px;
-  padding: 14px 18px;
+  border: 1px solid #E8EAED;
+  border-radius: 14px;
+  padding: 20px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 
-  span {
-    font-size: 0.92rem;
-    color: #1a1a2e;
-    font-weight: 500;
-    line-height: 1.5;
+  &:hover {
+    box-shadow: 0 6px 24px rgba(31, 66, 130, 0.1);
+    transform: translateY(-2px);
   }
 
-  @media (max-width: 768px) {
-    padding: 12px 14px;
-    span { font-size: 0.86rem; }
-  }
+  @media (max-width: 768px) { padding: 20px; }
+}
+
+.q-ce__card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0d0d0d;
+  line-height: 1.3;
+}
+
+.q-ce__card-desc {
+  font-size: 16px;
+  color: #5a6070;
+  line-height: 1.6;
 }
 
 .q-ce__icon {
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 8px;
-  background: #1F4282;
+  background: #DCE8F5;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 /* ══════════════════════════════════════════════
@@ -336,8 +376,6 @@
   border: 1px solid #e8eaf0;
   border-radius: 14px;
   padding: 32px 28px;
-  width: 378px;
-  height: 267px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -349,6 +387,7 @@
   }
 
   @media (max-width: 768px) { padding: 24px 20px; }
+  @media (max-width: 540px) { padding: 20px 16px; }
 }
 
 .key-cap__icon {
@@ -367,101 +406,41 @@
   font-weight: 700;
   color: #0d0d0d;
   line-height: 1.3;
+
+  @media (max-width: 768px) { font-size: 1.15rem; }
+  @media (max-width: 540px) { font-size: 1.05rem; }
 }
 
 .key-cap__card-desc {
   font-size: 15px;
   color: #5a6070;
   line-height: 1.7;
+
+  @media (max-width: 768px) { font-size: 0.9rem; }
+  @media (max-width: 540px) { font-size: 0.88rem; }
 }
 
 /* ══════════════════════════════════════════════
    Q-CTA — How It Works
 ══════════════════════════════════════════════ */
 .q-cta {
-  padding: 40px 0;
+  padding: 80px 0;
   background: #fff;
 
-  @media (max-width: 768px) { padding: 64px 0; }
+  @media (max-width: 768px) { padding: 60px 0; }
 }
 
-.q-cta__grid {
+.q-cta__top {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 80px;
-  // align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-bottom: 64px;
 
-  @media (max-width: 960px) {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: 48px;
-  }
-}
-
-.q-cta__steps {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: 220px;
-  flex-shrink: 0;
-  align-items: center;
-
-  @media (max-width: 960px) {
-    width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    justify-content: center;
-  }
-}
-
-.q-cta__step {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: #F5F6F8;
-  border-radius: 14px;
-  padding: 10px 18px 10px 10px;
-width: 150px;
-// justify-content: center;
-  @media (max-width: 960px) {
-    flex: 0 0 auto;
-    padding: 10px 16px 10px 10px;
-  }
-}
-
-.q-cta__step-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: #DCE8F5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.q-cta__step-label {
-  font-size: 0.97rem;
-  font-weight: 600;
-  color: #0d0d0d;
-  white-space: nowrap;
-}
-
-.q-cta__connector {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #1F4282;
-  margin: 6px 0 6px 18px;
-  flex-shrink: 0;
-
-  @media (max-width: 960px) {
-    margin: 0;
-    transform: rotate(-90deg);
+    gap: 40px;
+    margin-bottom: 40px;
   }
 }
 
@@ -469,16 +448,11 @@ width: 150px;
   display: flex;
   flex-direction: column;
   gap: 22px;
-  // max-width: 580px;
-
-  @media (max-width: 960px) {
-    max-width: 100%;
-  }
 }
 
 .q-cta__title {
-  font-size: 2.6rem;
-  font-weight: 800;
+  font-size: 40px;
+  font-weight: 500;
   color: #0d0d0d;
   line-height: 1.15;
   letter-spacing: -0.5px;
@@ -486,8 +460,12 @@ width: 150px;
   @media (max-width: 768px) { font-size: 2rem; }
 }
 
+.q-cta__accent {
+  color: #E87722;
+}
+
 .q-cta__subtitle {
-  font-size: 0.97rem;
+  font-size: 20px;
   color: #4a4a4a;
   line-height: 1.75;
   font-style: italic;
@@ -502,21 +480,80 @@ width: 150px;
   gap: 12px;
 
   li {
-    font-size: 0.91rem;
+    font-size: 17px;
     color: #4a4a4a;
     line-height: 1.75;
     padding-left: 20px;
     position: relative;
+    text-align: justify;
+    max-width: 550px;
 
     &::before {
-      content: '–';
+      content: 'O';
       position: absolute;
       left: 0;
-      color: #1F4282;
+      color:  #1f4282a2 ;
       font-weight: 700;
     }
   }
 }
+
+.q-cta__media {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 80, 179, 0.12);
+
+  @media (max-width: 900px) { max-width: 560px; margin: 0 auto; width: 100%; }
+}
+
+.q-cta__img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+  border-radius: 16px;
+
+  @media (max-width: 768px) { height: 260px; }
+}
+
+.q-cta__pipeline {
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.q-cta__pipeline-svg {
+  width: 100%;
+  height: auto;
+  min-width: 500px;
+  display: block;
+}
+
+.q-cta__node-label {
+  font-size: 14px;
+  font-weight: 600;
+  fill: #0d0d0d;
+}
+
+@keyframes node-travel {
+  0%     { fill: #1F4282; stroke: #1F4282; }
+  11%    { fill: #1F4282; stroke: #1F4282; }
+  14.28% { fill: white;   stroke: #CBD5E1; }
+  100%   { fill: white;   stroke: #CBD5E1; }
+}
+
+.pipeline-node {
+  animation: node-travel 7s infinite;
+}
+
+.node-0 { animation-delay: 0s; }
+.node-1 { animation-delay: 1s; }
+.node-2 { animation-delay: 2s; }
+.node-3 { animation-delay: 3s; }
+.node-4 { animation-delay: 4s; }
+.node-5 { animation-delay: 5s; }
+.node-6 { animation-delay: 6s; }
 
 /* ══════════════════════════════════════════════
    Q-MATTERS — Why It Matters dark card section
