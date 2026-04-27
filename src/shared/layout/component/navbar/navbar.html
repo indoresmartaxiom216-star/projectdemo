@@ -11,7 +11,7 @@
     <!-- Desktop & Mobile Nav Links -->
     <div class="nav-links" [class.open]="mobileMenuOpen">
 
-      <a href="#technology" class="nav-link" (click)="mobileMenuOpen=false">TECHNOLOGY</a>
+      <a routerLink="/technology" class="nav-link" (click)="mobileMenuOpen=false">TECHNOLOGY</a>
 
       <!-- Products Dropdown -->
       <div class="nav-dropdown" [class.active]="openDropdown==='products'"
