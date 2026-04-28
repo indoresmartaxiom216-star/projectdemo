@@ -8,6 +8,7 @@ import { Technology } from './technology/technology/technology';
 import { Qubimodel } from './products/qubimodel/qubimodel';
 import { Qubitenacious } from './products/qubitenacious/qubitenacious';
 import { Overview } from './usecases/overview/overview';
+import { IncidentCoordination } from './usecases/incident-coordination/incident-coordination';
 
 export const routes: Routes = [
   {
@@ -21,7 +22,8 @@ export const routes: Routes = [
       { path: 'products/qubimodel', component: Qubimodel },
       { path: 'products/qubitenacious', component: Qubitenacious },
       { path: 'technology', component: Technology },
-      { path: 'usecases/overview', component : Overview }
+      { path: 'usecases/overview', component : Overview },
+       { path: 'usecases/incident-coordination', component : IncidentCoordination }
     ]
   }
 ];
