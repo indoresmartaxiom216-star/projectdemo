@@ -4,7 +4,10 @@ import { Component } from '@angular/core';
   selector: 'app-qubisecure',
   imports: [],
   templateUrl: './qubisecure.html',
-  styleUrl: './qubisecure.scss',
+  styleUrls: [
+    '../q-robo/q-robo.scss',
+    './qubisecure.scss'
+  ],
 })
 export class Qubisecure {
 
