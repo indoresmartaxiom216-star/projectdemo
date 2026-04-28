@@ -1,11 +1,10 @@
 <!--     HERO SECTION — same as Home -->
 <section class="ab-hero">
     <div class="ab-hero__inner">
-        <h1 class="ab-hero__title">Real-time decisions,  <br>built for real operations</h1>
+        <h1 class="ab-hero__title">Real-time decisions, <br>built for real operations</h1>
         <p class="ab-hero__sub">
-            QubiSense brings intelligence closer to where operations happen. From monitoring and tracking to prevention and response, we enable faster decisions, reduced risk, and measurable operational impact across industries.
-
-
+            QubiSense brings intelligence closer to where operations happen. From monitoring and tracking to prevention
+            and response, we enable faster decisions, reduced risk, and measurable operational impact across industries.
         </p>
         <button class="btn-slider-cta mt-2" type="button">
             Explore the Architecture &#8599;
@@ -15,5 +14,197 @@
             Request a Demo &#8599;
 
         </button>
+    </div>
+</section>
+
+<!-- section 2 -->
+<section class="q-product">
+    <div class="container-custom">
+        <div class="q-product__grid">
+            <div class="q-product__media">
+                <img src="../../assets/usecases.png" alt="Q-Robo Robotics Platform" class="q-product__img" />
+            </div>
+            <div class="q-product__content">
+                <p class="q-product__desc" style="font-size: 18px; ">
+                    Most systems are designed to collect data and send it to a central system for processing. This works
+                    until operations become distributed, environments become dynamic, and decisions need to be made
+                    instantly.
+                </p>
+                <p class="q-product__desc" style="color: #444444; font-size: 16px;">
+                    QubiSense shifts intelligence closer to where signals originate. Instead of waiting for data to
+                    travel, be processed, and returned, decisions happen at the edge, in real time.
+                    The result is not just better visibility, but better outcomes. <br>The result is not just better
+                    visibility, but better outcomes.
+
+
+
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="decision-section-scale">
+    <div class="container-custom">
+        <div class="decision-scale-wrap">
+
+            <!-- Header Row -->
+            <div class="outcomes-header" style="display: flex; justify-content: center;">
+
+                <div class="outcomes-desc-col " style="max-width: 700px; text-align: center;">
+                    <h2 style="font-size: 35px; font-weight: 500;">See What's Changing </h2>
+                    <p class="outcomes-desc">
+                        Gain continuous visibility into conditions, environments, and operations as they evolve.
+
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cards Carousel -->
+            <div class="outcomes-carousel-wrap">
+                <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
+                    aria-label="Previous">&#8249;</button>
+
+                <div class="outcomes-track-outer">
+                    <div class="outcomes-track" [style.transform]="'translateX(-' + outcomeSlide * 20 + '%)'">
+
+                        <!-- Card 1 -->
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/coldchain.png" alt="Cold Chain and Shelf-Life Optimization">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <h3 class="outcome-card-title">Cold Chain Monitoring</h3>
+                                    <p class="outcome-card-desc">Ensure temperature-sensitive goods remain within safe
+                                        thresholds across storage and transit.</p>
+                                    <p class="outcome-card-title">Industries</p>
+                                    <div class="outcome-tags">
+                                        <span class="outcome-tag">Logistics</span>
+                                        <span class="outcome-tag">Food Supply Chain</span>
+                                        <span class="outcome-tag">Pharmaceuticals</span>
+                                    </div>
+                                    <div class="outcome-result">
+                                        <span class="outcome-result-label">Outcome</span>
+                                        <p class="outcome-result-text">Reduce spoilage and compliance risk
+                                        </p>
+                                    </div>
+                                    <button class="btn outcomes-cta-btn mt-3 text-center" type="button">Explore Use
+                                        Cases &#8599;</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/coldchain.png" alt="Cold Chain and Shelf-Life Optimization">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <h3 class="outcome-card-title">Smart Building</h3>
+                                    <p class="outcome-card-desc">Monitor occupancy, environmental conditions, and system
+                                        performance across facilities.</p>
+                                    <p class="outcome-card-title">Industries</p>
+                                    <div class="outcome-tags">
+                                        <span class="outcome-tag">Commercial Real Estate</span>
+                                        <span class="outcome-tag">Airports</span>
+                                        <span class="outcome-tag">Campuses</span>
+                                        <span class="outcome-tag">Data Centers</span>
+                                    </div>
+                                    <div class="outcome-result">
+                                        <span class="outcome-result-label">Outcome</span>
+                                        <p class="outcome-result-text">Improve efficiency, safety, and occupant
+                                            experience
+                                        </p>
+                                    </div>
+                                    <button class="btn outcomes-cta-btn mt-3 text-center" type="button">Explore Use
+                                        Cases &#8599;</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/coldchain.png" alt="Cold Chain and Shelf-Life Optimization">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <h3 class="outcome-card-title">Patient and Facility Monitoring</h3>
+                                    <p class="outcome-card-desc">Track patient conditions and facility environments in
+                                        real time to support faster intervention.
+                                    </p>
+                                    <p class="outcome-card-title">Industries</p>
+                                    <div class="outcome-tags">
+                                        <span class="outcome-tag">Hospitals</span>
+                                        <span class="outcome-tag">Clinics</span>
+                                        <span class="outcome-tag">Elder Care Facilities</span>
+                                    </div>
+                                    <div class="outcome-result">
+                                        <span class="outcome-result-label">Outcome</span>
+                                        <p class="outcome-result-text">Enhance care quality and operational
+                                            responsiveness
+                                        </p>
+                                    </div>
+                                    <button class="btn outcomes-cta-btn mt-3 text-center" type="button">Explore Use
+                                        Cases &#8599;</button>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+                <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
+                    aria-label="Next">&#8250;</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- last section -->
+<section class="purpose-section" data-testid="purpose-section">
+    <div class="purpose-banner">
+        <!-- Decorative wave SVGs -->
+        <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)"
+                stroke-width="60" fill="none" />
+            <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)"
+                stroke-width="50" fill="none" />
+        </svg>
+        <svg class="purpose-wave purpose-wave--right" viewBox="0 0 300 300" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-20 100 C 60 30, 120 170, 200 100 S 300 30, 360 100" stroke="rgba(255,255,255,0.08)"
+                stroke-width="60" fill="none" />
+            <path d="M0 160 C 80 90, 140 230, 220 160 S 320 90, 380 160" stroke="rgba(255,255,255,0.05)"
+                stroke-width="50" fill="none" />
+        </svg>
+
+        <div class="purpose-banner-content">
+            <h2 class="purpose-banner-title">Faster decisions. <br>Fewer disruptions. Better outcomes.
+            </h2>
+            <p class="purpose-banner-sub">
+                Most platforms stop at monitoring. QubiSense goes further by enabling intelligence that not only
+                understands what is happening, but responds to it in real time. <br>
+
+
+                Whether it is tracking assets, preventing failures, or improving operational coordination, the goal
+                remains the same. Faster decisions, better outcomes, and reduced loss.</p>
+
+
+            <div class="purpose-banner-cta">
+
+                <button class="purpose-btn-outline" type="button" data-testid="purpose-btn-architect"
+                    style="background: rgb(0, 0, 0); color: #ffffff;">
+                    Explore Use Cases &#8599;
+                </button>
+            </div>
+        </div>
     </div>
 </section>
