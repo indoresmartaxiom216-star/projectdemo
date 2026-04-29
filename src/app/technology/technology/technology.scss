@@ -15,12 +15,12 @@ $border:      rgba(27, 106, 255, 0.12);
 ══════════════════════════════════════════════ */
 .ab-hero {
   position: relative;
-  min-height: 72vh;
+  min-height: 60vh;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: url(../../assets/about-cover.png) center/cover no-repeat;
+  background: url(../../assets/overview-cover.png) center/cover no-repeat;
   overflow: hidden;
   padding: 150px 24px 90px;
 
@@ -66,7 +66,7 @@ $border:      rgba(27, 106, 255, 0.12);
 
 .ab-hero__title {
   font-size: 3rem;
-  font-weight: 800;
+  font-weight: 500;
   color: #fff;
   line-height: 1.12;
   margin-bottom: 24px;
@@ -138,7 +138,7 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ab-section {
-  padding: 88px 0;
+  padding: 40px 0;
 
   @media (max-width: 768px) { padding: 56px 0; }
 }
@@ -176,7 +176,7 @@ $border:      rgba(27, 106, 255, 0.12);
 .ab-started__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 56px;
+  gap: 25px;
   align-items: start;
 
   @media (max-width: 768px) {
@@ -238,7 +238,7 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ab-story-card__title {
-  font-size: 30px;
+  font-size: 36px;
   font-weight: 500;
   color: $blue-dark;
   margin-bottom: 16px;
@@ -440,7 +440,7 @@ $border:      rgba(27, 106, 255, 0.12);
 // ── Section 5 — Unified Distributed Intelligence Architecture ───
 .arch-section {
 //   background: #f5f7fb;
-  padding: 80px 24px;
+  padding: 40px 24px;
 
   @media (max-width: 768px) { padding: 56px 16px 48px; }
 }
@@ -624,7 +624,7 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .q-ce__part {
-  padding: 80px 0 60px;
+  padding: 40px 0 60px;
 
   @media (max-width: 768px) { padding: 60px 0 40px; }
 }
@@ -666,8 +666,8 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .q-ce__title {
-  font-size: 2.6rem;
-  font-weight: 800;
+  font-size: 2.5rem;
+  font-weight: 500;
   color: #0d0d0d;
   line-height: 1.15;
   letter-spacing: -0.5px;
@@ -677,7 +677,7 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .q-ce__desc {
-  font-size: 0.95rem;
+  font-size: 16px;
   color: #4a4a4a;
   line-height: 1.8;
 
@@ -717,7 +717,7 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .q-ce__enables {
-  padding: 60px 0 80px;
+  padding: 20px 0 80px;
 
   @media (max-width: 768px) { padding: 40px 0 60px; }
 }
@@ -802,7 +802,7 @@ $border:      rgba(27, 106, 255, 0.12);
 // section 7
 .purpose-section {
   background-color: var(--bg-white);
-  padding: 80px 24px 70px;
+  padding: 20px 24px 70px;
 }
 
 .purpose-banner {
@@ -894,8 +894,8 @@ $border:      rgba(27, 106, 255, 0.12);
   color: #ffffff;
   border: 2px solid rgba(255, 255, 255, 0.55);
   border-radius: 100px;
-  padding: 14px 28px;
-  font-size: 13px;
+  padding: 8px 28px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.8px;
   display: inline-flex;

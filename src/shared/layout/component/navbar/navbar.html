@@ -26,8 +26,8 @@
           <a routerLink="/products/qubisecure" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">QubiSecure</a>
           <a routerLink="/products/qubimodel" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">QubiModel</a>
           <a routerLink="/products/q-robo" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Q-Robo</a>
-          <a routerLink="/products/qubitenacious" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">QubiTenacious</a>
-          <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">AI Inference</a>
+          <a routerLink="/products/qubitenacious" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">QubiSparse Fabric</a>
+          <!-- <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">AI Inference</a>
           <div class="dropdown-submenu" [class.active]="openSubmenu==='hardware'"
                (mouseenter)="setSubmenu('hardware')" (mouseleave)="setSubmenu(null)">
             <span class="dropdown-item submenu-trigger" (click)="toggleSubmenu('hardware')">
@@ -41,7 +41,7 @@
               <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null;openSubmenu=null">QubiGateway</a>
               <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null;openSubmenu=null">Tags</a>
             </div>
-          </div>
+          </div> -->
 
 
         </div>
@@ -50,14 +50,14 @@
       <!-- Use Cases Dropdown -->
       <div class="nav-dropdown" [class.active]="openDropdown==='usecases'"
            (mouseenter)="setDropdown('usecases')" (mouseleave)="setDropdown(null)">
-        <span class="nav-link dropdown-trigger" (click)="toggleDropdown('usecases')">
+        <span class="nav-link dropdown-trigger" (click)="toggleDropdown('usecases')" routerLink="/usecases/overview">
           USE CASES
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
             <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <div class="dropdown-menu">
-          <a routerLink="/usecases/overview" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Overview</a>
+          <!-- <a routerLink="/usecases/overview" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Overview</a> -->
           <a routerLink="/usecases/incident-coordination" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Incident-coordination</a>
           <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Healthcare</a>
           <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Utilities</a>
@@ -65,25 +65,28 @@
         </div>
       </div>
 
-      <!-- Company Dropdown -->
-      <div class="nav-dropdown" [class.active]="openDropdown==='company'"
-           (mouseenter)="setDropdown('company')" (mouseleave)="setDropdown(null)">
-        <span class="nav-link dropdown-trigger" (click)="toggleDropdown('company')">
-          COMPANY
+      <!-- Case studies Dropdown -->
+      <div class="nav-dropdown" [class.active]="openDropdown==='case-studies'"
+           (mouseenter)="setDropdown('case-studies')" (mouseleave)="setDropdown(null)">
+        <span class="nav-link dropdown-trigger" (click)="toggleDropdown('case-studies')">
+          CASE STUDIES
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
             <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <div class="dropdown-menu">
         
-          <a routerLink="/about" class="dropdown-item" (click)="closeNav()">About Us</a>
-          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Careers</a>
-          <a href="#contact-us" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Contact</a>
+          <a  class="dropdown-item" (click)="closeNav()">CASE 1</a>
+          <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">CASE 2</a>
+          <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">CASE 3</a>
         </div>
       </div>
 
+      <a routerLink="/about" class="nav-link" (click)="mobileMenuOpen=false">COMPANY</a>
+      <!-- <a  class="nav-link" (click)="mobileMenuOpen=false">CASE STUDIES</a> -->
+
       <!-- Partners Dropdown -->
-      <div class="nav-dropdown" [class.active]="openDropdown==='partners'"
+      <!-- <div class="nav-dropdown" [class.active]="openDropdown==='partners'"
            (mouseenter)="setDropdown('partners')" (mouseleave)="setDropdown(null)">
         <span class="nav-link dropdown-trigger" (click)="toggleDropdown('partners')">
           PARTNERS
@@ -95,14 +98,14 @@
           <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Technology Partners</a>
           <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Integration Partners</a>
         </div>
-      </div>
+      </div> -->
 
-      <a href="#" class="nav-link" (click)="mobileMenuOpen=false">BLOGS</a>
+      <a  class="nav-link" (click)="mobileMenuOpen=false">CONTACT</a>
     </div>
 
     <!-- CTA Button -->
     <button class="btn-get-demo" type="button" (click)="scrollToContact()">
-      GET A DEMO
+      BOOK A DEMO
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
         <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
