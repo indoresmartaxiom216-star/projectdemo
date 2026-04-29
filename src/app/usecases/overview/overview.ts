@@ -43,6 +43,42 @@ export class Overview {
 
   outcomeSlide = 0;
   totalOutcomeSlides = 5;
+  activeTab = 0;
+
+  tabCards: { img: string; title: string; desc: string; industries: string[]; outcome: string }[][] = [
+    // Tab 0: SEE WHAT'S CHANGING
+    [
+      { img: 'assets/coldchain.png', title: 'Cold Chain Monitoring', desc: 'Ensure temperature-sensitive goods remain within safe thresholds across storage and transit.', industries: ['Logistics', 'Food Supply Chain', 'Pharmaceuticals'], outcome: 'Reduce spoilage and compliance risk' },
+      { img: 'assets/coldchain.png', title: 'Smart Building', desc: 'Monitor occupancy, environmental conditions, and system performance across facilities.', industries: ['Commercial Real Estate', 'Airports', 'Campuses', 'Data Centers'], outcome: 'Improve efficiency, safety, and occupant experience' },
+      { img: 'assets/coldchain.png', title: 'Patient and Facility Monitoring', desc: 'Track patient conditions and facility environments in real time to support faster intervention.', industries: ['Hospitals', 'Clinics', 'Elder Care Facilities'], outcome: 'Enhance care quality and operational responsiveness' },
+      // { img: 'assets/coldchain.png', title: 'Environmental Monitoring', desc: 'Continuously measure air quality, noise, and environmental parameters across sites.', industries: ['Utilities', 'Mining', 'Smart Cities'], outcome: 'Ensure compliance and early hazard detection' },
+      // { img: 'assets/coldchain.png', title: 'Energy Consumption Tracking', desc: 'Monitor real-time power usage across equipment and zones to detect anomalies early.', industries: ['Manufacturing', 'Data Centers', 'Commercial Buildings'], outcome: 'Reduce waste and optimize energy spend' },
+    ],
+    // Tab 1: TRACK WHAT'S MOVING
+    [
+      { img: 'assets/coldchain.png', title: 'Fleet Management', desc: 'Track vehicle movement, route efficiency, and operational performance across fleets.', industries: ['Logistics', 'Transportation', 'Field Services'], outcome: 'Improve utilization and reduce delays' },
+      { img: 'assets/coldchain.png', title: 'Smart Badge', desc: 'Enable real-time tracking of personnel movement, access, and interactions across environments.', industries: ['Corporate Offices', 'Secure Facilities', 'Manufacturing'], outcome: 'Strengthen security and operational awareness' },
+      // { img: 'assets/coldchain.png', title: 'Worker Safety Tracking', desc: 'Monitor the location and safety status of personnel in hazardous or distributed environments.', industries: ['Oil & Gas', 'Mining', 'Emergency Services'], outcome: 'Improve safety response and incident prevention' },
+      // { img: 'assets/coldchain.png', title: 'Inventory in Transit', desc: 'Track goods through complex multi-leg supply chains with granular location and condition data.', industries: ['Retail', 'E-Commerce', 'Food & Beverage'], outcome: 'Reduce shrinkage and increase supply chain confidence' },
+      // { img: 'assets/coldchain.png', title: 'Patient & Staff Movement', desc: 'Understand flow patterns and optimize care delivery by tracking movement within facilities.', industries: ['Hospitals', 'Airports', 'Smart Campuses'], outcome: 'Reduce wait times and improve resource allocation' },
+    ],
+    // Tab 2: PREVENT WHAT BREAKS
+    [
+      { img: 'assets/coldchain.png', title: 'Predictive & Preventive Maintenance', desc: 'Identify early signs of equipment failure and proactively schedule interventions.', industries: ['Manufacturing', 'Automotive', 'Energy'], outcome: 'Reduce downtime and maintenance costs' },
+      { img: 'assets/coldchain.png', title: 'Pipeline Operations and Monitoring Systems', desc: 'Monitor pipeline conditions continuously to detect leaks, pressure, and risks.', industries: ['Oil and Gas', 'Energy Infrastructure', 'Petrochemical Industry'], outcome: 'Improve safety and prevent operational loss' },
+      { img: 'assets/coldchain.png', title: 'EV Thermal Risk Triage in Field Conditions', desc: 'Detect and respond to battery thermal risks in real-world operating environments.', industries: ['Automotive', 'EV Infrastructure', 'Fleet Operations'], outcome: 'Prevent safety incidents and equipment damage' },
+      // { img: 'assets/coldchain.png', title: 'Supply Chain Risk', desc: 'Identify disruption signals in supplier networks before they impact operations downstream.', industries: ['Logistics', 'Retail', 'Manufacturing'], outcome: 'Improve supply continuity and reduce exposure' },
+      // { img: 'assets/coldchain.png', title: 'Network & System Reliability', desc: 'Monitor edge devices and communication systems to identify degradation before service loss.', industries: ['Telecoms', 'Data Centers', 'Smart Buildings'], outcome: 'Minimize downtime and maintain operational continuity' },
+    ],
+    // Tab 3: ACT WHEN IT MATTERS
+    [
+      { img: 'assets/coldchain.png', title: 'Incident Coordination', desc: 'Enable real-time alignment between field teams, specialists, and response units during critical situations.', industries: ['Emergency Services', 'Public Safety', 'Healthcare'], outcome: 'Faster decisions and coordinated response when every second counts' },
+      // { img: 'assets/coldchain.png', title: 'Automated Compliance Actions', desc: 'Trigger automated alerts, corrective workflows, and audit logs when thresholds are breached.', industries: ['Pharmaceuticals', 'Food & Beverage', 'Finance'], outcome: 'Reduce compliance risk and manual intervention' },
+      // { img: 'assets/coldchain.png', title: 'Real-Time Incident Management', desc: 'Capture, route, and escalate operational incidents the moment they are detected.', industries: ['Manufacturing', 'Utilities', 'Logistics'], outcome: 'Shorten incident-to-resolution time significantly' },
+      // { img: 'assets/coldchain.png', title: 'Demand-Driven Dispatch', desc: 'Automatically dispatch resources based on live conditions rather than fixed schedules.', industries: ['Field Services', 'Waste Management', 'Public Transport'], outcome: 'Optimize resource use and reduce service gaps' },
+      // { img: 'assets/coldchain.png', title: 'Threshold-Based Automation', desc: 'Execute pre-defined operational responses instantly when sensor data crosses critical thresholds.', industries: ['Smart Buildings', 'Agriculture', 'Energy'], outcome: 'Eliminate manual lag and reduce human error' },
+    ],
+  ];
 
   currentCardIndex = 0;
   totalCards = 5;
@@ -54,6 +90,18 @@ export class Overview {
     if (window.innerWidth >= 768) return this.totalOutcomeSlides - 3;  // 2
     if (window.innerWidth >= 576) return this.totalOutcomeSlides - 2;  // 3
     return this.totalOutcomeSlides - 1;                                 // 4
+  }
+
+  tabDescriptions: string[] = [
+    'Gain continuous visibility into conditions, environments, and operations as they evolve.',
+    'Understand where assets, people, and operations are at any point in time.',
+    'Detect risks early and prevent failures before they impact operations.',
+    'Accelerate decisions and real-time response where timing is critical.',
+  ];
+
+  setActiveTab(index: number): void {
+    this.activeTab = index;
+    this.outcomeSlide = 0;
   }
 
   prevOutcomeSlide(): void {

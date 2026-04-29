@@ -358,6 +358,7 @@ $border:      rgba(27, 106, 255, 0.12);
   &:hover {
     background-color: #002552;
     transform: translateY(-2px);
+    color: #ffffff;
     box-shadow: 0 8px 20px rgba(0, 37, 82, 0.25);
   }
 }
@@ -384,4 +385,34 @@ $border:      rgba(27, 106, 255, 0.12);
 
 .outcomes-cta-arrow {
   font-size: 16px;
+}
+
+.outcomes-cta-btn-main{
+   background-color: transparent;
+  color: #1C4283;
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: 30px;
+  border: 1px solid #1C4283;
+  cursor: pointer;
+  // display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  text-align: center;
+
+  &:hover {
+    background-color: #002552;
+    transform: translateY(-2px);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 37, 82, 0.25);
+  }
+
+  &.active {
+    background-color: #1C4283;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(28, 66, 131, 0.3);
+  }
 }
