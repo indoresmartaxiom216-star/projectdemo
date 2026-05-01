@@ -1,0 +1,64 @@
+.op-flow {
+  padding: 10px 0 !important;
+  background: #fff !important;
+
+  @media (max-width: 768px) { padding: 60px 0 70px; }
+}
+
+.op-flow__title {
+  font-size: 2.6rem !important;
+  font-weight: 500 !important;
+  color: #0d0d0d !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.5px !important;
+  text-align: center !important;
+  margin-bottom: 40px !important;
+
+  @media (max-width: 768px) {
+    font-size: 2rem !important;
+    margin-bottom: 32px !important;
+  }
+}
+
+.op-flow__diagram {
+  width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding-bottom: 8px !important;
+}
+
+.op-flow__svg {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  overflow: visible !important;
+  min-width: 700px !important;
+}
+
+.of-node-label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  fill: #374151 !important;
+  font-family: inherit !important;
+}
+
+.of-node-card {
+  fill: #ffffff !important;
+  stroke: #E2E8F0 !important;
+  stroke-width: 1.5 !important;
+  animation: of-card-highlight 7s infinite !important;
+}
+
+/* Flow order: Detect(0)→Correlate(1)→Initiate(2)→Log(6)→Escalate(5)→Stabilize(4)→Guide(3) */
+.of-node-0 .of-node-card { animation-delay: 0s; }
+.of-node-1 .of-node-card { animation-delay: 1s; }
+.of-node-2 .of-node-card { animation-delay: 2s; }
+.of-node-6 .of-node-card { animation-delay: 3s; }
+.of-node-5 .of-node-card { animation-delay: 4s; }
+.of-node-4 .of-node-card { animation-delay: 5s; }
+.of-node-3 .of-node-card { animation-delay: 6s; }
+
+@keyframes of-card-highlight {
+  0%, 14%   { fill: #EEF3FC; stroke: #1F4282; }
+  28%, 100% { fill: #ffffff; stroke: #E2E8F0; }
+}

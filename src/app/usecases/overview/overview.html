@@ -70,8 +70,8 @@
 
             <!-- Cards Carousel -->
             <div class="outcomes-carousel-wrap">
-                <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
-                    aria-label="Previous">&#8249;</button>
+                <!-- <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
+                    aria-label="Previous">&#8249;</button> -->
 
                 <div class="outcomes-track-outer">
                     <div class="outcomes-track" [style.transform]="'translateX(-' + outcomeSlide * 20 + '%)'">
@@ -92,7 +92,7 @@
                                         <span class="outcome-result-label">Outcome</span>
                                         <p class="outcome-result-text">{{card.outcome}}</p>
                                     </div>
-                                    <button class="btn outcomes-cta-btn mt-3 text-center" type="button">Explore Use
+                                    <button class="btn outcomes-cta-btn mt-3 text-center" type="button" (click)="navigateTo(card.route)">Explore Use
                                         Cases &#8599;</button>
                                 </div>
                             </div>
@@ -102,8 +102,8 @@
                     </div>
                 </div>
 
-                <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
-                    aria-label="Next">&#8250;</button>
+                <!-- <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
+                    aria-label="Next">&#8250;</button> -->
             </div>
 
         </div>

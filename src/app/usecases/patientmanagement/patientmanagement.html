@@ -374,7 +374,7 @@
   <div class="container-custom">
     <h2 class="op-flow__title">Operational Flow</h2>
     <div class="op-flow__diagram">
-      <svg class="op-flow__svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet"
+      <svg class="op-flow__svg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet"
         xmlns="http://www.w3.org/2000/svg">
         <defs>
           <filter id="of-shadow" x="-25%" y="-25%" width="150%" height="150%">
@@ -383,125 +383,107 @@
         </defs>
 
         <!-- ===== CONNECTING LINES ===== -->
-        <!-- Row 1: Detect → Initiate -->
-        <line x1="160" y1="95" x2="330" y2="95" stroke="#CBD5E1" stroke-width="1.5" />
-        <!-- Row 1: Initiate → Generate -->
-        <line x1="470" y1="95" x2="640" y2="95" stroke="#CBD5E1" stroke-width="1.5" />
-        <!-- Right vertical: Generate → Guide -->
-        <line x1="710" y1="100" x2="710" y2="300" stroke="#CBD5E1" stroke-width="1.5" />
-        <!-- Row 2: Guide → Maintain -->
-        <line x1="640" y1="340" x2="470" y2="340" stroke="#CBD5E1" stroke-width="1.5" />
-        <!-- Row 2: Maintain → Complete -->
-        <line x1="330" y1="340" x2="160" y2="340" stroke="#CBD5E1" stroke-width="1.5" />
+        <!-- Row 1 (L→R): Node0 Detect → Node1 Correlate -->
+        <line x1="175" y1="90" x2="420" y2="90" stroke="#CBD5E1" stroke-width="1.5" />
+        <!-- Row 1 (L→R): Node1 Correlate → Node2 Initiate -->
+        <line x1="575" y1="90" x2="820" y2="90" stroke="#CBD5E1" stroke-width="1.5" />
+        <!-- Right vertical: Node2 Initiate ↓ Node6 Log -->
+        <line x1="897" y1="130" x2="897" y2="300" stroke="#CBD5E1" stroke-width="1.5" />
+        <!-- Row 2 (R→L): Node6 Log → Node5 Escalate -->
+        <line x1="820" y1="290" x2="709" y2="290" stroke="#CBD5E1" stroke-width="1.5" />
+        <!-- Row 2 (R→L): Node5 Escalate → Node4 Stabilize -->
+        <line x1="554" y1="290" x2="442" y2="290" stroke="#CBD5E1" stroke-width="1.5" />
+        <!-- Row 2 (R→L): Node4 Stabilize → Node3 Guide -->
+        <line x1="287" y1="290" x2="175" y2="290" stroke="#CBD5E1" stroke-width="1.5" />
 
         <!-- ===== JUNCTION CIRCLES ===== -->
-        <!-- Detect→Initiate left (step 0, t=0–0.1667) -->
-        <circle cx="222" cy="95" r="6" stroke-width="1.5">
-          <animate attributeName="fill" values="#1F4282;white" keyTimes="0;0.1667" dur="6s" repeatCount="indefinite"
-            calcMode="discrete" />
-          <animate attributeName="stroke" values="#1F4282;#CBD5E1" keyTimes="0;0.1667" dur="6s" repeatCount="indefinite"
-            calcMode="discrete" />
+        <!-- Node0→Node1 midpoint (step 0, t=0–0.1429) -->
+        <circle cx="297" cy="90" r="6" stroke-width="1.5">
+          <animate attributeName="fill" values="#1F4282;white" keyTimes="0;0.1429" dur="7s" repeatCount="indefinite" calcMode="discrete" />
+          <animate attributeName="stroke" values="#1F4282;#CBD5E1" keyTimes="0;0.1429" dur="7s" repeatCount="indefinite" calcMode="discrete" />
         </circle>
-        <!-- Detect→Initiate right (step 0) -->
-        <!-- <circle cx="278" cy="95" r="6" stroke-width="1.5">
-          <animate attributeName="fill" values="#1F4282;white" keyTimes="0;0.1667" dur="6s" repeatCount="indefinite" calcMode="discrete" />
-          <animate attributeName="stroke" values="#1F4282;#CBD5E1" keyTimes="0;0.1667" dur="6s" repeatCount="indefinite" calcMode="discrete" />
-        </circle> -->
-        <!-- Initiate→Generate (step 1, t=0.1667–0.3333) -->
-        <circle cx="555" cy="95" r="6" stroke-width="1.5">
-          <animate attributeName="fill" values="white;#1F4282;white" keyTimes="0;0.1667;0.3333" dur="6s"
-            repeatCount="indefinite" calcMode="discrete" />
-          <animate attributeName="stroke" values="#CBD5E1;#1F4282;#CBD5E1" keyTimes="0;0.1667;0.3333" dur="6s"
-            repeatCount="indefinite" calcMode="discrete" />
+        <!-- Node1→Node2 midpoint (step 1, t=0.1429–0.2857) -->
+        <circle cx="697" cy="90" r="6" stroke-width="1.5">
+          <animate attributeName="fill" values="white;#1F4282;white" keyTimes="0;0.1429;0.2857" dur="7s" repeatCount="indefinite" calcMode="discrete" />
+          <animate attributeName="stroke" values="#CBD5E1;#1F4282;#CBD5E1" keyTimes="0;0.1429;0.2857" dur="7s" repeatCount="indefinite" calcMode="discrete" />
         </circle>
-        <!-- Generate→Guide vertical (step 2, t=0.3333–0.5) -->
-        <circle cx="710" cy="205" r="6" stroke-width="1.5">
-          <animate attributeName="fill" values="white;#1F4282;white" keyTimes="0;0.3333;0.5" dur="6s"
-            repeatCount="indefinite" calcMode="discrete" />
-          <animate attributeName="stroke" values="#CBD5E1;#1F4282;#CBD5E1" keyTimes="0;0.3333;0.5" dur="6s"
-            repeatCount="indefinite" calcMode="discrete" />
+        <!-- Vertical midpoint (step 2, t=0.2857–0.4286) -->
+        <circle cx="897" cy="190" r="6" stroke-width="1.5">
+          <animate attributeName="fill" values="white;#1F4282;white" keyTimes="0;0.2857;0.4286" dur="7s" repeatCount="indefinite" calcMode="discrete" />
+          <animate attributeName="stroke" values="#CBD5E1;#1F4282;#CBD5E1" keyTimes="0;0.2857;0.4286" dur="7s" repeatCount="indefinite" calcMode="discrete" />
         </circle>
-        <!-- Guide→Maintain (step 3, t=0.5–0.6667) -->
-        <circle cx="575" cy="340" r="6" stroke-width="1.5">
-          <animate attributeName="fill" values="white;#1F4282;white" keyTimes="0;0.5;0.6667" dur="6s"
-            repeatCount="indefinite" calcMode="discrete" />
-          <animate attributeName="stroke" values="#CBD5E1;#1F4282;#CBD5E1" keyTimes="0;0.5;0.6667" dur="6s"
-            repeatCount="indefinite" calcMode="discrete" />
+        <!-- Node6→Node5 midpoint (step 3, t=0.4286–0.5714) -->
+        <circle cx="764" cy="290" r="6" stroke-width="1.5">
+          <animate attributeName="fill" values="white;#1F4282;white" keyTimes="0;0.4286;0.5714" dur="7s" repeatCount="indefinite" calcMode="discrete" />
+          <animate attributeName="stroke" values="#CBD5E1;#1F4282;#CBD5E1" keyTimes="0;0.4286;0.5714" dur="7s" repeatCount="indefinite" calcMode="discrete" />
         </circle>
-        <!-- Maintain→Complete (step 4, t=0.6667–0.8333) -->
-        <circle cx="252" cy="340" r="6" stroke-width="1.5">
-          <animate attributeName="fill" values="white;#1F4282;white" keyTimes="0;0.6667;0.8333" dur="6s"
-            repeatCount="indefinite" calcMode="discrete" />
-          <animate attributeName="stroke" values="#CBD5E1;#1F4282;#CBD5E1" keyTimes="0;0.6667;0.8333" dur="6s"
-            repeatCount="indefinite" calcMode="discrete" />
+        <!-- Node5→Node4 midpoint (step 4, t=0.5714–0.7143) -->
+        <circle cx="498" cy="290" r="6" stroke-width="1.5">
+          <animate attributeName="fill" values="white;#1F4282;white" keyTimes="0;0.5714;0.7143" dur="7s" repeatCount="indefinite" calcMode="discrete" />
+          <animate attributeName="stroke" values="#CBD5E1;#1F4282;#CBD5E1" keyTimes="0;0.5714;0.7143" dur="7s" repeatCount="indefinite" calcMode="discrete" />
+        </circle>
+        <!-- Node4→Node3 midpoint (step 5, t=0.7143–0.8571) -->
+        <circle cx="231" cy="290" r="6" stroke-width="1.5">
+          <animate attributeName="fill" values="white;#1F4282;white" keyTimes="0;0.7143;0.8571" dur="7s" repeatCount="indefinite" calcMode="discrete" />
+          <animate attributeName="stroke" values="#CBD5E1;#1F4282;#CBD5E1" keyTimes="0;0.7143;0.8571" dur="7s" repeatCount="indefinite" calcMode="discrete" />
         </circle>
 
-        <!-- ===== ACTIVE DOT — halo + core, jumps node to node ===== -->
-        <circle fill="rgba(31,66,130,0.18)">
-          <animate attributeName="cx" calcMode="discrete" values="90;400;710;710;400;90"
-            keyTimes="0;0.1667;0.3333;0.5;0.6667;0.8333" dur="6s" repeatCount="indefinite" />
-          <animate attributeName="cy" calcMode="discrete" values="95;95;95;365;365;365"
-            keyTimes="0;0.1667;0.3333;0.5;0.6667;0.8333" dur="6s" repeatCount="indefinite" />
-          <animate attributeName="r" values="0;18;22;18;0" dur="1s" repeatCount="indefinite" calcMode="spline"
-            keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" />
-          <animate attributeName="opacity" values="0;0.6;0.3;0.1;0" dur="1s" repeatCount="indefinite" />
-        </circle>
-        <circle fill="#1F4282">
-          <animate attributeName="cx" calcMode="discrete" values="90;400;710;710;400;90"
-            keyTimes="0;0.1667;0.3333;0.5;0.6667;0.8333" dur="6s" repeatCount="indefinite" />
-          <animate attributeName="cy" calcMode="discrete" values="95;95;95;365;365;365"
-            keyTimes="0;0.1667;0.3333;0.5;0.6667;0.8333" dur="6s" repeatCount="indefinite" />
-          <animate attributeName="r" values="0;8;11;8;3;0" dur="1s" repeatCount="indefinite" calcMode="spline"
-            keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" />
-        </circle>
+       
 
-        <!-- ===== NODE 0 — Detect signal (col1, row1) ===== -->
+        <!-- ===== NODE 0 — Detect anomaly (col1, row1) ===== -->
         <g class="of-node-group of-node-0">
-          <rect x="20" y="50" width="160" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
-          <image [attr.href]="'../../assets/icons/1.png'" x="80" y="55" width="40" />
-          <text x="100" y="100" text-anchor="middle" class="of-node-label">Detect</text>
-          <text x="100" y="117" text-anchor="middle" class="of-node-label">indicators</text>
+          <rect x="20" y="50" width="155" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
+          <image [attr.href]="'../../assets/icons/1.png'" x="77" y="55" width="35" />
+          <text x="97" y="108" text-anchor="middle" class="of-node-label">Detect</text>
+          <text x="97" y="122" text-anchor="middle" class="of-node-label">indicators</text>
         </g>
 
-        <!-- ===== NODE 1 — Initiate coordination (col2, row1) ===== -->
+        <!-- ===== NODE 1 — Correlate signals (col2, row1) ===== -->
         <g class="of-node-group of-node-1">
-          <rect x="330" y="50" width="160" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
-          <image [attr.href]="'../../assets/icons/44.png'" x="390" y="55" width="40" />
-          <text x="410" y="100 " text-anchor="middle" class="of-node-label">Initiate</text>
-          <text x="410" y="117" text-anchor="middle" class="of-node-label">coordination</text>
+          <rect x="420" y="50" width="155" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
+          <image [attr.href]="'../../assets/icons/44.png'" x="480" y="55" width="35" />
+          <text x="497" y="108" text-anchor="middle" class="of-node-label">Initiate</text>
+          <text x="497" y="122" text-anchor="middle" class="of-node-label">coordination</text>
         </g>
 
-        <!-- ===== NODE 2 — Generate structured insights (col3, row1) ===== -->
+        <!-- ===== NODE 2 — Initiate coordination (col3, row1) ===== -->
         <g class="of-node-group of-node-2">
-          <rect x="640" y="50" width="160" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
-          <image [attr.href]="'../../assets/icons/47.png'" x="700" y="55" width="40" />
-          <text x="720" y="100" text-anchor="middle" class="of-node-label">Generate</text>
-          <text x="720" y="117" text-anchor="middle" class="of-node-label">structured insights</text>
-
+          <rect x="820" y="50" width="155" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
+          <image [attr.href]="'../../assets/icons/47.png'" x="877" y="55" width="40" />
+          <text x="897" y="108" text-anchor="middle" class="of-node-label">Share</text>
+          <text x="897" y="122" text-anchor="middle" class="of-node-label">Structured insights</text>
         </g>
 
-        <!-- ===== NODE 3 — Guide action (col3, row2) ===== -->
+        <!-- ===== NODE 3 — Guide action (col1, row2) ===== -->
         <g class="of-node-group of-node-3">
-          <rect x="640" y="300" width="160" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
-          <image [attr.href]="'../../assets/icons/7.png'" x="700" y="305" width="40" />
-          <text x="720" y="350" text-anchor="middle" class="of-node-label">Stabilize</text>
-          <text x="720" y="367" text-anchor="middle" class="of-node-label">communication</text>
+          <rect x="20" y="250" width="155" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
+          <image [attr.href]="'../../assets/icons/36.png'" x="77" y="260" width="40" />
+          <text x="97" y="308" text-anchor="middle" class="of-node-label">Continue Monitoring</text>
+          <text x="97" y="320" text-anchor="middle" class="of-node-label">and intervention</text>
         </g>
 
-        <!-- ===== NODE 4 — Maintain communication (col2, row2) ===== -->
+        <!-- ===== NODE 4 — Stabilize communication (col2, row2) ===== -->
         <g class="of-node-group of-node-4">
-          <rect x="330" y="300" width="160" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
-          <image [attr.href]="'../../assets/icons/2.png'" x="390" y="305" width="40" />
-          <text x="410" y="350" text-anchor="middle" class="of-node-label">Align</text>
-          <text x="410" y="367" text-anchor="middle" class="of-node-label">care teams</text>
+          <rect x="287" y="250" width="155" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
+          <image [attr.href]="'../../assets/icons/48.png'" x="350" y="260" width="30" />
+          <text x="364" y="308" text-anchor="middle" class="of-node-label">Enable Real-time</text>
+          <text x="364" y="320" text-anchor="middle" class="of-node-label">response</text>
         </g>
 
-        <!-- ===== NODE 5 — Complete handoff (col1, row2) ===== -->
+        <!-- ===== NODE 5 — Escalate if required (col3, row2) ===== -->
         <g class="of-node-group of-node-5">
-          <rect x="20" y="300" width="160" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
-          <image [attr.href]="'../../assets/icons/36.png'" x="80" y="305" width="40" />
-          <text x="100" y="350" text-anchor="middle" class="of-node-label">Continue monitoring</text>
-          <text x="100" y="367" text-anchor="middle" class="of-node-label">and intervention</text>
+          <rect x="554" y="250" width="155" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
+          <image [attr.href]="'../../assets/icons/53.png'" x="612" y="260" width="35" />
+          <text x="631" y="308" text-anchor="middle" class="of-node-label">Align </text>
+          <text x="631" y="320" text-anchor="middle" class="of-node-label">care teams</text>
+        </g>
+
+        <!-- ===== NODE 6 — Log outcome (col4, row2) ===== -->
+        <g class="of-node-group of-node-6">
+          <rect x="820" y="250" width="155" height="80" rx="14" class="of-node-card" filter="url(#of-shadow)" />
+          <image [attr.href]="'../../assets/icons/7.png'" x="870" y="260" width="50" />
+          <text x="897" y="308" text-anchor="middle" class="of-node-label">Stabilize</text>
+          <text x="897" y="320" text-anchor="middle" class="of-node-label">communication</text>
         </g>
       </svg>
     </div>
