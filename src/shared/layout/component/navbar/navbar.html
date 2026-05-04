@@ -141,27 +141,27 @@
           <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">CASE 3</a>
         </div>
       </div> -->
-      <a  class="nav-link" (click)="mobileMenuOpen=false">CASE STUDIES</a>
-
-      <a routerLink="/about" class="nav-link" (click)="mobileMenuOpen=false">COMPANY</a>
       <!-- <a  class="nav-link" (click)="mobileMenuOpen=false">CASE STUDIES</a> -->
-
+      
       <!-- Partners Dropdown -->
       <!-- <div class="nav-dropdown" [class.active]="openDropdown==='partners'"
-           (mouseenter)="setDropdown('partners')" (mouseleave)="setDropdown(null)">
-        <span class="nav-link dropdown-trigger" (click)="toggleDropdown('partners')">
-          PARTNERS
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <div class="dropdown-menu">
-          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Technology Partners</a>
-          <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Integration Partners</a>
-        </div>
-      </div> -->
+      (mouseenter)="setDropdown('partners')" (mouseleave)="setDropdown(null)">
+      <span class="nav-link dropdown-trigger" (click)="toggleDropdown('partners')">
+        PARTNERS
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div class="dropdown-menu">
+        <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Technology Partners</a>
+        <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Integration Partners</a>
+      </div>
+    </div> -->
+    <a routerLink="/casestudies/casestudies" class="nav-link" (click)="mobileMenuOpen=false">CASE STUDIES</a>
 
-      <a  class="nav-link" (click)="mobileMenuOpen=false">CONTACT</a>
+    <a routerLink="/about" class="nav-link" (click)="mobileMenuOpen=false">COMPANY</a>
+
+    <a routerLink="/contact" class="nav-link" (click)="mobileMenuOpen=false">CONTACT</a>
     </div>
 
     <!-- CTA Button -->

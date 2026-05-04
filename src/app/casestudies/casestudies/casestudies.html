@@ -1,0 +1,150 @@
+<!--     HERO SECTION — same as Home -->
+<section class="ab-hero">
+    <div class="ab-hero__inner">
+        <h1 class="ab-hero__title">Turn Operational <br>
+Signals into Immediate Action.</h1>
+        <p class="ab-hero__sub">
+            Explore how QubiSense enables organizations to detect, understand, and act on operational events
+ as they happen, across industries and environments.
+
+        </p>
+        <!-- <button class="btn-slider-cta mt-2" type="button">
+            Explore the Architecture &#8599;
+
+        </button>
+        <button class="btn-slider-cta ms-1 mt-2" type="button" style="background: #82B6DB !important;">
+            Request a Demo &#8599;
+
+        </button> -->
+    </div>
+</section>
+
+<!-- section 2 -->
+<section class="q-product">
+    <div class="container-custom">
+        <div class="q-product__grid">
+            <div class="q-product__media">
+                <img src="../../assets/usecases.png" alt="Q-Robo Robotics Platform" class="q-product__img" />
+            </div>
+            <div class="q-product__content">
+                <h2 class="q-product__title">
+                  <b> Most systems collect data, <br> 
+but few act on it in time.</b> 
+                </h2>
+                <p class="q-product__desc" style="color: #444444; font-size: 16px;">
+                   QubiSense brings intelligence closer to where events occur, enabling faster decisions, coordinated responses, and real-time control across complex operations.
+<br>Learn how our clients have benefited from our expertise across different use cases.
+
+
+
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="decision-section-scale">
+    <div class="container-custom">
+        <div class="decision-scale-wrap">
+
+            <!-- Header Row -->
+            <div class="outcomes-header" style="display: flex; justify-content: center;">
+
+                <div class="outcomes-desc-col " style="max-width: 1100px; text-align: center;">
+                    <h2 class="mb-3" style="font-size: 35px; font-weight: 500;">Use Cases </h2>
+                    
+                    <div class="outcomes-buttons d-flex justify-content-center gap-3 mt-4">
+                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 0" (click)="setActiveTab(0)" type="button">SEE WHAT'S CHANGING</button>
+                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 1" (click)="setActiveTab(1)" type="button">TRACK WHAT'S MOVING</button>
+                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 2" (click)="setActiveTab(2)" type="button">PREVENT WHAT BREAKS</button>
+                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 3" (click)="setActiveTab(3)" type="button">ACT WHEN IT MATTERS</button>
+                    </div>
+                    <p class="outcomes-desc text-center mt-2">
+                        {{ tabDescriptions[activeTab] }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cards Carousel -->
+            <div class="outcomes-carousel-wrap">
+                <!-- <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
+                    aria-label="Previous">&#8249;</button> -->
+
+                <div class="outcomes-track-outer">
+                    <div class="outcomes-track" [style.transform]="'translateX(-' + outcomeSlide * 20 + '%)'">
+
+                        <div class="outcome-card" *ngFor="let card of tabCards[activeTab]">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img [src]="card.img" [alt]="card.title">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <h3 class="outcome-card-title">{{card.title}}</h3>
+                                    <p class="outcome-card-desc">{{card.desc}}</p>
+                                    <!-- <p class="outcome-card-title_industries">Industries</p>
+                                    <div class="outcome-tags">
+                                        <span class="outcome-tag" *ngFor="let industry of card.industries">{{industry}}</span>
+                                    </div> -->
+                                    <div class="outcome-result">
+                                        <span class="outcome-result-label">Client</span>
+                                        <p class="outcome-result-text">{{card.outcome}}</p>
+                                    </div>
+                                    <button class="btn outcomes-cta-btn mt-3 text-center" type="button" (click)="navigateTo(card.route)">Explore Use
+                                        Cases &#8599;</button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <!-- <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
+                    aria-label="Next">&#8250;</button> -->
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- last section -->
+<section class="purpose-section" data-testid="purpose-section">
+    <div class="purpose-banner">
+        <!-- Decorative wave SVGs -->
+        <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)"
+                stroke-width="60" fill="none" />
+            <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)"
+                stroke-width="50" fill="none" />
+        </svg>
+        <svg class="purpose-wave purpose-wave--right" viewBox="0 0 300 300" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-20 100 C 60 30, 120 170, 200 100 S 300 30, 360 100" stroke="rgba(255,255,255,0.08)"
+                stroke-width="60" fill="none" />
+            <path d="M0 160 C 80 90, 140 230, 220 160 S 320 90, 380 160" stroke="rgba(255,255,255,0.05)"
+                stroke-width="50" fill="none" />
+        </svg>
+
+        <div class="purpose-banner-content">
+            <h2 class="purpose-banner-title">Decisions Define Outcomes
+            </h2>
+            <p class="purpose-banner-sub">
+                Operational failures rarely stem from a lack of data; they occur when decisions are delayed <br>
+QubiSense enables organizations to move from monitoring operations to controlling outcomes, across <br> environments where timing, coordination, and reliability matter most.
+</p>
+
+
+            <div class="purpose-banner-cta">
+
+                <button class="purpose-btn-outline" type="button" data-testid="purpose-btn-architect"
+                    >
+                    SEE HOW THIS APPLIES TO YOU &#8599;
+                </button>
+            </div>
+        </div>
+    </div>
+</section>

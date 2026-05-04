@@ -7,12 +7,12 @@ export const routes: Routes = [
     component: Layout,
     children: [
       { path: '', loadComponent: () => import('./home/home').then(m => m.HomeComponent) },
+      { path: 'technology', loadComponent: () => import('./technology/technology/technology').then(m => m.Technology) },
       { path: 'about', loadComponent: () => import('./about/about').then(m => m.AboutComponent) },
       { path: 'products/q-robo', loadComponent: () => import('./products/q-robo/q-robo').then(m => m.QRobo) },
       { path: 'products/qubisecure', loadComponent: () => import('./products/qubisecure/qubisecure').then(m => m.Qubisecure) },
       { path: 'products/qubimodel', loadComponent: () => import('./products/qubimodel/qubimodel').then(m => m.Qubimodel) },
       { path: 'products/qubitenacious', loadComponent: () => import('./products/qubitenacious/qubitenacious').then(m => m.Qubitenacious) },
-      { path: 'technology', loadComponent: () => import('./technology/technology/technology').then(m => m.Technology) },
       { path: 'usecases/overview', loadComponent: () => import('./usecases/overview/overview').then(m => m.Overview) },
       { path: 'usecases/incident-coordination', loadComponent: () => import('./usecases/incident-coordination/incident-coordination').then(m => m.IncidentCoordination) },
       { path: 'usecases/assettracking', loadComponent: () => import('./usecases/assettracking/assettracking').then(m => m.Assettracking) },
@@ -26,6 +26,9 @@ export const routes: Routes = [
       { path: 'usecases/safetymonitoring', loadComponent: () => import('./usecases/safetymonitoring/safetymonitoring').then(m => m.Safetymonitoring) },
       { path: 'usecases/smartbadge', loadComponent: () => import('./usecases/smartbadge/smartbadge').then(m => m.Smartbadge) },
       { path: 'usecases/smartbuilding', loadComponent: () => import('./usecases/smartbuilding/smartbuilding').then(m => m.Smartbuilding) },
+      { path: 'casestudies/casestudies', loadComponent: () => import('./casestudies/casestudies/casestudies').then(m => m.Casestudies) },
+      { path: 'contact', loadComponent: () => import('./contact/contact').then(m => m.Contact) },
+      { path: '**', redirectTo: '' }
     ]
   }
 ];
