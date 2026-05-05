@@ -1,6 +1,5 @@
-
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Component, HostListener } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { environment } from '../../../environment';
@@ -16,7 +15,9 @@ import { CommonModule } from '@angular/common';
 export class Casestudies {
 
 
- showBackToTop = false;
+  @ViewChild('trackOuter') trackOuter!: ElementRef<HTMLElement>;
+
+  showBackToTop = false;
   openFaqId: string | null = 'problems';
   showIndustrySection = false;
   mobileMenuOpen = false;
@@ -32,46 +33,54 @@ export class Casestudies {
   private sliderInterval: ReturnType<typeof setInterval> | null = null;
 
   outcomeSlide = 0;
-  totalOutcomeSlides = 5;
+  totalOutcomeSlides = 6;
   activeTab = 0;
+
+  get trackOffset(): number {
+    if (!this.trackOuter) return 0;
+    const outerWidth = this.trackOuter.nativeElement.offsetWidth;
+    // 2 cards visible per page on desktop → each page = outerWidth px
+    return -(this.outcomeSlide * outerWidth);
+  }
 
   tabCards: { img: string; title: string; desc: string; industries: string[]; outcome: string; route: string }[][] = [
     // Tab 0: SEE WHAT'S CHANGING
     [
       { img: '../../assets/usecase/case1.png', title: 'Cold Chain Monitoring', desc: 'Detect temperature deviations early and predict product risk across complex pharmaceutical distribution networks in real time', industries: ['Logistics', 'Food Supply Chain', 'Pharmaceuticals'], outcome: 'A large pharmaceutical distributor managing temperature-sensitive shipments across multi-location logistics networks', route: 'usecases/coldchain' },
       { img: '../../assets/usecase/case2.png', title: 'Smart Building', desc: 'Enable real-time control of energy, occupancy, and environmental systems across distributed buildings without relying on centralized processing', industries: ['Commercial Real Estate', 'Airports', 'Campuses', 'Data Centers'], outcome: 'A large pharmaceutical distributor managing temperature-sensitive shipments across multi-location logistics networks', route: 'usecases/smartbuilding' },
+      { img: '../../assets/usecase/case3.png', title: 'Asset Tracking and Compliance', desc: 'Track high-value assets with precision while maintaining compliance and real-time visibility across distributed operational environments', industries: ['Logistics', 'Transportation', 'Field Services'], outcome: 'An enterprise managing high-value, compliance-critical assets across distributed facilities', route: 'usecases/fleetmanagement' },
+      { img: '../../assets/usecase/case4.png', title: 'Predictive & Preventive Maintenance', desc: 'Reduce unplanned downtime by detecting anomalies early and coordinating corrective actions across machines, sensors, and production systems', industries: ['Manufacturing', 'Automotive', 'Energy'], outcome: 'A global automotive manufacturer operating high-precision, sensor-driven production lines', route: 'usecases/predictivemaintenance' },
+      { img: '../../assets/usecase/case5.png', title: 'Safety and Compliance Monitoring', desc: 'Maintain workforce safety and enforce compliance in real time across industrial environments, where delayed response can increase operational risk', industries: ['Emergency Services', 'Public Safety', 'Healthcare'], outcome: 'A large-scale manufacturing facility managing workforce safety and operational compliance in real time', route: 'usecases/incident-coordination' },
+      { img: '../../assets/usecase/case6.png', title: 'Real-Time Production Line Coordination', desc: 'Coordinate machines, robots, and production systems in real time to prevent disruptions and maintain continuity across high-speed manufacturing lines', industries: ['Emergency Services', 'Public Safety', 'Healthcare'], outcome: 'An advanced automotive production plant running tightly synchronized robotic and assembly operations', route: 'usecases/realtimeprod' },
       // { img: 'assets/coldchain.png', title: 'Patient and Facility Monitoring', desc: 'Track patient conditions and facility environments in real time to support faster intervention.', industries: ['Hospitals', 'Clinics', 'Elder Care Facilities'], outcome: 'Enhance care quality and operational responsiveness', route: 'usecases/patientmanagement' },
     ],
     // Tab 1: TRACK WHAT'S MOVING
     [
-      { img: '../../assets/usecase/case3.png', title: 'Asset Tracking and Compliance', desc: 'Track high-value assets with precision while maintaining compliance and real-time visibility across distributed operational environments', industries: ['Logistics', 'Transportation', 'Field Services'], outcome: 'An enterprise managing high-value, compliance-critical assets across distributed facilities', route: 'usecases/fleetmanagement' },
       // { img: 'assets/coldchain.png', title: 'Smart Badge', desc: 'Enable real-time tracking of personnel movement, access, and interactions across environments.', industries: ['Corporate Offices', 'Secure Facilities', 'Manufacturing'], outcome: 'Strengthen security and operational awareness', route: 'usecases/smartbadge' },
       // { img: 'assets/coldchain.png', title: 'Asset Tracking', desc: 'Enable real-time tracking of personnel movement, access, and interactions across environments.', industries: ['Corporate Offices', 'Secure Facilities', 'Manufacturing'], outcome: 'Strengthen security and operational awareness', route: 'usecases/assettracking' },
     ],
     // Tab 2: PREVENT WHAT BREAKS
     [
-      { img: '../../assets/usecase/case4.png', title: 'Predictive & Preventive Maintenance', desc: 'Reduce unplanned downtime by detecting anomalies early and coordinating corrective actions across machines, sensors, and production systems', industries: ['Manufacturing', 'Automotive', 'Energy'], outcome: 'A global automotive manufacturer operating high-precision, sensor-driven production lines', route: 'usecases/predictivemaintenance' },
       // { img: '../../assets/usecase/case3.png', title: 'Pipeline Operations and Monitoring Systems', desc: 'Monitor pipeline conditions continuously to detect leaks, pressure, and risks.', industries: ['Oil and Gas', 'Energy Infrastructure', 'Petrochemical Industry'], outcome: 'Improve safety and prevent operational loss', route: 'usecases/pipelinintegrity' },
       // { img: '../../assets/usecase/case3.png', title: 'EV Thermal Risk Triage in Field Conditions', desc: 'Detect and respond to battery thermal risks in real-world operating environments.', industries: ['Automotive', 'EV Infrastructure', 'Fleet Operations'], outcome: 'Prevent safety incidents and equipment damage', route: 'usecases/evthermal' },
     ],
     // Tab 3: ACT WHEN IT MATTERS
     [
-      { img: '../../assets/usecase/case5.png', title: 'Safety and Compliance Monitoring', desc: 'Maintain workforce safety and enforce compliance in real time across industrial environments, where delayed response can increase operational risk', industries: ['Emergency Services', 'Public Safety', 'Healthcare'], outcome: 'A large-scale manufacturing facility managing workforce safety and operational compliance in real time', route: 'usecases/incident-coordination' },
-      { img: '../../assets/usecase/case6.png', title: 'Real-Time Production Line Coordination', desc: 'Coordinate machines, robots, and production systems in real time to prevent disruptions and maintain continuity across high-speed manufacturing lines', industries: ['Emergency Services', 'Public Safety', 'Healthcare'], outcome: 'An advanced automotive production plant running tightly synchronized robotic and assembly operations', route: 'usecases/realtimeprod' },
       // { img: '../../assets/usecase/case3.png', title: 'Safety and Compliance Monitoring', desc: 'Enable real-time alignment between field teams, specialists, and response units during critical situations.', industries: ['Emergency Services', 'Public Safety', 'Healthcare'], outcome: 'Faster decisions and coordinated response when every second counts', route: 'usecases/safetymonitoring' },
     ],
   ];
 
   currentCardIndex = 0;
-  totalCards = 5;
-  cardDots = [0, 1, 2, 3, 4];
+  totalCards = 6;
+  cardDots = [0, 1, 2, 3, 4, 5];
   private cardSliderInterval: ReturnType<typeof setInterval> | null = null;
 
   private getMaxOutcomeSlide(): number {
-    if (typeof window === 'undefined') return 2;
-    if (window.innerWidth >= 768) return this.totalOutcomeSlides - 3;  // 2
-    if (window.innerWidth >= 576) return this.totalOutcomeSlides - 2;  // 3
-    return this.totalOutcomeSlides - 1;                                 // 4
+    const cards = this.tabCards[this.activeTab].length;
+    if (typeof window === 'undefined') return Math.ceil(cards / 2) - 1;
+    if (window.innerWidth >= 768) return Math.ceil(cards / 2) - 1;  // 2 cards per page
+    if (window.innerWidth >= 576) return cards - 2;                   // 2 cards per page (tablet)
+    return cards - 1;                                                  // 1 card per page (mobile)
   }
 
   tabDescriptions: string[] = [

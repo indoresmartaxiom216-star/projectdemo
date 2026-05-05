@@ -1,10 +1,9 @@
 <!--     HERO SECTION — same as Home -->
 <section class="ab-hero">
     <div class="ab-hero__inner">
-        <h1 class="ab-hero__title">Turn Operational <br>
-Signals into Immediate Action.</h1>
+        <h1 class="ab-hero__title"> Case Studies </h1>
         <p class="ab-hero__sub">
-            Explore how QubiSense enables organizations to detect, understand, and act on operational events
+            Explore how QubiSense enables organizations to detect, understand, and act on operational events <br>
  as they happen, across industries and environments.
 
         </p>
@@ -20,7 +19,7 @@ Signals into Immediate Action.</h1>
 </section>
 
 <!-- section 2 -->
-<section class="q-product">
+<!-- <section class="q-product">
     <div class="container-custom">
         <div class="q-product__grid">
             <div class="q-product__media">
@@ -41,7 +40,7 @@ but few act on it in time.</b>
             </div>
         </div>
     </div>
-</section>
+</section> -->
 
 
 
@@ -53,14 +52,15 @@ but few act on it in time.</b>
             <div class="outcomes-header" style="display: flex; justify-content: center;">
 
                 <div class="outcomes-desc-col " style="max-width: 1100px; text-align: center;">
-                    <h2 class="mb-3" style="font-size: 35px; font-weight: 500;">Use Cases </h2>
+                    <h2 class="mb-3" style="font-size: 35px; font-weight: 500;">Turn Operational <br>
+Signals into <span style="color: #1F4282;">Immediate Action.</span> </h2>
                     
-                    <div class="outcomes-buttons d-flex justify-content-center gap-3 mt-4">
+                    <!-- <div class="outcomes-buttons d-flex justify-content-center gap-3 mt-4">
                         <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 0" (click)="setActiveTab(0)" type="button">SEE WHAT'S CHANGING</button>
                         <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 1" (click)="setActiveTab(1)" type="button">TRACK WHAT'S MOVING</button>
                         <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 2" (click)="setActiveTab(2)" type="button">PREVENT WHAT BREAKS</button>
                         <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 3" (click)="setActiveTab(3)" type="button">ACT WHEN IT MATTERS</button>
-                    </div>
+                    </div> -->
                     <p class="outcomes-desc text-center mt-2">
                         {{ tabDescriptions[activeTab] }}
                     </p>
@@ -69,11 +69,11 @@ but few act on it in time.</b>
 
             <!-- Cards Carousel -->
             <div class="outcomes-carousel-wrap">
-                <!-- <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
-                    aria-label="Previous">&#8249;</button> -->
+                <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
+                    aria-label="Previous">&#8249;</button>
 
-                <div class="outcomes-track-outer">
-                    <div class="outcomes-track" [style.transform]="'translateX(-' + outcomeSlide * 20 + '%)'">
+                <div class="outcomes-track-outer" #trackOuter>
+                    <div class="outcomes-track" [style.transform]="'translateX(' + trackOffset + 'px)'">
 
                         <div class="outcome-card" *ngFor="let card of tabCards[activeTab]">
                             <div class="outcome-card-inner">
@@ -101,8 +101,8 @@ but few act on it in time.</b>
                     </div>
                 </div>
 
-                <!-- <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
-                    aria-label="Next">&#8250;</button> -->
+                <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
+                    aria-label="Next">&#8250;</button>
             </div>
 
         </div>
