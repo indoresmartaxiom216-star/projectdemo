@@ -79,6 +79,7 @@ Signals into <span style="color: #1F4282;">Immediate Action.</span> </h2>
                             <div class="outcome-card-inner">
                                 <div class="outcome-card-img">
                                     <img [src]="card.img" [alt]="card.title">
+                                    <span class="outcome-card-tag" *ngIf="card.tag">{{ card.tag }}</span>
                                 </div>
                                 <div class="outcome-card-body">
                                     <h3 class="outcome-card-title">{{card.title}}</h3>
