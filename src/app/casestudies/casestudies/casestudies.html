@@ -75,7 +75,7 @@ Signals into <span style="color: #1F4282;">Immediate Action.</span> </h2>
                 <div class="outcomes-track-outer" #trackOuter>
                     <div class="outcomes-track" [style.transform]="'translateX(' + trackOffset + 'px)'">
 
-                        <div class="outcome-card" *ngFor="let card of tabCards[activeTab]">
+                        <div class="outcome-card" *ngFor="let card of tabCards[activeTab]; let i = index">
                             <div class="outcome-card-inner">
                                 <div class="outcome-card-img">
                                     <img [src]="card.img" [alt]="card.title">
@@ -92,8 +92,20 @@ Signals into <span style="color: #1F4282;">Immediate Action.</span> </h2>
                                         <span class="outcome-result-label">Client</span>
                                         <p class="outcome-result-text">{{card.outcome}}</p>
                                     </div>
-                                    <button class="btn outcomes-cta-btn mt-3 text-center" type="button" (click)="navigateTo(card.route)">Explore Use
-                                        Cases &#8599;</button>
+                                    <div class="button">
+                                        <button class="btn outcomes-cta-btn mt-5 text-center" type="button" (click)="navigateTo(card.route)">Explore Use
+                                            Cases &#8599;</button>
+                                        <button class="btn outcomes-cta-btn mt-3 text-center ms-2" 
+                type="button" 
+                (click)="openMoreInfoModal(card, i)" 
+                [disabled]="isLoadingPDF && loadingCardIndex === i"
+                [style.background]="isLoadingPDF && loadingCardIndex === i ? '#6c757d' : ''"
+                [style.cursor]="isLoadingPDF && loadingCardIndex === i ? 'not-allowed' : 'pointer'">
+    <span *ngIf="isLoadingPDF && loadingCardIndex === i" style="display: inline-block; margin-right: 8px; font-weight: bold;">⏳</span>
+    {{ isLoadingPDF && loadingCardIndex === i ? 'Loading...' : 'More Info' }} &#8599;
+</button>
+
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -149,3 +161,80 @@ QubiSense enables organizations to move from monitoring operations to controllin
         </div>
     </div>
 </section>
+
+<!-- More Info Modal -->
+<div class="modal fade" id="moreInfoModal" tabindex="-1" aria-labelledby="moreInfoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="moreInfoModalLabel">Request More Information</h5>
+                <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-4">
+                    <!-- Left: Contact Form -->
+                    <div class="col-md-6">
+                        <h6 class="fw-semibold mb-3">Contact Details</h6>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="company" class="form-label">Company</label>
+                                <input type="text" class="form-control" id="company" name="company">
+                            </div>
+                            <button type="button" class="btn btn-primary w-100"
+                                    (click)="onContactFormSubmit()"
+                                    [disabled]="isSubmitting">
+                                <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+                                {{ isSubmitting ? 'Sending...' : 'Submit' }}
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: PDF Preview + Download -->
+                    <div class="col-md-6 d-flex flex-column">
+                        <h6 class="fw-semibold mb-3">Case Study PDF</h6>
+                        <div class="flex-grow-1 d-flex flex-column align-items-center justify-content-center"
+                             style="border:1px solid #e0e0e0; border-radius:8px; min-height:300px; background:#fafafa; padding:16px;">
+
+                            <!-- Loading state -->
+                            <div *ngIf="isLoadingPDF" class="text-center">
+                                <div class="spinner-border text-primary mb-2"></div>
+                                <p class="text-muted mb-0">Generating PDF...</p>
+                            </div>
+
+                            <!-- PDF ready -->
+                            <div *ngIf="!isLoadingPDF && safePdfUrl" class="text-center w-100">
+                                <div style="font-size:48px; margin-bottom:12px;">📄</div>
+                                <p class="fw-semibold mb-1" style="color:#1F4282;">PDF Ready!</p>
+                                <p class="text-muted mb-3" style="font-size:13px;">
+                                    {{ selectedCard?.title }} — Case Study
+                                </p>
+                                <a [href]="safePdfUrl"
+                                   [download]="(selectedCard?.title || 'QubiSense') + '-Case-Study.pdf'"
+                                   class="btn btn-primary px-4">
+                                    ⬇ Download PDF
+                                </a>
+                            </div>
+
+                            <!-- Not generated yet -->
+                            <div *ngIf="!isLoadingPDF && !safePdfUrl" class="text-center">
+                                <p class="text-muted mb-0">PDF not available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

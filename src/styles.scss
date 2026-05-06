@@ -84,11 +84,43 @@ button {
     padding: 0 24px;
   }
 }
-.hide-scroll::-webkit-scrollbar {
- // display: none; /* Chrome, Safari */
-}
 
 // .hide-scroll {
 //   -ms-overflow-style: none;  /* IE */
 //   scrollbar-width: none;     /* Firefox */
 // }
+
+/* Custom Spinner Styles */
+.spinner-border {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+  border: 0.125em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-border 0.75s linear infinite;
+}
+
+.spinner-border-sm {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-width: 0.1em;
+}
+
+@keyframes spinner-border {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Ensure spinner is visible */
+.me-2 {
+  margin-right: 0.5rem !important;
+}

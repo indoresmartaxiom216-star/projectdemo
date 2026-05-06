@@ -80,39 +80,93 @@
             <div class="ct-form-card-inner">
                 <h3 class="ct-form-title">Share your details and let's identify where real-time decisions matter.</h3>
 
-                <div class="ct-form-fields">
-                    <div class="ct-field-group">
-                        <label class="ct-label">Full name <span class="ct-required">*</span></label>
-                        <input class="ct-input" type="text" placeholder="Enter your full name" />
-                    </div>
-                    <div class="ct-field-group">
-                        <label class="ct-label">Work email <span class="ct-required">*</span></label>
-                        <input class="ct-input" type="email" placeholder="Enter your work email" />
-                    </div>
-                    <div class="ct-field-group">
-                        <label class="ct-label">Phone number <span class="ct-required">*</span></label>
-                        <input class="ct-input" type="tel" placeholder="Enter your phone number" />
-                    </div>
-                    <div class="ct-field-group">
-                        <label class="ct-label">Company Name <span class="ct-required">*</span></label>
-                        <input class="ct-input" type="text" placeholder="Enter your company name" />
-                    </div>
-                    <div class="ct-field-group">
-                        <label class="ct-label">Designation <span class="ct-required">*</span></label>
-                        <input class="ct-input" type="text" placeholder="Enter your designation" />
-                    </div>
+                <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+                    <div class="ct-form-fields">
 
-                    <button class="ct-btn">
-                        SUBMIT
-                        <span class="ct-btn__arrow">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                                <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
-                                <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                            </svg>
-                        </span>
-                    </button>
-                </div>
+                        <!-- Full Name -->
+                        <div class="ct-field-group">
+                            <label class="ct-label">Full name <span class="ct-required">*</span></label>
+                            <input class="ct-input"
+                                   [class.ct-input--error]="f['name'].invalid && f['name'].touched"
+                                   type="text"
+                                   placeholder="Enter your full name"
+                                   formControlName="name" />
+                            <span class="ct-error" *ngIf="f['name'].invalid && f['name'].touched">
+                                Please enter your full name.
+                            </span>
+                        </div>
+
+                        <!-- Work Email -->
+                        <div class="ct-field-group">
+                            <label class="ct-label">Work email <span class="ct-required">*</span></label>
+                            <input class="ct-input"
+                                   [class.ct-input--error]="f['email'].invalid && f['email'].touched"
+                                   type="email"
+                                   placeholder="Enter your work email"
+                                   formControlName="email" />
+                            <span class="ct-error" *ngIf="f['email'].invalid && f['email'].touched">
+                                Please enter a valid email address.
+                            </span>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="ct-field-group">
+                            <label class="ct-label">Phone number <span class="ct-required">*</span></label>
+                            <input class="ct-input"
+                                   [class.ct-input--error]="f['contact'].invalid && f['contact'].touched"
+                                   type="tel"
+                                   placeholder="Enter your phone number"
+                                   formControlName="contact" />
+                            <span class="ct-error" *ngIf="f['contact'].invalid && f['contact'].touched">
+                                Please enter a valid phone number.
+                            </span>
+                        </div>
+
+                        <!-- Company Name -->
+                        <div class="ct-field-group">
+                            <label class="ct-label">Company Name <span class="ct-required">*</span></label>
+                            <input class="ct-input"
+                                   [class.ct-input--error]="f['company'].invalid && f['company'].touched"
+                                   type="text"
+                                   placeholder="Enter your company name"
+                                   formControlName="company" />
+                            <span class="ct-error" *ngIf="f['company'].invalid && f['company'].touched">
+                                Please enter your company name.
+                            </span>
+                        </div>
+
+                        <!-- Designation -->
+                        <div class="ct-field-group">
+                            <label class="ct-label">Designation <span class="ct-required">*</span></label>
+                            <input class="ct-input"
+                                   [class.ct-input--error]="f['designation'].invalid && f['designation'].touched"
+                                   type="text"
+                                   placeholder="Enter your designation"
+                                   formControlName="designation" />
+                            <span class="ct-error" *ngIf="f['designation'].invalid && f['designation'].touched">
+                                Please enter your designation.
+                            </span>
+                        </div>
+
+                        <!-- Success / Error messages -->
+                        <p class="ct-success-msg" *ngIf="successMsg">{{ successMsg }}</p>
+                        <p class="ct-error-msg"   *ngIf="errorMsg">{{ errorMsg }}</p>
+
+                        <!-- Submit Button -->
+                        <button class="ct-btn" type="submit" [disabled]="isLoading">
+                            <span *ngIf="!isLoading">SUBMIT</span>
+                            <span *ngIf="isLoading">SENDING...</span>
+                            <span class="ct-btn__arrow" *ngIf="!isLoading">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
+                                    <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </button>
+
+                    </div>
+                </form>
             </div>
         </div>
 
@@ -126,50 +180,47 @@
     <div class="address-container">
         <h2 class="address-title">Our Global Offices</h2>
         <div class="address-grid">
-                      
 
-            <!-- Los Gatos Office -->
+            <!-- US Office -->
             <div class="address-card">
                 <h3 class="office-name">US Office :</h3>
                 <div class="address-details">
                     <p class="address-text">
-                        28 Geary St, STE 650 ,PMB 554,San Francisco ,CA 94108 USA
+                        28 Geary St, STE 650, PMB 554, San Francisco, CA 94108 USA
                     </p>
                     <div class="contact-info">
                         <p class="phone">
                             <span class="contact-label">Phone:</span>
-                            <a href="tel:+1(775)250-1322">+1(775)250-1322</a>
+                            <a href="tel:+17752501322">+1(775)250-1322</a>
                         </p>
                         <p class="email">
                             <span class="contact-label">Email:</span>
-                            <a href="mailto:info@qubisense.com">info@qubisense.com</a>
+                            <a href="mailto:info@qubisense.com">info&#64;qubisense.com</a>
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Indore Office -->
+            <!-- India Office -->
             <div class="address-card">
                 <h3 class="office-name">India Office :</h3>
                 <div class="address-details">
                     <p class="address-text">
-                        216/2nd Floor, Apollo Premier ,Vijay Nagar,
-Indore , MP 452010 IN
- 
+                        216/2nd Floor, Apollo Premier, Vijay Nagar,
+                        Indore, MP 452010 IN
                     </p>
                     <div class="contact-info">
                         <p class="phone">
                             <span class="contact-label">Phone:</span>
-                            <a href="tel:+91 73136-01090">+91 73136-01090</a>
+                            <a href="tel:+917313601090">+91 73136-01090</a>
                         </p>
                         <p class="email">
                             <span class="contact-label">Email:</span>
-                            <a href="mailto:info@qubisense.com">info@qubisense.com</a>
+                            <a href="mailto:info@qubisense.com">info&#64;qubisense.com</a>
                         </p>
                     </div>
                 </div>
             </div>
-            
 
         </div>
     </div>

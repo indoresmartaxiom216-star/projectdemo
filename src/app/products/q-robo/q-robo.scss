@@ -593,7 +593,7 @@
 
 .q-matters__title {
   font-size: 2.6rem;
-  font-weight: 800;
+  font-weight: 500;
   color: #ffffff;
   line-height: 1.15;
   letter-spacing: -0.5px;
@@ -853,7 +853,7 @@
    ======================================== */
 .purpose-section {
   // background-color: var(--bg-white);
-  padding: 50px 24px 0px;
+  padding: 50px 24px ;
 }
 
 .purpose-banner {
@@ -866,10 +866,12 @@
 url(../../assets/q-product-2.png) top / cover no-repeat;
   border-radius: 20px;
   overflow: hidden;
-  padding: 72px 48px 180px;
+  padding: 72px 48px 135px;
   text-align: center;
-  max-width: 750px;
+  max-width: 1150px;
   margin: 0 auto;
+  background-position: center;
+  background-size: 100% 160%;
 }
 
 .purpose-wave {
@@ -902,8 +904,8 @@ url(../../assets/q-product-2.png) top / cover no-repeat;
   color: #ffffff;
   line-height: 1.15;
   letter-spacing: -0.5px;
-  margin: 0 0 20px;
-  text-align: left;
+  margin: 0 0 10px;
+  text-align: center;
 }
 
 .purpose-banner-sub {

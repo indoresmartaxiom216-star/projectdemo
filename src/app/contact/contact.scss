@@ -292,6 +292,38 @@ $border:      rgba(27, 106, 255, 0.12);
   }
 }
 
+/* Validation styles */
+.ct-input--error {
+  border-color: #e53e3e !important;
+  background: #fff5f5;
+}
+
+.ct-error {
+  font-size: 11px;
+  color: #e53e3e;
+  margin-top: 2px;
+}
+
+.ct-success-msg {
+  font-size: 13px;
+  color: #276749;
+  background: #f0fff4;
+  border: 1px solid #9ae6b4;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 0;
+}
+
+.ct-error-msg {
+  font-size: 13px;
+  color: #c53030;
+  background: #fff5f5;
+  border: 1px solid #fed7d7;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 0;
+}
+
 .ct-btn {
   display: flex;
   align-items: center;
