@@ -252,7 +252,9 @@
   }
 
   &:hover {
-    background: #1B6AFF;
+    background: transparent;
+    border: 1px solid #0a1f4e;
+    color: #0a1f4e;
     transform: translateY(-1px);
   }
 

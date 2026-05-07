@@ -262,52 +262,28 @@ export class Casestudies {
 
   // Modal and PDF functionality
   async openMoreInfoModal(card: any, cardIndex: number): Promise<void> {
-    console.log(' Button clicked - Starting loader for card:', cardIndex);
-    
-    // Set loading state immediately
+    // Set state
     this.isLoadingPDF = true;
     this.loadingCardIndex = cardIndex;
     this.selectedCard = card;
-    
-    console.log(' Loading state set:', {
-      isLoadingPDF: this.isLoadingPDF,
-      loadingCardIndex: this.loadingCardIndex,
-      cardIndex: cardIndex
-    });
-    
-    // Force change detection to show loader immediately
+    this.safePdfUrl = null;
+    this._pdfBlob = null;
     this.cdr.detectChanges();
-    
-    // Wait a moment to ensure loader is visible
-    await new Promise(resolve => setTimeout(resolve, 100));
-    
+
+    // ✅ Step 1: Modal TURANT kholo — user ko wait nahi karna padega
+    this.showModal();
+
+    // ✅ Step 2: PDF background mein generate karo (modal already open hai)
     try {
-      // Fetch dynamic page content
       const pageContent = await this.fetchPageContent(card.route);
-      
-      // Generate PDF with dynamic content
+
+      // PDF generation ko next microtask mein defer karo taaki UI freeze na ho
+      await new Promise(resolve => setTimeout(resolve, 0));
+
       this.generateDynamicPDF(pageContent);
-      
-      // Show modal after PDF is ready
-      this.showModal();
-      
-      // Keep loader visible for a bit more
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      // Reset loading state
-      this.isLoadingPDF = false;
-      this.loadingCardIndex = -1;
-      
-      console.log(' Loading state reset:', {
-        isLoadingPDF: this.isLoadingPDF,
-        loadingCardIndex: this.loadingCardIndex
-      });
-      
-      // Force change detection again
-      this.cdr.detectChanges();
     } catch (error) {
-      console.log(' Error in PDF generation:', error);
-      // Reset loading state on error
+      console.error('PDF generation error:', error);
+    } finally {
       this.isLoadingPDF = false;
       this.loadingCardIndex = -1;
       this.cdr.detectChanges();
@@ -1178,10 +1154,20 @@ export class Casestudies {
     currentY += 10;
     
     try {
-      // Add logo on left side with proper dimensions
-      // Use correct assets path for Angular build
-      const logoPath = 'assets/qubisense1.png';
-      doc.addImage(logoPath, 'PNG', 25, currentY, 50, 18);
+      // Canvas se image load karo — fast aur non-blocking
+      const img = new Image();
+      img.src = 'assets/qubisense1.png';
+      if (img.complete) {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || 200;
+        canvas.height = img.naturalHeight || 70;
+        const ctx = canvas.getContext('2d');
+        ctx?.drawImage(img, 0, 0);
+        const dataUrl = canvas.toDataURL('image/png');
+        doc.addImage(dataUrl, 'PNG', 25, currentY, 50, 18);
+      } else {
+        throw new Error('Image not loaded');
+      }
     } catch (e) {
       // Fallback to text if logo fails
       doc.setFontSize(16);

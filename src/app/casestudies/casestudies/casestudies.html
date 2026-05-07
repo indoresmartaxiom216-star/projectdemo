@@ -4,45 +4,11 @@
         <h1 class="ab-hero__title"> Case Studies </h1>
         <p class="ab-hero__sub">
             Explore how QubiSense enables organizations to detect, understand, and act on operational events <br>
- as they happen, across industries and environments.
+            as they happen, across industries and environments.
 
         </p>
-        <!-- <button class="btn-slider-cta mt-2" type="button">
-            Explore the Architecture &#8599;
-
-        </button>
-        <button class="btn-slider-cta ms-1 mt-2" type="button" style="background: #82B6DB !important;">
-            Request a Demo &#8599;
-
-        </button> -->
     </div>
 </section>
-
-<!-- section 2 -->
-<!-- <section class="q-product">
-    <div class="container-custom">
-        <div class="q-product__grid">
-            <div class="q-product__media">
-                <img src="../../assets/usecases.png" alt="Q-Robo Robotics Platform" class="q-product__img" />
-            </div>
-            <div class="q-product__content">
-                <h2 class="q-product__title">
-                  <b> Most systems collect data, <br> 
-but few act on it in time.</b> 
-                </h2>
-                <p class="q-product__desc" style="color: #444444; font-size: 16px;">
-                   QubiSense brings intelligence closer to where events occur, enabling faster decisions, coordinated responses, and real-time control across complex operations.
-<br>Learn how our clients have benefited from our expertise across different use cases.
-
-
-
-                </p>
-            </div>
-        </div>
-    </div>
-</section> -->
-
-
 
 <section class="decision-section-scale">
     <div class="container-custom">
@@ -53,14 +19,9 @@ but few act on it in time.</b>
 
                 <div class="outcomes-desc-col " style="max-width: 1100px; text-align: center;">
                     <h2 class="mb-3" style="font-size: 35px; font-weight: 500;">Turn Operational <br>
-Signals into <span style="color: #1F4282;">Immediate Action.</span> </h2>
-                    
-                    <!-- <div class="outcomes-buttons d-flex justify-content-center gap-3 mt-4">
-                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 0" (click)="setActiveTab(0)" type="button">SEE WHAT'S CHANGING</button>
-                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 1" (click)="setActiveTab(1)" type="button">TRACK WHAT'S MOVING</button>
-                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 2" (click)="setActiveTab(2)" type="button">PREVENT WHAT BREAKS</button>
-                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 3" (click)="setActiveTab(3)" type="button">ACT WHEN IT MATTERS</button>
-                    </div> -->
+                        Signals into <span style="color: #1F4282;">Immediate Action.</span> </h2>
+
+
                     <p class="outcomes-desc text-center mt-2">
                         {{ tabDescriptions[activeTab] }}
                     </p>
@@ -93,17 +54,19 @@ Signals into <span style="color: #1F4282;">Immediate Action.</span> </h2>
                                         <p class="outcome-result-text">{{card.outcome}}</p>
                                     </div>
                                     <div class="button">
-                                        <button class="btn outcomes-cta-btn mt-5 text-center" type="button" (click)="navigateTo(card.route)">Explore Use
+                                        <button class="btn outcomes-cta-btn mt-5 text-center" type="button"
+                                            (click)="navigateTo(card.route)">Explore Use
                                             Cases &#8599;</button>
-                                        <button class="btn outcomes-cta-btn mt-5 text-center ms-2" 
-                type="button" 
-                (click)="openMoreInfoModal(card, i)" 
-                [disabled]="isLoadingPDF && loadingCardIndex === i"
-                [style.background]="isLoadingPDF && loadingCardIndex === i ? '#6c757d' : ''"
-                [style.cursor]="isLoadingPDF && loadingCardIndex === i ? 'not-allowed' : 'pointer'">
-    <span *ngIf="isLoadingPDF && loadingCardIndex === i" style="display: inline-block; margin-right: 8px; font-weight: bold;">⏳</span>
-    {{ isLoadingPDF && loadingCardIndex === i ? 'Loading...' : 'More Info' }} &#8599;
-</button>
+                                        <!-- <button class="btn outcomes-cta-btn mt-5 text-center ms-2" type="button"
+                                            (click)="openMoreInfoModal(card, i)"
+                                            [disabled]="isLoadingPDF && loadingCardIndex === i"
+                                            [style.background]="isLoadingPDF && loadingCardIndex === i ? '#6c757d' : ''"
+                                            [style.cursor]="isLoadingPDF && loadingCardIndex === i ? 'not-allowed' : 'pointer'">
+                                            <span *ngIf="isLoadingPDF && loadingCardIndex === i"
+                                                style="display: inline-block; margin-right: 8px; font-weight: bold;">⏳</span>
+                                            {{ isLoadingPDF && loadingCardIndex === i ? 'Loading...' : 'More Info' }}
+                                            &#8599;
+                                        </button> -->
 
                                     </div>
                                 </div>
@@ -147,14 +110,14 @@ Signals into <span style="color: #1F4282;">Immediate Action.</span> </h2>
             </h2>
             <p class="purpose-banner-sub">
                 Operational failures rarely stem from a lack of data; they occur when decisions are delayed <br>
-QubiSense enables organizations to move from monitoring operations to controlling outcomes, across <br> environments where timing, coordination, and reliability matter most.
-</p>
+                QubiSense enables organizations to move from monitoring operations to controlling outcomes, across <br>
+                environments where timing, coordination, and reliability matter most.
+            </p>
 
 
             <div class="purpose-banner-cta">
 
-                <button class="purpose-btn-outline" type="button" data-testid="purpose-btn-architect"
-                    >
+                <button class="purpose-btn-outline" type="button" data-testid="purpose-btn-architect">
                     SEE HOW THIS APPLIES TO YOU &#8599;
                 </button>
             </div>
@@ -192,9 +155,8 @@ QubiSense enables organizations to move from monitoring operations to controllin
                                 <label for="company" class="form-label">Company</label>
                                 <input type="text" class="form-control" id="company" name="company">
                             </div>
-                            <button type="button" class="btn btn-primary w-100"
-                                    (click)="onContactFormSubmit()"
-                                    [disabled]="isSubmitting">
+                            <button type="button" class="btn btn-primary w-100" (click)="onContactFormSubmit()"
+                                [disabled]="isSubmitting">
                                 <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
                                 {{ isSubmitting ? 'Sending...' : 'Submit' }}
                             </button>
@@ -205,7 +167,7 @@ QubiSense enables organizations to move from monitoring operations to controllin
                     <div class="col-md-6 d-flex flex-column">
                         <h6 class="fw-semibold mb-3">Case Study PDF</h6>
                         <div class="flex-grow-1 d-flex flex-column align-items-center justify-content-center"
-                             style="border:1px solid #e0e0e0; border-radius:8px; min-height:300px; background:#fafafa; padding:16px;">
+                            style="border:1px solid #e0e0e0; border-radius:8px; min-height:300px; background:#fafafa; padding:16px;">
 
                             <!-- Loading state -->
                             <div *ngIf="isLoadingPDF" class="text-center">
@@ -221,8 +183,8 @@ QubiSense enables organizations to move from monitoring operations to controllin
                                     {{ selectedCard?.title }} — Case Study
                                 </p>
                                 <a [href]="safePdfUrl"
-                                   [download]="(selectedCard?.title || 'QubiSense') + '-Case-Study.pdf'"
-                                   class="btn btn-primary px-4">
+                                    [download]="(selectedCard?.title || 'QubiSense') + '-Case-Study.pdf'"
+                                    class="btn btn-primary px-4">
                                     ⬇ Download PDF
                                 </a>
                             </div>

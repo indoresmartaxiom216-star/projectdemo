@@ -16,6 +16,7 @@ export class Contact {
   isLoading = false;
   successMsg = '';
   errorMsg = '';
+  formSubmitted = false;
 
   constructor(private fb: FormBuilder, private http: HttpClient) {
     this.contactForm = this.fb.group({
@@ -46,7 +47,7 @@ export class Contact {
       next: (res) => {
         this.isLoading = false;
         if (res.success) {
-          this.successMsg = 'Thank you! We will get back to you shortly.';
+          this.formSubmitted = true;
           this.contactForm.reset();
         } else {
           this.errorMsg = 'Something went wrong. Please try again.';
@@ -57,5 +58,12 @@ export class Contact {
         this.errorMsg = 'Failed to send message. Please try again later.';
       }
     });
+  }
+
+  resetForm() {
+    this.formSubmitted = false;
+    this.successMsg = '';
+    this.errorMsg = '';
+    this.contactForm.reset();
   }
 }

@@ -178,7 +178,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: #82B6DB;
+  background: #1F4282;
   color: #ffffff;
   border: none;
   border-radius: 30px;
@@ -196,7 +196,7 @@
   }
 
   &:hover {
-    background: var(--primary-blue);
+    background: var(--primary-blue) !important;
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0, 61, 130, 0.28);
 
@@ -204,6 +204,7 @@
       transform: translateX(3px);
     }
   }
+  
 
   @media (max-width: 991px) {
     margin: 0 auto;
@@ -216,6 +217,9 @@
     padding: 12px 20px;
   }
 }
+.cta-1:hover {
+    background:var(--primary-blue) !important;
+  }
 
 .slide-img {
   max-width: 100%;
@@ -965,7 +969,7 @@
 }
 
 .btn-platform-cta {
-  background: #1a3a6e;
+  background: #1F4282;
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -979,7 +983,7 @@
   transition: background 0.2s ease, transform 0.15s ease;
 
   &:hover {
-    background: #2e82c8;
+    // background: #2e82c8;
     color: #fff;
     transform: translateY(-1px);
   }
@@ -1194,7 +1198,7 @@
 
 .arch-cta-btn {
   display: inline-block;
-  background: #0e0e75;
+  background: #1F4282;
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -1205,7 +1209,7 @@
   transition: background 0.25s ease, transform 0.2s ease;
 
   &:hover {
-    background: #2D84C8;
+    // background: #2D84C8;
     color: #fff;
     transform: translateY(-2px);
   }
@@ -1502,21 +1506,19 @@
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.3s ease;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
 
-  svg {
-    flex-shrink: 0;
-    transition: transform 0.3s ease;
-  }
+.industries-cta-pill-btn:hover {
+  background: #0d1b3e !important;
+  color: #ffffff !important;
+}
 
+.industries-cta-pill-btn:hover svg {
+  transform: translateX(4px);
+}
 
-  @media (max-width: 576px) {
-    font-size: 10px;
-    padding: 12px 22px;
-    text-align: center;
-  }
+.industries-cta-pill-btn svg {
+  transition: transform 0.3s ease;
 }
 
 /* ========================================
@@ -1766,7 +1768,7 @@
 }
 
 .control-flow-btn {
-  background-color: #0b3169;
+  background-color: #1F4282;
   color: #ffffff;
   padding: 11px 28px;
   font-size: 14px;
@@ -2118,7 +2120,7 @@
 }
 
 .outcomes-cta-btn {
-  background-color: #1C4283;
+  background-color: #1F4282;
   color: #ffffff;
   padding: 14px 32px;
   font-size: 14px;
@@ -2211,7 +2213,7 @@
 }
 
 .operational-reality-btn {
-  background: var(--primary-dark-blue);
+  background: #1F4282;
   color: #ffffff;
   border: none;
   border-radius: 30px;
@@ -2224,7 +2226,7 @@
   gap: 10px;
   cursor: pointer;
   margin-top: 10px;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:  transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .operational-reality-btn-arrow {

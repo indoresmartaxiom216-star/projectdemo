@@ -29,8 +29,9 @@
                     <li class="ct-checklist__item">
                         <span class="ct-check-icon">
                             <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="10" cy="10" r="10" fill="#82B6DB"/>
-                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="10" cy="10" r="10" fill="#82B6DB" />
+                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
                             </svg>
                         </span>
                         Product demos
@@ -38,8 +39,9 @@
                     <li class="ct-checklist__item">
                         <span class="ct-check-icon">
                             <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="10" cy="10" r="10" fill="#82B6DB"/>
-                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="10" cy="10" r="10" fill="#82B6DB" />
+                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
                             </svg>
                         </span>
                         Use case discussions
@@ -47,8 +49,9 @@
                     <li class="ct-checklist__item">
                         <span class="ct-check-icon">
                             <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="10" cy="10" r="10" fill="#82B6DB"/>
-                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="10" cy="10" r="10" fill="#82B6DB" />
+                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
                             </svg>
                         </span>
                         Pilot deployment conversations
@@ -56,8 +59,9 @@
                     <li class="ct-checklist__item">
                         <span class="ct-check-icon">
                             <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="10" cy="10" r="10" fill="#82B6DB"/>
-                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="10" cy="10" r="10" fill="#82B6DB" />
+                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
                             </svg>
                         </span>
                         Partner and integration opportunities
@@ -65,8 +69,9 @@
                     <li class="ct-checklist__item">
                         <span class="ct-check-icon">
                             <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="10" cy="10" r="10" fill="#82B6DB"/>
-                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="10" cy="10" r="10" fill="#82B6DB" />
+                                <path d="M6 10.5l3 3 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
                             </svg>
                         </span>
                         Investor or media inquiries
@@ -78,19 +83,18 @@
         <!-- Right: White Form Card -->
         <div class="ct-form-right">
             <div class="ct-form-card-inner">
-                <h3 class="ct-form-title">Share your details and let's identify where real-time decisions matter.</h3>
+                <!-- Form -->
+                <div *ngIf="!formSubmitted">
+                    <h3 class="ct-form-title">Share your details and let's identify where real-time decisions matter.</h3>
 
-                <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+                    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
                     <div class="ct-form-fields">
 
                         <!-- Full Name -->
                         <div class="ct-field-group">
                             <label class="ct-label">Full name <span class="ct-required">*</span></label>
-                            <input class="ct-input"
-                                   [class.ct-input--error]="f['name'].invalid && f['name'].touched"
-                                   type="text"
-                                   placeholder="Enter your full name"
-                                   formControlName="name" />
+                            <input class="ct-input" [class.ct-input--error]="f['name'].invalid && f['name'].touched"
+                                type="text" placeholder="Enter your full name" formControlName="name" />
                             <span class="ct-error" *ngIf="f['name'].invalid && f['name'].touched">
                                 Please enter your full name.
                             </span>
@@ -99,11 +103,8 @@
                         <!-- Work Email -->
                         <div class="ct-field-group">
                             <label class="ct-label">Work email <span class="ct-required">*</span></label>
-                            <input class="ct-input"
-                                   [class.ct-input--error]="f['email'].invalid && f['email'].touched"
-                                   type="email"
-                                   placeholder="Enter your work email"
-                                   formControlName="email" />
+                            <input class="ct-input" [class.ct-input--error]="f['email'].invalid && f['email'].touched"
+                                type="email" placeholder="Enter your work email" formControlName="email" />
                             <span class="ct-error" *ngIf="f['email'].invalid && f['email'].touched">
                                 Please enter a valid email address.
                             </span>
@@ -113,10 +114,8 @@
                         <div class="ct-field-group">
                             <label class="ct-label">Phone number <span class="ct-required">*</span></label>
                             <input class="ct-input"
-                                   [class.ct-input--error]="f['contact'].invalid && f['contact'].touched"
-                                   type="tel"
-                                   placeholder="Enter your phone number"
-                                   formControlName="contact" />
+                                [class.ct-input--error]="f['contact'].invalid && f['contact'].touched" type="tel"
+                                placeholder="Enter your phone number" formControlName="contact" />
                             <span class="ct-error" *ngIf="f['contact'].invalid && f['contact'].touched">
                                 Please enter a valid phone number.
                             </span>
@@ -126,10 +125,8 @@
                         <div class="ct-field-group">
                             <label class="ct-label">Company Name <span class="ct-required">*</span></label>
                             <input class="ct-input"
-                                   [class.ct-input--error]="f['company'].invalid && f['company'].touched"
-                                   type="text"
-                                   placeholder="Enter your company name"
-                                   formControlName="company" />
+                                [class.ct-input--error]="f['company'].invalid && f['company'].touched" type="text"
+                                placeholder="Enter your company name" formControlName="company" />
                             <span class="ct-error" *ngIf="f['company'].invalid && f['company'].touched">
                                 Please enter your company name.
                             </span>
@@ -139,10 +136,8 @@
                         <div class="ct-field-group">
                             <label class="ct-label">Designation <span class="ct-required">*</span></label>
                             <input class="ct-input"
-                                   [class.ct-input--error]="f['designation'].invalid && f['designation'].touched"
-                                   type="text"
-                                   placeholder="Enter your designation"
-                                   formControlName="designation" />
+                                [class.ct-input--error]="f['designation'].invalid && f['designation'].touched"
+                                type="text" placeholder="Enter your designation" formControlName="designation" />
                             <span class="ct-error" *ngIf="f['designation'].invalid && f['designation'].touched">
                                 Please enter your designation.
                             </span>
@@ -150,7 +145,7 @@
 
                         <!-- Success / Error messages -->
                         <p class="ct-success-msg" *ngIf="successMsg">{{ successMsg }}</p>
-                        <p class="ct-error-msg"   *ngIf="errorMsg">{{ errorMsg }}</p>
+                        <p class="ct-error-msg" *ngIf="errorMsg">{{ errorMsg }}</p>
 
                         <!-- Submit Button -->
                         <button class="ct-btn" type="submit" [disabled]="isLoading">
@@ -166,7 +161,26 @@
                         </button>
 
                     </div>
-                </form>
+                    </form>
+                </div>
+
+                <!-- Thank You Message -->
+                <div *ngIf="formSubmitted" class="ct-thank-you">
+                    <div class="ct-thank-you__content">
+                        <!-- <div class="ct-thank-you__gif">
+                            <img src="https://cdn-icons-png.flaticon.com/256/7215/7215134.png" 
+                                 alt="Success animation" 
+                                 class="ct-thank-you__img">
+                        </div> -->
+                        <h3 class="ct-thank-you__title">Thank you for reaching out to us!</h3>
+                        <p class="ct-thank-you__message">
+                            Your message has been successfully sent. We'll get back to you shortly with the information you need.
+                        </p>
+                        <button class="ct-btn ct-btn--secondary" (click)="resetForm()">
+                            <span>Send Another Message</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -190,11 +204,11 @@
                     </p>
                     <div class="contact-info">
                         <p class="phone">
-                            <span class="contact-label">Phone:</span>
+                            <span class="contact-label">Phone :</span>
                             <a href="tel:+17752501322">+1(775)250-1322</a>
                         </p>
                         <p class="email">
-                            <span class="contact-label">Email:</span>
+                            <span class="contact-label">Email :</span>
                             <a href="mailto:info@qubisense.com">info&#64;qubisense.com</a>
                         </p>
                     </div>
@@ -211,11 +225,11 @@
                     </p>
                     <div class="contact-info">
                         <p class="phone">
-                            <span class="contact-label">Phone:</span>
+                            <span class="contact-label">Phone :</span>
                             <a href="tel:+917313601090">+91 73136-01090</a>
                         </p>
                         <p class="email">
-                            <span class="contact-label">Email:</span>
+                            <span class="contact-label">Email :</span>
                             <a href="mailto:info@qubisense.com">info&#64;qubisense.com</a>
                         </p>
                     </div>

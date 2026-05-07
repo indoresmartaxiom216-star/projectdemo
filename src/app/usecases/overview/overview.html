@@ -55,12 +55,16 @@
 
                 <div class="outcomes-desc-col " style="max-width: 1100px; text-align: center;">
                     <h2 class="mb-3" style="font-size: 35px; font-weight: 500;">Use Cases </h2>
-                    
+
                     <div class="outcomes-buttons d-flex justify-content-center gap-3 mt-4">
-                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 0" (click)="setActiveTab(0)" type="button">SEE WHAT'S CHANGING</button>
-                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 1" (click)="setActiveTab(1)" type="button">TRACK WHAT'S MOVING</button>
-                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 2" (click)="setActiveTab(2)" type="button">PREVENT WHAT BREAKS</button>
-                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 3" (click)="setActiveTab(3)" type="button">ACT WHEN IT MATTERS</button>
+                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 0"
+                            (click)="setActiveTab(0)" type="button">SEE WHAT'S CHANGING</button>
+                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 1"
+                            (click)="setActiveTab(1)" type="button">TRACK WHAT'S MOVING</button>
+                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 2"
+                            (click)="setActiveTab(2)" type="button">PREVENT WHAT BREAKS</button>
+                        <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 3"
+                            (click)="setActiveTab(3)" type="button">ACT WHEN IT MATTERS</button>
                     </div>
                     <p class="outcomes-desc text-center mt-2">
                         {{ tabDescriptions[activeTab] }}
@@ -86,13 +90,15 @@
                                     <p class="outcome-card-desc">{{card.desc}}</p>
                                     <p class="outcome-card-title_industries">Industries</p>
                                     <div class="outcome-tags">
-                                        <span class="outcome-tag" *ngFor="let industry of card.industries">{{industry}}</span>
+                                        <span class="outcome-tag"
+                                            *ngFor="let industry of card.industries">{{industry}}</span>
                                     </div>
                                     <div class="outcome-result">
                                         <span class="outcome-result-label">Outcome</span>
                                         <p class="outcome-result-text">{{card.outcome}}</p>
                                     </div>
-                                    <button class="btn outcomes-cta-btn mt-3 text-center" type="button" (click)="navigateTo(card.route)">Explore Use
+                                    <button class="btn outcomes-cta-btn mt-3 text-center" type="button"
+                                        (click)="navigateTo(card.route)">Explore Use
                                         Cases &#8599;</button>
                                 </div>
                             </div>
