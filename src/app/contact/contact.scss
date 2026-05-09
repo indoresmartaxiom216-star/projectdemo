@@ -354,6 +354,77 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 /* ══════════════════════════════════════════════
+   BOOK A DEMO SECTION
+══════════════════════════════════════════════ */
+.demo-section {
+  padding: 70px 24px;
+  background: linear-gradient(135deg, #0a1628 0%, #1F4282 100%);
+  text-align: center;
+}
+
+.demo-container {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.demo-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.5px;
+
+  @media (max-width: 768px) {
+    font-size: 1.7rem;
+  }
+}
+
+.demo-desc {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+
+.demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  padding: 14px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  margin-top: 8px;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .demo-btn__arrow {
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+}
+
+/* ══════════════════════════════════════════════
    ADDRESS SECTION
 ══════════════════════════════════════════════ */
 .address-section {
