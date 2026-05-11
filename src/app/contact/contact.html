@@ -12,7 +12,7 @@
 
 
 <!-- contact form -->
-<section class="ct-form-section" id="contact-form">
+<section class="ct-form-section" id="contact-form" *ngIf="!formSubmitted">
     <div class="ct-form-card">
 
         <!-- Left: Text + Checklist -->
@@ -85,82 +85,84 @@
             <div class="ct-form-card-inner">
                 <!-- Form -->
                 <div *ngIf="!formSubmitted">
-                    <h3 class="ct-form-title">Share your details and let's identify where real-time decisions matter.</h3>
+                    <h3 class="ct-form-title">Share your details and let's identify where real-time decisions matter.
+                    </h3>
 
                     <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
-                    <div class="ct-form-fields">
+                        <div class="ct-form-fields">
 
-                        <!-- Full Name -->
-                        <div class="ct-field-group">
-                            <label class="ct-label">Full name <span class="ct-required">*</span></label>
-                            <input class="ct-input" [class.ct-input--error]="f['name'].invalid && f['name'].touched"
-                                type="text" placeholder="Enter your full name" formControlName="name" />
-                            <span class="ct-error" *ngIf="f['name'].invalid && f['name'].touched">
-                                Please enter your full name.
-                            </span>
+                            <!-- Full Name -->
+                            <div class="ct-field-group">
+                                <label class="ct-label">Full name <span class="ct-required">*</span></label>
+                                <input class="ct-input" [class.ct-input--error]="f['name'].invalid && f['name'].touched"
+                                    type="text" placeholder="Enter your full name" formControlName="name" />
+                                <span class="ct-error" *ngIf="f['name'].invalid && f['name'].touched">
+                                    Please enter your full name.
+                                </span>
+                            </div>
+
+                            <!-- Work Email -->
+                            <div class="ct-field-group">
+                                <label class="ct-label">Work email <span class="ct-required">*</span></label>
+                                <input class="ct-input"
+                                    [class.ct-input--error]="f['email'].invalid && f['email'].touched" type="email"
+                                    placeholder="Enter your work email" formControlName="email" />
+                                <span class="ct-error" *ngIf="f['email'].invalid && f['email'].touched">
+                                    Please enter a valid email address.
+                                </span>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="ct-field-group">
+                                <label class="ct-label">Phone number <span class="ct-required">*</span></label>
+                                <input class="ct-input"
+                                    [class.ct-input--error]="f['contact'].invalid && f['contact'].touched" type="tel"
+                                    placeholder="Enter your phone number" formControlName="contact" />
+                                <span class="ct-error" *ngIf="f['contact'].invalid && f['contact'].touched">
+                                    Please enter a valid phone number.
+                                </span>
+                            </div>
+
+                            <!-- Company Name -->
+                            <div class="ct-field-group">
+                                <label class="ct-label">Company Name <span class="ct-required">*</span></label>
+                                <input class="ct-input"
+                                    [class.ct-input--error]="f['company'].invalid && f['company'].touched" type="text"
+                                    placeholder="Enter your company name" formControlName="company" />
+                                <span class="ct-error" *ngIf="f['company'].invalid && f['company'].touched">
+                                    Please enter your company name.
+                                </span>
+                            </div>
+
+                            <!-- Designation -->
+                            <div class="ct-field-group">
+                                <label class="ct-label">Designation <span class="ct-required">*</span></label>
+                                <input class="ct-input"
+                                    [class.ct-input--error]="f['designation'].invalid && f['designation'].touched"
+                                    type="text" placeholder="Enter your designation" formControlName="designation" />
+                                <span class="ct-error" *ngIf="f['designation'].invalid && f['designation'].touched">
+                                    Please enter your designation.
+                                </span>
+                            </div>
+
+                            <!-- Success / Error messages -->
+                            <p class="ct-success-msg" *ngIf="successMsg">{{ successMsg }}</p>
+                            <p class="ct-error-msg" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+                            <!-- Submit Button -->
+                            <button class="ct-btn" type="submit" [disabled]="isLoading">
+                                <span *ngIf="!isLoading">SUBMIT</span>
+                                <span *ngIf="isLoading">SENDING...</span>
+                                <span class="ct-btn__arrow" *ngIf="!isLoading">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
+                                        <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </span>
+                            </button>
+
                         </div>
-
-                        <!-- Work Email -->
-                        <div class="ct-field-group">
-                            <label class="ct-label">Work email <span class="ct-required">*</span></label>
-                            <input class="ct-input" [class.ct-input--error]="f['email'].invalid && f['email'].touched"
-                                type="email" placeholder="Enter your work email" formControlName="email" />
-                            <span class="ct-error" *ngIf="f['email'].invalid && f['email'].touched">
-                                Please enter a valid email address.
-                            </span>
-                        </div>
-
-                        <!-- Phone Number -->
-                        <div class="ct-field-group">
-                            <label class="ct-label">Phone number <span class="ct-required">*</span></label>
-                            <input class="ct-input"
-                                [class.ct-input--error]="f['contact'].invalid && f['contact'].touched" type="tel"
-                                placeholder="Enter your phone number" formControlName="contact" />
-                            <span class="ct-error" *ngIf="f['contact'].invalid && f['contact'].touched">
-                                Please enter a valid phone number.
-                            </span>
-                        </div>
-
-                        <!-- Company Name -->
-                        <div class="ct-field-group">
-                            <label class="ct-label">Company Name <span class="ct-required">*</span></label>
-                            <input class="ct-input"
-                                [class.ct-input--error]="f['company'].invalid && f['company'].touched" type="text"
-                                placeholder="Enter your company name" formControlName="company" />
-                            <span class="ct-error" *ngIf="f['company'].invalid && f['company'].touched">
-                                Please enter your company name.
-                            </span>
-                        </div>
-
-                        <!-- Designation -->
-                        <div class="ct-field-group">
-                            <label class="ct-label">Designation <span class="ct-required">*</span></label>
-                            <input class="ct-input"
-                                [class.ct-input--error]="f['designation'].invalid && f['designation'].touched"
-                                type="text" placeholder="Enter your designation" formControlName="designation" />
-                            <span class="ct-error" *ngIf="f['designation'].invalid && f['designation'].touched">
-                                Please enter your designation.
-                            </span>
-                        </div>
-
-                        <!-- Success / Error messages -->
-                        <p class="ct-success-msg" *ngIf="successMsg">{{ successMsg }}</p>
-                        <p class="ct-error-msg" *ngIf="errorMsg">{{ errorMsg }}</p>
-
-                        <!-- Submit Button -->
-                        <button class="ct-btn" type="submit" [disabled]="isLoading">
-                            <span *ngIf="!isLoading">SUBMIT</span>
-                            <span *ngIf="isLoading">SENDING...</span>
-                            <span class="ct-btn__arrow" *ngIf="!isLoading">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                                    <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
-                                    <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                </svg>
-                            </span>
-                        </button>
-
-                    </div>
                     </form>
                 </div>
 
@@ -174,7 +176,8 @@
                         </div> -->
                         <h3 class="ct-thank-you__title">Thank you for reaching out to us!</h3>
                         <p class="ct-thank-you__message">
-                            Your message has been successfully sent. We'll get back to you shortly with the information you need.
+                            Your message has been successfully sent. We'll get back to you shortly with the information
+                            you need.
                         </p>
                         <button class="ct-btn ct-btn--secondary" (click)="resetForm()">
                             <span>Send Another Message</span>
@@ -215,6 +218,64 @@
         </a>
     </div>
 </section> -->
+
+<!-- ═══════════════════════════════════════════
+     THANK YOU SECTION — shown after form submit
+═══════════════════════════════════════════ -->
+<section class="ct-thankyou-section" *ngIf="formSubmitted">
+    <div class="ct-thankyou-container">
+        <!-- Image slot — replace src with your actual image -->
+        <div class="ct-thankyou-img-wrap">
+            <img src="../assets/thankyou.png" alt="Your Signal Has Been Received" class="ct-thankyou-img" />
+        </div>
+        <div class="ct-thankyou-body">
+            <h2 class="ct-thankyou-title">Your Signal Has<br><span class="ct-thankyou-accent">Been Received</span></h2>
+            <p class="ct-thankyou-desc">
+                Thanks for reaching out to QubiSense.<br>
+                Your details are safe with us and someone from the team will get in touch shortly.
+            </p>
+            <p class="ct-thankyou-sub">
+                In the meantime, you can continue exploring how real-time distributed intelligence is
+                being applied across operational environments.
+            </p>
+          
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WANT TO SEE QUBISENSE IN ACTION — shown after form submit
+═══════════════════════════════════════════ -->
+<section class="purpose-section" data-testid="purpose-section" *ngIf="formSubmitted">
+    <div class="purpose-banner">
+        <!-- Decorative wave SVGs -->
+        <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)"
+                stroke-width="60" fill="none" />
+            <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)"
+                stroke-width="50" fill="none" />
+        </svg>
+        <svg class="purpose-wave purpose-wave--right" viewBox="0 0 300 300" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M-20 100 C 60 30, 120 170, 200 100 S 300 30, 360 100" stroke="rgba(255,255,255,0.08)"
+                stroke-width="60" fill="none" />
+            <path d="M0 160 C 80 90, 140 230, 220 160 S 320 90, 380 160" stroke="rgba(255,255,255,0.05)"
+                stroke-width="50" fill="none" />
+        </svg>
+
+        <div class="purpose-banner-content">
+            <h2 class="purpose-banner-title">Want to see QubiSense in action?
+            </h2>
+            <div class="purpose-banner-cta">
+
+                <button class="purpose-btn-outline" routerLink="/bookdemo/bookdemo" fragment="booking-demo" data-testid="purpose-btn-architect">
+                    Book a Demo &#8599;
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- ═══════════════════════════════════════════
      ADDRESS SECTION
