@@ -27,6 +27,8 @@ export const routes: Routes = [
       { path: 'usecases/smartbadge', loadComponent: () => import('./usecases/smartbadge/smartbadge').then(m => m.Smartbadge) },
       { path: 'usecases/smartbuilding', loadComponent: () => import('./usecases/smartbuilding/smartbuilding').then(m => m.Smartbuilding) },
       { path: 'casestudies/casestudies', loadComponent: () => import('./casestudies/casestudies/casestudies').then(m => m.Casestudies) },
+      { path: 'casestudies/casestudiesform', loadComponent: () => import('./casestudies/casestudiesform/casestudiesform').then(m => m.Casestudiesform) },
+      { path: 'bookdemo/bookdemo', loadComponent: () => import('./bookdemo/bookdemo/bookdemo').then(m => m.Bookdemo) },
       { path: 'contact', loadComponent: () => import('./contact/contact').then(m => m.Contact) },
       { path: '**', redirectTo: '' }
     ]

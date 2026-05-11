@@ -4,10 +4,11 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { environment } from '../../environment';
 import { finalize } from 'rxjs/operators';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, ReactiveFormsModule, HttpClientModule],
+  imports: [CommonModule, ReactiveFormsModule, HttpClientModule, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
@@ -480,7 +481,7 @@ Reduced verbal repetition and miscommunication during transfer `,
   }
 
   scrollToContact(): void {
-    const contactSection = document.getElementById('contact-us');
+    const contactSection = document.getElementById('contact-form');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
     this.mobileMenuOpen = false;
   }

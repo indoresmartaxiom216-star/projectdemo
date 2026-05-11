@@ -61,5 +61,5 @@ export class Navbar {
     this.mobileMenuOpen = false;
   }
 
-
+  
 }

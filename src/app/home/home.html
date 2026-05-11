@@ -22,11 +22,10 @@
               Tenacious delivers a distributed and decentralized intelligence framework that <br> enables real‑time detection, sub‑model
               execution, and contextual understanding directly within the physical world
             </p>
-            <button class="btn-slider-cta" type="button" (click)="scrollToContact()">
+            <a routerLink="/contact" fragment="contact-form" class="btn-slider-cta">
               START THE CONVERSATION &#8599;
-              
-            </button>
-            <button class="btn-slider-cta cta-1 ms-1" type="button" (click)="scrollToContact()" style="background: #82B6DB !important;">
+            </a>
+            <button class="btn-slider-cta cta-1 ms-1" type="button"  style="background: #82B6DB !important;">
               UNDERSTAND ARCHITECTURE  &#8599;
               
             </button>
@@ -52,10 +51,10 @@
               operations can respond <br>instantly, reduce losses, and operate
               with precision across distributed environments.
             </p>
-            <button class="btn-slider-cta" type="button" (click)="scrollToContact()">
+            <a class="btn-slider-cta" routerLink="/usecases/overview" >
               See How Real-Time Decisions Change Outcomes &#8599;
               
-            </button>
+            </a>
           </div>
         </div>
         
@@ -79,7 +78,7 @@
               real-world signals <br> into timely actions that protect revenue
               and improve efficiency.
             </p>
-            <button class="btn-slider-cta" type="button" (click)="scrollToContact()">
+            <button class="btn-slider-cta" type="button" >
               Identify Where Losses Occur in Your Operations &#8599;
              
             </button>
@@ -372,7 +371,7 @@
         usage while maintaining full visibility. This <br> ensures that decisions are not delayed by data movement
         or centralised processing constraints.
       </p>
-      <a href="#" class="arch-cta-btn">SEE HOW THIS WORKFLOW APPLIES &#8599;</a>
+      <a routerLink="/usecases/overview" fragment="ab-hero" class="arch-cta-btn">SEE HOW THIS WORKFLOW APPLIES &#8599;</a>
     </div>
 
   </div>
@@ -634,7 +633,7 @@
             is critical
           </h2>
           <p class="control-flow-subtitle">Designed for High-Stakes Operational Environments</p>
-          <button class="btn control-flow-btn" type="button" (click)="scrollToContact()">
+          <button class="btn control-flow-btn" routerLink="/usecases/overview" fragment="ab-hero">
             EXPLORE INDUSTRY-SPECIFIC APPLICATIONS &#8599;
           </button>
         </div>
@@ -899,7 +898,7 @@
       <div class="outcomes-footer">
         <p class="outcomes-tagline">The value of QubiSense is not in the data it collects, but in the decisions it
           enables.</p>
-        <button class="btn outcomes-cta-btn" type="button" (click)="scrollToContact()">
+        <button class="btn outcomes-cta-btn" routerLink="/usecases/overview" fragment="ab-hero">
           SEE OPERATIONAL IMPACT <span class="outcomes-cta-arrow">&#8599;</span>
         </button>
       </div>
@@ -1026,7 +1025,7 @@
         <button class="purpose-btn-dark" type="button" (click)="scrollToContact()" data-testid="purpose-btn-demo">
           REQUEST A DEMO &#8599;
         </button>
-        <button class="purpose-btn-outline" type="button" (click)="scrollToContact()" data-testid="purpose-btn-architect">
+        <button class="purpose-btn-outline" type="button" routerLink="/contact" fragment="contact-form" data-testid="purpose-btn-architect">
           SPEAK WITH A SOLUTION ARCHITECT &#8599;
         </button>
       </div>

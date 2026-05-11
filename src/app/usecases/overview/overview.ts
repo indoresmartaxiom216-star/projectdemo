@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Component, HostListener } from '@angular/core';
+import { AfterViewInit, Component, HostListener } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { environment } from '../../../environment';
 import { finalize } from 'rxjs';
-
+import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-overview',
   imports: [CommonModule, ReactiveFormsModule, HttpClientModule],
@@ -19,7 +19,7 @@ import { finalize } from 'rxjs';
   // '../../home/home.scss',
 ]
 })
-export class Overview {
+export class Overview implements AfterViewInit{
 
 
 
@@ -45,6 +45,8 @@ export class Overview {
   outcomeSlide = 0;
   totalOutcomeSlides = 5;
   activeTab = 0;
+
+
 
   tabCards: { img: string; title: string; desc: string; industries: string[]; outcome: string; route: string }[][] = [
     // Tab 0: SEE WHAT'S CHANGING
@@ -106,10 +108,22 @@ export class Overview {
     if (this.outcomeSlide < max) this.outcomeSlide++;
   }
 
-  constructor(private fb: FormBuilder, private http: HttpClient, private router: Router) { }
+  constructor(private fb: FormBuilder, private http: HttpClient, private router: Router, private route: ActivatedRoute) { }
 
   navigateTo(route: string): void {
     this.router.navigate([route]);
+  }
+
+  
+  ngAfterViewInit(): void {
+    this.route.fragment.subscribe(fragment => {
+      if (fragment) {
+        setTimeout(() => {
+          const el = document.getElementById(fragment);
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    });
   }
 
   ngOnInit() {

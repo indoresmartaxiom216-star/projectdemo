@@ -1,8 +1,9 @@
 import { Component, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-technology',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './technology.html',
   styleUrl: './technology.scss',
 })

@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
 import { environment } from '../../environment';
 
 @Component({
@@ -10,7 +11,7 @@ import { environment } from '../../environment';
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
-export class Contact {
+export class Contact implements AfterViewInit {
 
   contactForm: FormGroup;
   isLoading = false;
@@ -18,13 +19,28 @@ export class Contact {
   errorMsg = '';
   formSubmitted = false;
 
-  constructor(private fb: FormBuilder, private http: HttpClient) {
+  constructor(
+    private fb: FormBuilder,
+    private http: HttpClient,
+    private route: ActivatedRoute
+  ) {
     this.contactForm = this.fb.group({
       name:        ['', [Validators.required, Validators.minLength(2)]],
       email:       ['', [Validators.required, Validators.email]],
       contact:     ['', [Validators.required, Validators.pattern(/^\+?[0-9\s\-]{7,15}$/)]],
       company:     ['', Validators.required],
       designation: ['', Validators.required],
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.route.fragment.subscribe(fragment => {
+      if (fragment) {
+        setTimeout(() => {
+          const el = document.getElementById(fragment);
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
     });
   }
 
