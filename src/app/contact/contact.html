@@ -226,7 +226,7 @@
     <div class="row ct-thankyou-container">
         <!-- Image slot — replace src with your actual image -->
         <div class="col-lg-6 col-md-12 ct-thankyou-img-wrap">
-            <img src="../assets/thankyou.png" alt="Your Signal Has Been Received" class="ct-thankyou-img" />
+            <img src="../assets/contactthank.png" alt="Your Signal Has Been Received" class="ct-thankyou-img" />
         </div>
         <div class="col-lg-6 col-md-12 ct-thankyou-body">
             <h2 class="ct-thankyou-title">Your Signal Has<br><span class="ct-thankyou-accent">Been Received</span></h2>
@@ -238,7 +238,7 @@
                 In the meantime, you can continue exploring how real-time distributed intelligence is
                 being applied across operational environments.
             </p>
-          
+
         </div>
     </div>
 </section>
@@ -250,8 +250,16 @@
 <section class="four-card-section" *ngIf="formSubmitted">
     <div class="four-card-container">
         <div class="four-card four-card--dark-blue">
+            <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)"
+                    stroke-width="60" fill="none" />
+                <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)"
+                    stroke-width="50" fill="none" />
+            </svg>
             <h3 class="four-card-title">Want to see<br>QubiSense in action?</h3>
-            <a href="#" class="four-card-btn" style="background: #82B6DB !important; color: white !important;">BOOK A DEMO
+            <a routerLink="/bookdemo/bookdemo" fragment="booking-demo" class="four-card-btn" style="background: #82B6DB !important; color: white !important;">BOOK A
+                DEMO
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
                     <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
@@ -261,8 +269,15 @@
         </div>
 
         <div class="four-card four-card--light-blue">
+            <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)"
+                    stroke-width="60" fill="none" />
+                <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)"
+                    stroke-width="50" fill="none" />
+            </svg>
             <h3 class="four-card-title">Curious how this<br>works in the real world?</h3>
-            <a href="#" class="four-card-btn">EXPLORE CASE STUDIES
+            <a routerLink="/casestudies/casestudies" fragment="" class="four-card-btn">EXPLORE CASE STUDIES
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
                     <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
@@ -272,8 +287,15 @@
         </div>
 
         <div class="four-card four-card--teal">
-            <h3 class="four-card-title">Need help with<br>your specific use case?</h3>
-            <a href="#" class="four-card-btn">TALK TO AN EXPERT
+            <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)"
+                    stroke-width="60" fill="none" />
+                <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)"
+                    stroke-width="50" fill="none" />
+            </svg>
+            <h3 class="four-card-title">Prefer starting with <br>practical applications?</h3>
+            <a routerLink="/usecases/overview" fragment="ab-hero" class="four-card-btn">VIEW USE CASES
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
                     <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
@@ -283,8 +305,15 @@
         </div>
 
         <div class="four-card four-card--purple">
-            <h3 class="four-card-title">Want to become a<br>QubiSense partner?</h3>
-            <a href="#" class="four-card-btn"  style="background: #82B6DB !important; color: white !important;">PARTNER WITH US
+            <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none"
+                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)"
+                    stroke-width="60" fill="none" />
+                <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)"
+                    stroke-width="50" fill="none" />
+            </svg>
+            <h3 class="four-card-title">Like reading before <br> meetings?</h3>
+            <a routerLink="#" class="four-card-btn" style="background: #82B6DB !important; color: white !important;">VISIT THE SITE
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
                     <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
@@ -293,7 +322,7 @@
             </a>
         </div>
     </div>
-    
+
     <p class="four-card-text">
         We're here to help you identify where real-time decisions matter most in your operations.
     </p>
@@ -325,7 +354,8 @@
             </h2>
             <div class="purpose-banner-cta">
 
-                <button class="purpose-btn-outline" routerLink="/bookdemo/bookdemo" fragment="booking-demo" data-testid="purpose-btn-architect">
+                <button class="purpose-btn-outline" routerLink="/bookdemo/bookdemo" fragment="booking-demo"
+                    data-testid="purpose-btn-architect">
                     Book a Demo &#8599;
                 </button>
             </div>

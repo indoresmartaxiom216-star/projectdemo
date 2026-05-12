@@ -5,19 +5,19 @@
     <div class="ab-hero__inner">
         <h1 class="ab-hero__title">Consult a Solutions Architect</h1>
         <p class="ab-hero__sub">
-           Discuss your operational environment, deployment challenges, and real-time decision workflows with the QubiSense solutions team.
+           
 
         </p>
     </div>
 </section>
 
 <!-- calender -->
-<section class="consultation-booking" >
+<!-- <section class="consultation-booking" >
     <div class="booking-container">
         
         
         <div class="booking-content">
-            <!-- Left Panel -->
+           
             <div class="booking-left">
                 <h2 class="booking-title">Book a Consultation Slot</h2>
                 <p class="booking-description">
@@ -41,7 +41,7 @@
                 </div>
             </div>
             
-            <!-- Right Panel -->
+           
             <div class="booking-right">
                 <h3 class="calendar-title">Select a Date & Time</h3>
                 
@@ -85,7 +85,6 @@
                         </svg>
                     </div>
                     
-                    <!-- Timezone Dropdown -->
                     <div class="timezone-dropdown" *ngIf="showTimezoneDropdown">
                         <div 
                             *ngFor="let tz of commonTimezones" 
@@ -103,66 +102,191 @@
     <div class="booking-footer">
         <p>Real-world operations rarely wait for centralized decisions. QubiSense is built for intelligence that responds where action happens.</p>
     </div>
-</section>
+</section> -->
 
 <!-- form -->
-<section class="contact-form-section">
+<section class="contact-form-section" *ngIf="!isSubmitting">
     <div class="contact-form-container">
         <div class="contact-form-content">
-            <!-- Left Panel - Form -->
+
+            <!-- Left Panel — Form -->
             <div class="contact-form-left">
-                <h2 class="contact-form-title">Prefer We Reach Out Instead?</h2>
+                <h2 class="contact-form-title"> Discuss your operational environment, deployment challenges, and real-time decision workflows with the QubiSense solutions team.
+</h2>
                 <p class="contact-form-description">
                     Share your details and our team will get in touch with you shortly.
                 </p>
+
+                <!-- ── SUCCESS STATE ── -->
                 
-                <form class="contact-form">
+
+                <!-- ── FORM ── -->
+                <form class="contact-form" (ngSubmit)="onSubmit()">
+
                     <div class="form-group">
-                        <label for="fullName">Full name</label>
-                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name"
+                            [(ngModel)]="formData.fullName" required>
                     </div>
-                    <div class="row">
 
+                    <div class="row">
                         <div class="form-group col-6">
-                            <label for="email">Work email</label>
-                            <input type="email" id="email" name="email" placeholder="Enter your work email" required>
+                            <label for="email">Work Email</label>
+                            <input type="email" id="email" name="email" placeholder="Enter Your Work Email"
+                                [(ngModel)]="formData.email" required>
                         </div>
-                        
                         <div class="form-group col-6">
-                            <label for="phone">Phone number</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter Your Phone Number"
+                                [(ngModel)]="formData.phone">
                         </div>
                     </div>
-                    
-                    <div class="row">
 
+                    <div class="row">
                         <div class="form-group col-6">
-                            <label for="company">Company name</label>
-                            <input type="text" id="company" name="company" placeholder="Enter your company name" required>
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company" placeholder="Enter Your Company Name"
+                                [(ngModel)]="formData.company">
                         </div>
-                        
                         <div class="form-group col-6">
                             <label for="designation">Designation</label>
-                            <input type="text" id="designation" name="designation" placeholder="Enter your designation" required>
+                            <input type="text" id="designation" name="designation" placeholder="Enter Your Designation"
+                                [(ngModel)]="formData.designation">
                         </div>
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" placeholder="Tell us about your requirements..." rows="4" required></textarea>
+                        <textarea id="message" name="message" placeholder="Tell us about your requirements..." rows="4"
+                            [(ngModel)]="formData.message">
+                        </textarea>
                     </div>
-                    
-                    <button type="submit" class="submit-btn">SUBMIT INQUIRY</button>
+
+                    <!-- Error message -->
+                    <p *ngIf="submitError" class="form-error">{{ submitError }}</p>
+
+                    <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+                        <span *ngIf="!isSubmitting">SUBMIT INQUIRY</span>
+                        <span *ngIf="isSubmitting">SENDING...</span>
+                    </button>
                 </form>
             </div>
-            
-            <!-- Right Panel - Image -->
+
+            <!-- Right Panel — Image -->
             <div class="contact-form-right">
                 <div class="image-container">
                     <img src="../../assets/demoform.png" alt="Hands touching" class="hands-image">
                     <div class="glow-effect"></div>
                 </div>
             </div>
+
         </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     Thankyou Card
+═══════════════════════════════════════════ -->
+
+<section class="ct-thankyou-section" *ngIf="isSubmitting">
+    <div class="ct-thankyou-container">
+        <div class="ct-thankyou-img-wrap">
+            <img src="../assets/thankyou.png" alt="Your Demo Is Confirmed" class="ct-thankyou-img" />
+        </div>
+        <div class="ct-thankyou-body">
+            <h2 class="ct-thankyou-title">Your <span style="color: #1F4282;">Demo</span> <br>Is Confirmed</h2>
+            <p class="ct-thankyou-desc">
+                Thanks for scheduling time with the QubiSense team. We're looking forward to understanding your operational environment and exploring where real-time distributed intelligence can create a measurable impact.
+            </p>
+            <h3 class="ct-thankyou-subtitle">You will receive</h3>
+            <div class="ct-thankyou-items">
+                <div class="ct-thankyou-item">
+                    <div class="ct-thankyou-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <span class="ct-thankyou-item-text">A calendar invite</span>
+                </div>
+                <div class="ct-thankyou-item">
+                    <div class="ct-thankyou-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span class="ct-thankyou-item-text">Meeting details</span>
+                </div>
+                <div class="ct-thankyou-item">
+                    <div class="ct-thankyou-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                    </div>
+                    <span class="ct-thankyou-item-text">Session access link (if virtual)</span>
+                </div>
+            </div>
+            <p class="ct-thankyou-sub">
+                To help us make the conversation more relevant, feel free to keep a few operational challenges or use cases in mind before the session.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PREFERENCE CARDS SECTION
+═══════════════════════════════════════════ -->
+<section class="preference-cards-section" *ngIf="isSubmitting">
+    <div class="preference-cards-container">
+        <div class="preference-cards-grid">
+            <!-- Left Card - Dark Blue -->
+            <div class="preference-card preference-card--dark">
+                <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true">
+      <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)" stroke-width="60"
+        fill="none" />
+      <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)" stroke-width="50"
+        fill="none" />
+    </svg>
+                <div class="preference-card__content">
+                    <h3 class="preference-card__title">Prefer starting with practical applications?</h3>
+                    <button class="preference-card__btn" routerLink="/usecases/overview">
+                        VIEW USE CASES
+                        <svg class="preference-card__btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Card - Light Blue -->
+            <div class="preference-card preference-card--light">
+                <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true">
+      <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)" stroke-width="60"
+        fill="none" />
+      <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)" stroke-width="50"
+        fill="none" />
+    </svg>
+                <div class="preference-card__content">
+                    <h3 class="preference-card__title">Curious how this works in the real world?</h3>
+                    <button class="preference-card__btn" routerLink="/casestudies/casestudies">
+                        EXPLORE CASE STUDIES
+                        <svg class="preference-card__btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Text Below Cards -->
+        <p class="preference-cards__text">The most important decisions rarely happen inside dashboards. That's exactly why QubiSense exists.</p>
     </div>
 </section>

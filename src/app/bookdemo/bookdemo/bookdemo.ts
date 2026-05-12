@@ -1,8 +1,10 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { FormBuilder } from '@angular/forms';
+import { environment } from '../../../environment';
 
 interface CalendarDay {
   date: number | null;
@@ -13,12 +15,14 @@ interface CalendarDay {
 
 @Component({
   selector: 'app-bookdemo',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './bookdemo.html',
   styleUrl: './bookdemo.scss',
 })
-export class Bookdemo implements OnInit, AfterViewInit{
+export class Bookdemo implements OnInit, AfterViewInit {
   [x: string]: any;
+
+  // ── Calendar state ──
   currentDate: Date = new Date();
   currentMonth: Date = new Date();
   calendarDays: CalendarDay[] = [];
@@ -28,7 +32,22 @@ export class Bookdemo implements OnInit, AfterViewInit{
   selectedTimezone: string = '';
   showTimezoneDropdown: boolean = false;
   canGoToPreviousMonth: boolean = true;
-  
+
+  // ── Form fields ──
+  formData = {
+    fullName: '',
+    email: '',
+    phone: '',
+    company: '',
+    designation: '',
+    message: ''
+  };
+
+  // ── Submission state ──
+  isSubmitting: boolean = false;
+  submitSuccess: boolean = false;
+  submitError: string = '';
+
   readonly commonTimezones = [
     { value: 'UTC', label: 'UTC (Coordinated Universal Time)' },
     { value: 'America/New_York', label: 'Eastern Time (ET)' },
@@ -50,13 +69,21 @@ export class Bookdemo implements OnInit, AfterViewInit{
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'
   ];
-  constructor(private fb: FormBuilder, private http: HttpClient, private router: Router, private route: ActivatedRoute) { }
+
+  constructor(
+    private fb: FormBuilder,
+    private http: HttpClient,
+    private router: Router,
+    private route: ActivatedRoute
+  ) { }
+
   ngOnInit() {
     this.generateCalendar();
     this.initializeTimezone();
     this.updateCurrentTime();
-    setInterval(() => this.updateCurrentTime(), 60000); // Update every minute
+    setInterval(() => this.updateCurrentTime(), 60000);
   }
+
   ngAfterViewInit(): void {
     this.route.fragment.subscribe((fragment: string | null) => {
       if (fragment) {
@@ -68,61 +95,44 @@ export class Bookdemo implements OnInit, AfterViewInit{
     });
   }
 
+  // ── Calendar methods ──────────────────────────────────────────
+
   generateCalendar() {
     const year = this.currentMonth.getFullYear();
     const month = this.currentMonth.getMonth();
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    
-    // Check if we can go to previous month
+
     const currentMonthStart = new Date(year, month, 1);
     const todayMonthStart = new Date(today.getFullYear(), today.getMonth(), 1);
     this.canGoToPreviousMonth = currentMonthStart > todayMonthStart;
-    
-    // Get first day of month and adjust for Monday start
+
     const firstDay = new Date(year, month, 1);
     const startDay = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
-    
-    // Get last day of month
+
     const lastDay = new Date(year, month + 1, 0);
     const daysInMonth = lastDay.getDate();
-    
-    // Get previous month's last days
+
     const prevMonth = new Date(year, month, 0);
     const daysInPrevMonth = prevMonth.getDate();
-    
+
     this.calendarDays = [];
-    
-    // Previous month days
+
     for (let i = startDay - 1; i >= 0; i--) {
       const date = daysInPrevMonth - i;
       const fullDate = new Date(year, month - 1, date);
-      this.calendarDays.push({
-        date,
-        isAvailable: false,
-        isCurrentMonth: false,
-        fullDate
-      });
+      this.calendarDays.push({ date, isAvailable: false, isCurrentMonth: false, fullDate });
     }
-    
-    // Current month days
+
     for (let date = 1; date <= daysInMonth; date++) {
       const fullDate = new Date(year, month, date);
       const isPast = fullDate.getTime() < today.getTime();
       const isAvailable = !isPast && this.isDateAvailable(fullDate);
-      
-      this.calendarDays.push({
-        date,
-        isAvailable,
-        isCurrentMonth: true,
-        fullDate
-      });
+      this.calendarDays.push({ date, isAvailable, isCurrentMonth: true, fullDate });
     }
-    
-    // Next month days to complete the grid
+
     const totalCells = this.calendarDays.length;
     const remainingCells = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
-    
     for (let date = 1; date <= remainingCells; date++) {
       this.calendarDays.push({
         date,
@@ -134,16 +144,12 @@ export class Bookdemo implements OnInit, AfterViewInit{
   }
 
   isDateAvailable(date: Date): boolean {
-    // Simple availability logic - weekdays and some weekends
     const dayOfWeek = date.getDay();
     const today = new Date();
     const isFuture = date > today;
-    
-    // Make weekdays available, some weekends available
-    if (dayOfWeek >= 1 && dayOfWeek <= 5) { // Monday to Friday
+    if (dayOfWeek >= 1 && dayOfWeek <= 5) {
       return isFuture;
-    } else { // Saturday and Sunday
-      // Make some weekends available randomly for demo
+    } else {
       return isFuture && Math.random() > 0.3;
     }
   }
@@ -163,34 +169,41 @@ export class Bookdemo implements OnInit, AfterViewInit{
   selectDate(day: CalendarDay) {
     if (day.isAvailable && day.fullDate) {
       this.selectedDate = day.fullDate;
-      console.log('Selected date:', this.selectedDate);
     }
   }
+
+  getSelectedDateDisplay(): string {
+    if (!this.selectedDate) return '';
+    return this.selectedDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  }
+
+  isToday(day: CalendarDay): boolean {
+    if (!day.fullDate) return false;
+    const today = new Date();
+    return day.fullDate.toDateString() === today.toDateString();
+  }
+
+  isSelected(day: CalendarDay): boolean {
+    if (!day.fullDate || !this.selectedDate) return false;
+    return day.fullDate.toDateString() === this.selectedDate.toDateString();
+  }
+
+  getMonthYearDisplay(): string {
+    return `${this.monthNames[this.currentMonth.getMonth()]} ${this.currentMonth.getFullYear()}`;
+  }
+
+  // ── Timezone methods ──────────────────────────────────────────
 
   initializeTimezone() {
     try {
-      const browserTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      this.selectedTimezone = browserTimezone;
-    } catch (error) {
+      this.selectedTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch {
       this.selectedTimezone = 'UTC';
-    }
-  }
-
-  updateTimezone() {
-    try {
-      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const now = new Date();
-      const timeString = now.toLocaleTimeString('en-US', { 
-        hour: 'numeric', 
-        minute: '2-digit',
-        hour12: true 
-      });
-      
-      // Format timezone name
-      const timezoneName = timezone.replace(/_/g, ' ');
-      this.currentTimezone = `${timezoneName} (${timeString})`;
-    } catch (error) {
-      this.currentTimezone = 'Local Time';
     }
   }
 
@@ -205,39 +218,80 @@ export class Bookdemo implements OnInit, AfterViewInit{
   }
 
   getTimezoneLabel(): string {
-    const timezone = this.commonTimezones.find(tz => tz.value === this.selectedTimezone);
-    return timezone ? timezone.label : this.selectedTimezone;
+    const tz = this.commonTimezones.find(t => t.value === this.selectedTimezone);
+    return tz ? tz.label : this.selectedTimezone;
   }
 
   updateCurrentTime() {
     const now = new Date();
-    const timeString = now.toLocaleTimeString('en-US', { 
-      hour: 'numeric', 
+    const timeString = now.toLocaleTimeString('en-US', {
+      hour: 'numeric',
       minute: '2-digit',
       hour12: true,
       timeZone: this.selectedTimezone
     });
-    
     try {
-      const timezoneLabel = this.getTimezoneLabel();
-      this.currentTime = `${timezoneLabel} (${timeString})`;
-    } catch (error) {
+      this.currentTime = `${this.getTimezoneLabel()} (${timeString})`;
+    } catch {
       this.currentTime = `${this.selectedTimezone} (${timeString})`;
     }
   }
 
-  getMonthYearDisplay(): string {
-    return `${this.monthNames[this.currentMonth.getMonth()]} ${this.currentMonth.getFullYear()}`;
+  updateTimezone() {
+    try {
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const now = new Date();
+      const timeString = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+      this.currentTimezone = `${timezone.replace(/_/g, ' ')} (${timeString})`;
+    } catch {
+      this.currentTimezone = 'Local Time';
+    }
   }
 
-  isToday(day: CalendarDay): boolean {
-    if (!day.fullDate) return false;
-    const today = new Date();
-    return day.fullDate.toDateString() === today.toDateString();
-  }
+  // ── Form submit ───────────────────────────────────────────────
 
-  isSelected(day: CalendarDay): boolean {
-    if (!day.fullDate || !this.selectedDate) return false;
-    return day.fullDate.toDateString() === this.selectedDate.toDateString();
+  onSubmit() {
+    this.submitError = '';
+
+    // Basic validation
+    if (!this.formData.fullName.trim() || !this.formData.email.trim()) {
+      this.submitError = 'Please fill in your name and email.';
+      return;
+    }
+
+    this.isSubmitting = true;
+
+    const payload = {
+      name: this.formData.fullName.trim(),
+      email: this.formData.email.trim(),
+      phone: this.formData.phone.trim(),
+      company: this.formData.company.trim(),
+      designation: this.formData.designation.trim(),
+      message: this.formData.message.trim(),
+      // Send formatted date string, or empty string if not selected
+      selectedDate: this.selectedDate ? this.getSelectedDateDisplay() : ''
+    };
+
+    this.http.post<{ success: boolean; message: string }>(
+      `${environment.apiUrl}/book-demo`,
+      payload
+    ).subscribe({
+      next: (response) => {
+        //this.isSubmitting = false;
+        if (response.success) {
+          this.submitSuccess = true;
+          // Reset form
+          //this.formData = { fullName: '', email: '', phone: '', company: '', designation: '', message: '' };
+          this.selectedDate = null;
+        } else {
+          this.submitError = 'Something went wrong. Please try again.';
+        }
+      },
+      error: (err) => {
+        this.isSubmitting = false;
+        console.error('Book demo error:', err);
+        this.submitError = 'Failed to send. Please try again later.';
+      }
+    });
   }
 }

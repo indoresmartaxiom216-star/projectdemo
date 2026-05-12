@@ -11,14 +11,14 @@ $border:      rgba(27, 106, 255, 0.12);
 ══════════════════════════════════════════════ */
 .ab-hero {
   position: relative;
-  min-height: 60vh;
+  min-height: 40vh;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   background: url(../../assets/case125.png) center/cover no-repeat !important;
   overflow: hidden;
-  padding: 160px 24px 0px;
+  padding: 75px 24px 0px;
 
   /* radial glow overlay */
   &::before {

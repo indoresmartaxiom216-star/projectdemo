@@ -51,12 +51,12 @@
         <div class="decision-scale-wrap">
 
             <!-- Header Row -->
-            <div class="outcomes-header" style="display: flex; justify-content: center;">
+            <div class="outcomes-header" style="display: flex; justify-content: center; ">
 
                 <div class="outcomes-desc-col " style="max-width: 1100px; text-align: center;">
                     <h2 class="mb-3" style="font-size: 35px; font-weight: 500;">Use Cases </h2>
 
-                    <div class="outcomes-buttons d-flex justify-content-center gap-3 mt-4">
+                    <div class="outcomes-buttons d-flex justify-content-center gap-3 mt-4 flex-wrap">
                         <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 0"
                             (click)="setActiveTab(0)" type="button">SEE WHAT'S CHANGING</button>
                         <button class="btn outcomes-cta-btn-main" [class.active]="activeTab === 1"
@@ -91,7 +91,7 @@
                                     <p class="outcome-card-title_industries">Industries</p>
                                     <div class="outcome-tags">
                                         <span class="outcome-tag"
-                                            *ngFor="let industry of card.industries">{{industry}}</span>
+                                            *ngFor="let industry of card.industries"><img src="../../assets/icons/21.png" width="25" alt=""> {{industry}}</span>
                                     </div>
                                     <div class="outcome-result">
                                         <span class="outcome-result-label">Outcome</span>

@@ -29,7 +29,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   private sliderInterval: ReturnType<typeof setInterval> | null = null;
 
   outcomeSlide = 0;
-  totalOutcomeSlides = 5;
+  totalOutcomeSlides = 6;
 
   currentCardIndex = 0;
   totalCards = 5;
@@ -44,12 +44,22 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   prevOutcomeSlide(): void {
-    if (this.outcomeSlide > 0) this.outcomeSlide--;
+    if (this.outcomeSlide > 0) {
+      this.outcomeSlide--;
+    } else {
+      // Loop to last slide when at first
+      this.outcomeSlide = this.getMaxOutcomeSlide();
+    }
   }
 
   nextOutcomeSlide(): void {
     const max = this.getMaxOutcomeSlide();
-    if (this.outcomeSlide < max) this.outcomeSlide++;
+    if (this.outcomeSlide < max) {
+      this.outcomeSlide++;
+    } else {
+      // Loop to first slide when at last
+      this.outcomeSlide = 0;
+    }
   }
 
   constructor(private fb: FormBuilder, private http: HttpClient) { }

@@ -70,8 +70,8 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ab-hero__sub {
-  font-size: 16px;
-  color: rgba(255,255,255,.78);
+  font-size: 15px;
+  color: rgb(255, 255, 255);
   line-height: 1.75;
   max-width: 900px;
   margin: 0 auto;
@@ -623,7 +623,7 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ab-mv-card__title {
-  font-size: 45px;
+  font-size: 40px;
   font-weight: 500;
   color: #82B6DB;
   margin-bottom: 14px;
@@ -633,7 +633,7 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ab-mv-card__text {
-  font-size: 18px;
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.72);
   line-height: 1.8;
   font-style: italic;
@@ -648,7 +648,7 @@ $border:      rgba(27, 106, 255, 0.12);
 .ab-leadership__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 80px;
+  gap: 10px;
   align-items: start;
 
   @media (max-width: 991px) {

@@ -15,7 +15,7 @@ $border:      rgba(27, 106, 255, 0.12);
 ══════════════════════════════════════════════ */
 .ab-hero {
   position: relative;
-  min-height: 50vh;
+  min-height: 30vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -449,8 +449,8 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .contact-form-title {
-  font-size: 29px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: #1a202c;
   margin-bottom: 16px;
   line-height: 1.2;
@@ -661,3 +661,343 @@ $border:      rgba(27, 106, 255, 0.12);
     font-size: 14px;
   }
 }
+
+/* ══════════════════════════════════════════════
+   THANK YOU SECTION (full page — after form submit)
+══════════════════════════════════════════════ */
+.ct-thankyou-section {
+  padding: 60px 24px 10px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+}
+
+.ct-thankyou-container {
+  max-width: 1050px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+}
+
+.ct-thankyou-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 768px) {
+    order: 2;
+  }
+}
+
+.ct-thankyou-img {
+  width: 100%;
+  max-width: 500px;
+  height: 400px;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.ct-thankyou-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  @media (max-width: 768px) {
+    order: 1;
+    align-items: center;
+  }
+}
+
+.ct-thankyou-title {
+  font-size: 33px;
+  font-weight: 500;
+  color: #1a202c;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.5px;
+
+  .text-primary {
+    color: #1F4282;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 27px;
+    text-align: center;
+  }
+}
+
+.ct-thankyou-desc {
+  font-size: 14px;
+  color: #4a5568;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 500px;
+
+  @media (max-width: 768px) {
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+.ct-thankyou-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #1a202c;
+  margin: 0;
+  // margin-top: 8px;
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+    text-align: center;
+  }
+}
+
+.ct-thankyou-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+
+  @media (max-width: 768px) {
+    align-items: center;
+  }
+}
+
+.ct-thankyou-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 5px 10px;
+  background: #82B6DB26;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f1f5f9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+}
+
+.ct-thankyou-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  background: #D5DFE7;
+  border-radius: 8px;
+  color: white;
+  flex-shrink: 0;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.ct-thankyou-item-text {
+  font-size: 17px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.ct-thankyou-sub {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+  margin-top: 8px;
+  max-width: 500px;
+
+  @media (max-width: 768px) {
+    font-size: 13px;
+    text-align: center;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   PREFERENCE CARDS SECTION
+══════════════════════════════════════════════ */
+.preference-cards-section {
+  padding: 40px 20px;
+  background: white;
+}
+
+.preference-cards-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.preference-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.preference-card {
+  padding: 40px 30px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  }
+  
+  @media (max-width: 768px) {
+    padding: 30px 24px;
+    min-height: 180px;
+  }
+  
+  &--dark {
+    background: #1F4282;
+    
+    .preference-card__title {
+      color: white;
+    }
+    
+    .preference-card__btn {
+      background: #82B6DB;
+      color: white;
+      
+      &:hover {
+        background: #82B6DB;
+      }
+    }
+  }
+  
+  &--light {
+    background: #82B6DB;
+    
+    .preference-card__title {
+      color: #0a1628;
+    }
+    
+    .preference-card__btn {
+      background: #1F4282;
+      color: white;
+      
+      &:hover {
+        background: #1a365d;
+      }
+    }
+  }
+}
+
+.preference-card__content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+}
+
+.preference-card__title {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0;
+  
+  @media (max-width: 768px) {
+    font-size: 18px;
+  }
+}
+
+.preference-card__btn {
+  border: none;
+  padding: 10px 28px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  @media (max-width: 768px) {
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+}
+
+.preference-card__btn-arrow {
+  transition: transform 0.3s ease;
+  
+  .preference-card__btn:hover & {
+    transform: translateX(2px);
+  }
+}
+
+.preference-cards__text {
+  text-align: center;
+  font-size: 15px;
+  color: #4a5568;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
+  
+  @media (max-width: 768px) {
+    font-size: 16px;
+    padding: 0 20px;
+  }
+}
+
+.purpose-wave {
+  position: absolute;
+  width: 584px;
+  height: 510px;
+  pointer-events: none;
+}
+ 
+.purpose-wave--left {
+  left: -15px;
+  top: -5%;
+  transform: translateY(-50%);
+}
+ 
+.purpose-wave--right {
+  right: -14px;
+  top: 110%;
+  transform: translateY(-50%);
+}
+

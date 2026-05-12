@@ -280,7 +280,7 @@ $border:      rgba(27, 106, 255, 0.12);
   white-space: nowrap;
 
   &::before {
-    content: '📐';
+    content: '';
     font-size: 11px;
   }
 }

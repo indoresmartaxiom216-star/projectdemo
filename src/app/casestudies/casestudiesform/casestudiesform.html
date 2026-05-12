@@ -1,99 +1,64 @@
-<!--     HERO SECTION — same as Home -->
-<section class="ab-hero">
-    <div class="ab-hero__inner">
-        <h1 class="ab-hero__title"> Case Study</h1>
-        <p class="ab-hero__sub">          
 
-        </p>
-    </div>
-</section>
+
+
 
 <!-- section - 1 -->
-<section class="q-product">
+<section class="q-product" *ngIf="!formSubmitted">
   <div class="container-custom">
     <div class="q-product__grid">
 
       <div class="q-product__content">
-        
+        <!-- See What's Changing Box -->
+        <div class="see-what-changing-box">
+          <span class="see-what-changing-text">SEE WHAT'S CHANGING</span>
+        </div>
         <h2 class="q-product__title">
-          Detect Asset Risks Before They become Losses
+          {{ activeContent.sectionHeading }}
         </h2>
         <p class="q-product__desc">
-          Most tracking systems can show where an asset is. Far fewer can identify unusual behavior early enough to prevent loss. This case study explores how a global logistics provider used QubiSense’s Sparse Distributed Artificial Intelligence (SDAI) framework to improve real-time asset visibility, detect anomalies earlier, and reduce operational blind spots across large-scale logistics environments. 
+          {{ activeContent.sectionDesc }}
         </p>
       </div>
 
       <div class="q-product__media">
-        <img src="../../assets/qubs1.png" alt="Q-Robo Robotics Platform" class="q-product__img" />
+        <img [src]="activeContent.image" [alt]="activeContent.heroTitle" class="q-product__img" />
       </div>
 
     </div>
   </div>
 </section>
 
+<!-- Gap between sections -->
+<div class="section-gap"></div>
 
 <!-- section - 2 -->
-<section class="key-cap">
+<section class="key-cap" *ngIf="!formSubmitted">
   <div class="container-custom">
     <div class="key-cap__header">
-      <h2 class="key-cap__title">What You’ll Learn</h2>
+      <h2 class="key-cap__title">What You'll Learn</h2>
     </div>
 
     <div class="key-cap__grid">
-
-      <!-- 1 -->
-      <div class="key-cap__card">
-        <!-- <div class="key-cap__icon">
-          <img src="../../assets/icons/43.png" width="40" style="border-radius: 6px;" alt="processor">
-        </div> -->
-        <!-- <h3 class="key-cap__card-title">Live Environment</h3> -->
-        <p class="key-cap__card-desc">How the organization reduced asset loss incidents by 40%</p>
+      <div class="key-cap__card" *ngFor="let point of activeContent.learnPoints">
+        <p class="key-cap__card-desc">{{ point }}</p>
       </div>
-
-      <!-- 2 -->
-      <div class="key-cap__card">
-        <!-- <div class="key-cap__icon">
-          <img src="../../assets/icons/44.png" width="40" style="border-radius: 6px;" alt="processor">
-        </div> -->
-        <!-- <h3 class="key-cap__card-title">Shared Decisions</h3> -->
-        <p class="key-cap__card-desc">Why traditional GPS-based tracking created visibility gaps </p>
-      </div>
-
-      <!-- 3 -->
-      <div class="key-cap__card">
-        <!-- <div class="key-cap__icon">
-          <img src="../../assets/icons/45.png" width="40" style="border-radius: 6px;" alt="processor">
-        </div> -->
-        <!-- <h3 class="key-cap__card-title">Continuous Communication</h3> -->
-        <p class="key-cap__card-desc">How the SDAI framework enabled distributed, event-driven intelligence closer to the asset</p>
-      </div>
-
-      <!-- 4 -->
-      <div class="key-cap__card">
-        <!-- <div class="key-cap__icon">
-          <img src="../../assets/icons/46.png" width="40" style="border-radius: 6px;" alt="processor">
-        </div> -->
-        <!-- <h3 class="key-cap__card-title">Clinical Insights</h3> -->
-        <p class="key-cap__card-desc">How real-time anomaly detection improved operational response and control</p>
-      </div>
-
     </div>
   </div>
 </section>
 
 <!-- Download the Full Case Study Section -->
-<section class="download-case-study">
+<section class="download-case-study" *ngIf="!formSubmitted">
   <div class="container-custom">
     <div class="download-form-container">
       <h2 class="download-form-title">Download the Full Case Study</h2>
-      <form class="download-form">
+      <form class="download-form" (submit)="submitCaseStudyForm($event)">
         <div class="form-row">
           <div class="form-group">
             <label for="fullname" class="form-label">Full name</label>
             <input type="text" id="fullname" name="fullname" class="form-input" placeholder="Enter your full name" required>
           </div>
         </div>
-        
+
         <div class="form-row two-columns">
           <div class="form-group">
             <label for="email" class="form-label">Work email</label>
@@ -104,7 +69,7 @@
             <input type="tel" id="phone" name="phone" class="form-input" placeholder="Enter your phone number">
           </div>
         </div>
-        
+
         <div class="form-row two-columns">
           <div class="form-group">
             <label for="company" class="form-label">Company name</label>
@@ -115,97 +80,124 @@
             <input type="text" id="designation" name="designation" class="form-input" placeholder="Enter your designation" required>
           </div>
         </div>
-        
-        <button type="submit" class="submit-btn">
-          SUBMIT
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+
+        <!-- Inline error message -->
+        <p *ngIf="formError" class="form-error-msg">{{ formError }}</p>
+
+        <button type="submit" class="submit-btn" [disabled]="isFormSubmitting">
+          <span *ngIf="!isFormSubmitting">
+            SUBMIT
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span *ngIf="isFormSubmitting" class="submit-spinner">
+            <svg class="spin-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-dasharray="31.4" stroke-dashoffset="10" stroke-linecap="round"/>
+            </svg>
+            Sending...
+          </span>
         </button>
       </form>
-      
+
       <p class="form-description">
-        QubiSense’s SDAI framework brings selective, distributed intelligence closer to where operational decisions are made. Download the case study to see how real-time anomaly detection helped improve visibility, reduce losses, and strengthen operational control at scale.
+        {{ activeContent.formDesc }}
       </p>
     </div>
   </div>
 </section>
 
 
+<!-- Explore Other Case Studies Carousel -->
+<section class="decision-section-scale" *ngIf="!formSubmitted">
+  <div class="container-custom">
+    <div class="decision-scale-wrap">
 
-<!-- case Studies -->
- <section class="decision-section-scale">
-    <div class="container-custom">
-        <div class="decision-scale-wrap">
-
-            <!-- Header Row -->
-            <div class="outcomes-header" style="display: flex; justify-content: center;">
-
-                <div class="outcomes-desc-col " style="max-width: 1100px; text-align: center;">
-                    <h2 class="mb-3" style="font-size: 35px; font-weight: 500;">Turn Operational <br>
-                        Signals into <span style="color: #1F4282;">Immediate Action.</span> </h2>
-
-
-                    <p class="outcomes-desc text-center mt-2">
-                        {{ tabDescriptions[activeTab] }}
-                    </p>
-                </div>
-            </div>
-
-            <!-- Cards Carousel -->
-            <div class="outcomes-carousel-wrap">
-                <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
-                    aria-label="Previous">&#8249;</button>
-
-                <div class="outcomes-track-outer" #trackOuter>
-                    <div class="outcomes-track" [style.transform]="'translateX(' + trackOffset + 'px)'">
-
-                        <div class="outcome-card" *ngFor="let card of tabCards[activeTab]; let i = index">
-                            <div class="outcome-card-inner">
-                                <div class="outcome-card-img">
-                                    <img [src]="card.img" [alt]="card.title">
-                                    <span class="outcome-card-tag" *ngIf="card.tag">{{ card.tag }}</span>
-                                </div>
-                                <div class="outcome-card-body">
-                                    <h3 class="outcome-card-title">{{card.title}}</h3>
-                                    <p class="outcome-card-desc">{{card.desc}}</p>
-                                    <!-- <p class="outcome-card-title_industries">Industries</p>
-                                    <div class="outcome-tags">
-                                        <span class="outcome-tag" *ngFor="let industry of card.industries">{{industry}}</span>
-                                    </div> -->
-                                    <div class="outcome-result">
-                                        <span class="outcome-result-label">Client</span>
-                                        <p class="outcome-result-text">{{card.outcome}}</p>
-                                    </div>
-                                    <div class="button">
-                                        <button class="btn outcomes-cta-btn mt-5 text-center" type="button"
-                                            (click)="navigateTo(card.route)">Explore Use
-                                            Cases &#8599;</button>
-                                        <!-- <button class="btn outcomes-cta-btn mt-5 text-center ms-2" type="button"
-                                            (click)="openMoreInfoModal(card, i)"
-                                            [disabled]="isLoadingPDF && loadingCardIndex === i"
-                                            [style.background]="isLoadingPDF && loadingCardIndex === i ? '#6c757d' : ''"
-                                            [style.cursor]="isLoadingPDF && loadingCardIndex === i ? 'not-allowed' : 'pointer'">
-                                            <span *ngIf="isLoadingPDF && loadingCardIndex === i"
-                                                style="display: inline-block; margin-right: 8px; font-weight: bold;">⏳</span>
-                                            {{ isLoadingPDF && loadingCardIndex === i ? 'Loading...' : 'More Info' }}
-                                            &#8599;
-                                        </button> -->
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                    </div>
-                </div>
-
-                <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
-                    aria-label="Next">&#8250;</button>
-            </div>
-
+      <!-- Header Row -->
+      <div class="outcomes-header" style="display: flex; justify-content: center;">
+        <div class="outcomes-desc-col" style="max-width: 1100px; text-align: center;">
+          <h2 class="mb-3" style="font-size: 35px; font-weight: 500;">Explore Other Case Studies</h2>
+          <p class="outcomes-desc text-center mt-2">
+            Discover more real-world success stories
+          </p>
         </div>
+      </div>
+
+      <!-- Cards Carousel -->
+      <div class="outcomes-carousel-wrap">
+        <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
+          aria-label="Previous">&#8249;</button>
+
+        <div class="outcomes-track-outer" #trackOuter>
+          <div class="outcomes-track" [style.transform]="'translateX(' + trackOffset + 'px)'">
+
+            <div class="outcome-card" *ngFor="let card of tabCards[activeTab]; let i = index">
+              <div class="outcome-card-inner">
+                <div class="outcome-card-img">
+                  <img [src]="card.img" [alt]="card.title">
+                  <span class="outcome-card-tag" *ngIf="card.tag">{{ card.tag }}</span>
+                </div>
+                <div class="outcome-card-body">
+                  <h3 class="outcome-card-title">{{card.title}}</h3>
+                  <p class="outcome-card-desc">{{card.desc}}</p>
+                  <!-- <p class="outcome-card-title_industries">Industries</p>
+                  <div class="outcome-tags">
+                    <span class="outcome-tag" *ngFor="let industry of card.industries">{{industry}}</span>
+                  </div> -->
+                  <div class="outcome-result">
+                    <span class="outcome-result-label">Client</span>
+                    <p class="outcome-result-text">{{card.outcome}}</p>
+                  </div>
+                  <div class="button">
+                    <!--
+                      loadCard() — same-page content switch:
+                      - Updates hero / learn / form sections with clicked card's data
+                      - Removes clicked card from carousel
+                      - Updates URL without reload
+                      - Scrolls to top
+                    -->
+                    <button
+                      class="btn outcomes-cta-btn mt-5 text-center"
+                      type="button"
+                      (click)="loadCard(card.route)">
+                      Explore Use Cases &#8599;
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
+          aria-label="Next">&#8250;</button>
+      </div>
+
     </div>
+  </div>
 </section>
 
+
+<!-- Thank You Section -->
+<section class="ct-thankyou-section" *ngIf="formSubmitted">
+  <div class="row ct-thankyou-container">
+    <div class="col-lg-6 col-md-12 ct-thankyou-img-wrap">
+      <img src="../assets/thankyou.png" alt="Your Signal Has Been Received" class="ct-thankyou-img" />
+    </div>
+    <div class="col-lg-6 col-md-12 ct-thankyou-body">
+      <h2 class="ct-thankyou-title">Thank You</h2>
+      <p>Your case study is on its way to your inbox.</p>
+      <p class="ct-thankyou-desc">
+        Meanwhile, if your operations still rely on dashboards to explain what has already gone wrong, it may be time for a different conversation.
+        <br><br>
+        QubiSense's Sparse Distributed Artificial Intelligence (SDAI) framework is built for environments where decisions cannot wait for centralized systems to catch up.
+        <br><br>
+        See how distributed, real-time operational intelligence works in practice.
+      </p>
+      <p class="ct-thankyou-sub">
+        Sometimes, the most expensive operational issue is the one that looked "normal" five minutes earlier.
+      </p>
+    </div>
+  </div>
+</section>

@@ -126,7 +126,7 @@
       </div>
 
       <!-- Case studies Dropdown -->
-      <div class="nav-dropdown" [class.active]="openDropdown==='case-studies'"
+      <!-- <div class="nav-dropdown" [class.active]="openDropdown==='case-studies'"
            (mouseenter)="setDropdown('case-studies')" (mouseleave)="setDropdown(null)">
         <span class="nav-link dropdown-trigger" (click)="toggleDropdown('case-studies')">
           Resources
@@ -137,10 +137,10 @@
         <div class="dropdown-menu">        
           <a routerLink="/casestudies/casestudies" class="dropdown-item" (click)="closeNav()">Case Studies</a>
           <a class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Blog</a>
-          <!-- <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">CASE 3</a> -->
+          <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">CASE 3</a>
         </div>
-      </div>
-      <!-- <a  class="nav-link" (click)="mobileMenuOpen=false">CASE STUDIES</a> -->
+      </div> -->
+      <a routerLink="/casestudies/casestudies" class="nav-link" (click)="mobileMenuOpen=false">Case Studies</a>
       
       <!-- Partners Dropdown -->
       <!-- <div class="nav-dropdown" [class.active]="openDropdown==='partners'"

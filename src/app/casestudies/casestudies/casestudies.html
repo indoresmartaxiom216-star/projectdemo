@@ -3,7 +3,7 @@
     <div class="ab-hero__inner">
         <h1 class="ab-hero__title"> Case Studies </h1>
         <p class="ab-hero__sub">
-            Explore how QubiSense enables organizations to detect, understand, and act on operational events <br>
+            Explore how QubiSense enables organizations to detect, understand, and act on operational events
             as they happen, across industries and environments.
 
         </p>
@@ -54,11 +54,12 @@
                                         <p class="outcome-result-text">{{card.outcome}}</p>
                                     </div>
                                     <div class="button">
-                                        <button class="btn outcomes-cta-btn mt-5 text-center" type="button"
+                                        <!-- <button class="btn outcomes-cta-btn mt-5 text-center" type="button"
                                             (click)="navigateTo(card.route)">Explore Use
-                                            Cases &#8599;</button>
+                                            Cases &#8599;</button> -->
 
-                                            <button class="btn outcomes-cta-btn mt-5 text-center ms-2" routerLink="/casestudies/casestudiesform"> Under case</button>
+                                            <button class="btn outcomes-cta-btn mt-5 text-center ms-2" [routerLink]="['/casestudies/casestudiesform']" [queryParams]="{ card: card.route, exclude: card.route }">Explore Use
+                                            Cases &#8599;</button>
                                         <!-- <button class="btn outcomes-cta-btn mt-5 text-center ms-2" type="button"
                                             (click)="openMoreInfoModal(card, i)"
                                             [disabled]="isLoadingPDF && loadingCardIndex === i"
@@ -119,7 +120,7 @@
 
             <div class="purpose-banner-cta">
 
-                <button class="purpose-btn-outline" routerLink="/bookdemo/bookdemo" fragment="booking-demo" data-testid="purpose-btn-architect">
+                <button class="purpose-btn-outline" type="button" data-testid="purpose-btn-architect">
                     SEE HOW THIS APPLIES TO YOU &#8599;
                 </button>
             </div>
