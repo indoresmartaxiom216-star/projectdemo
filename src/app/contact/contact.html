@@ -223,12 +223,12 @@
      THANK YOU SECTION — shown after form submit
 ═══════════════════════════════════════════ -->
 <section class="ct-thankyou-section" *ngIf="formSubmitted">
-    <div class="ct-thankyou-container">
+    <div class="row ct-thankyou-container">
         <!-- Image slot — replace src with your actual image -->
-        <div class="ct-thankyou-img-wrap">
+        <div class="col-lg-6 col-md-12 ct-thankyou-img-wrap">
             <img src="../assets/thankyou.png" alt="Your Signal Has Been Received" class="ct-thankyou-img" />
         </div>
-        <div class="ct-thankyou-body">
+        <div class="col-lg-6 col-md-12 ct-thankyou-body">
             <h2 class="ct-thankyou-title">Your Signal Has<br><span class="ct-thankyou-accent">Been Received</span></h2>
             <p class="ct-thankyou-desc">
                 Thanks for reaching out to QubiSense.<br>
@@ -241,6 +241,62 @@
           
         </div>
     </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOUR CARD SECTION
+═══════════════════════════════════════════ -->
+<section class="four-card-section" *ngIf="formSubmitted">
+    <div class="four-card-container">
+        <div class="four-card four-card--dark-blue">
+            <h3 class="four-card-title">Want to see<br>QubiSense in action?</h3>
+            <a href="#" class="four-card-btn" style="background: #82B6DB !important; color: white !important;">BOOK A DEMO
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
+                    <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="four-card four-card--light-blue">
+            <h3 class="four-card-title">Curious how this<br>works in the real world?</h3>
+            <a href="#" class="four-card-btn">EXPLORE CASE STUDIES
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
+                    <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="four-card four-card--teal">
+            <h3 class="four-card-title">Need help with<br>your specific use case?</h3>
+            <a href="#" class="four-card-btn">TALK TO AN EXPERT
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
+                    <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="four-card four-card--purple">
+            <h3 class="four-card-title">Want to become a<br>QubiSense partner?</h3>
+            <a href="#" class="four-card-btn"  style="background: #82B6DB !important; color: white !important;">PARTNER WITH US
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="11" stroke="white" stroke-width="1.5" />
+                    <path d="M10 8l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+    </div>
+    
+    <p class="four-card-text">
+        We're here to help you identify where real-time decisions matter most in your operations.
+    </p>
 </section>
 
 <!-- ═══════════════════════════════════════════
