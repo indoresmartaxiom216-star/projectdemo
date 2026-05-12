@@ -487,14 +487,15 @@ $border:      rgba(27, 106, 255, 0.12);
 
 .outcomes-track {
   display: flex;
-  /* 6 cards, 2 per page = 3 pages. Track = 3 × 100% outer = 300% */
+  /* 6 cards, 2 visible at a time → each card = 50% of outer.
+     Track total = 6 cards × 50% = 300% of outer container */
   width: 300%;
   transition: transform 0.4s ease;
   will-change: transform;
 }
 
 .outcome-card {
-  /* Each card = 1/6 of track width = 300%/6 = 50% of outer container */
+  /* Each card = 1/6 of track width = 300%/6 = 50% of outer container → 2 cards visible */
   flex: 0 0 calc(100% / 6);
   box-sizing: border-box;
   padding: 0 9px;
@@ -702,7 +703,7 @@ max-width: 220px;
 }
 
 /* Tablet (576–767px): 2 cards visible, same as desktop.
-   Track = 300%, cards = 1/6 of track each */
+   Track = 300%, cards = 1/6 of track each (= 50% of outer) */
 @media (min-width: 576px) and (max-width: 767px) {
   .outcomes-track {
     width: 300%;
@@ -713,13 +714,18 @@ max-width: 220px;
 }
 
 /* Mobile (<576px): 1 card visible.
-   Track = 600% (6 cards × 100% each). Step by 1 card. */
+   Each card = 100% of outer. Track = 6 × 100% = 600%.
+   trackOffset in TS uses cardWidth = outerWidth (not /2).
+   Override handled by CSS only — TS cardWidth stays outerWidth/2
+   so for mobile we make each card = 2× normal = 100% of outer via track 600%. */
 @media (max-width: 575px) {
   .outcomes-track {
+    /* 6 cards × 100% outer each = 600% */
     width: 600%;
   }
 
   .outcome-card {
+    /* 1/6 of 600% track = 100% of outer → 1 card visible */
     flex: 0 0 calc(100% / 6);
     padding: 0;
   }

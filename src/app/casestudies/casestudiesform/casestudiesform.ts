@@ -1,6 +1,3 @@
-
-
-
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -140,14 +137,6 @@ export class Casestudiesform implements OnInit, OnDestroy {
   // queryParams subscription — cleaned up in ngOnDestroy
   private queryParamsSub!: Subscription;
 
-  private getMaxOutcomeSlide(): number {
-    const cards = this.tabCards[this.activeTab].length;
-    if (typeof window === 'undefined') return Math.ceil(cards / 2) - 1;
-    if (window.innerWidth >= 768) return Math.ceil(cards / 2) - 1;
-    if (window.innerWidth >= 576) return cards - 2;
-    return cards - 1;
-  }
-
   outcomeSlide = 0;
   totalOutcomeSlides = 6;
   activeTab = 0;
@@ -255,7 +244,11 @@ export class Casestudiesform implements OnInit, OnDestroy {
   get trackOffset(): number {
     if (!this.trackOuter) return 0;
     const outerWidth = this.trackOuter.nativeElement.offsetWidth;
-    return -(this.outcomeSlide * outerWidth);
+    // Mobile (<576px): 1 card visible → step = full outerWidth
+    // Desktop/tablet: 2 cards visible → step = half of outerWidth
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 576;
+    const cardWidth = isMobile ? outerWidth : outerWidth / 2;
+    return -(this.outcomeSlide * cardWidth);
   }
 
   setActiveTab(index: number): void {
@@ -263,13 +256,33 @@ export class Casestudiesform implements OnInit, OnDestroy {
     this.outcomeSlide = 0;
   }
 
+  private getVisibleCount(): number {
+    if (typeof window === 'undefined') return 2;
+    return window.innerWidth < 576 ? 1 : 2;
+  }
+
   prevOutcomeSlide(): void {
-    if (this.outcomeSlide > 0) this.outcomeSlide--;
+    const cards = this.tabCards[this.activeTab].length;
+    const visible = this.getVisibleCount();
+    const max = Math.max(cards - visible, 0);
+    if (this.outcomeSlide > 0) {
+      this.outcomeSlide--;
+    } else {
+      // Wrap around to last valid position
+      this.outcomeSlide = max;
+    }
   }
 
   nextOutcomeSlide(): void {
-    const max = this.getMaxOutcomeSlide();
-    if (this.outcomeSlide < max) this.outcomeSlide++;
+    const cards = this.tabCards[this.activeTab].length;
+    const visible = this.getVisibleCount();
+    const max = Math.max(cards - visible, 0);
+    if (this.outcomeSlide < max) {
+      this.outcomeSlide++;
+    } else {
+      // Wrap around to beginning
+      this.outcomeSlide = 0;
+    }
   }
 
   // ── Reset tabCards from originalTabCards then apply exclude filter ──
