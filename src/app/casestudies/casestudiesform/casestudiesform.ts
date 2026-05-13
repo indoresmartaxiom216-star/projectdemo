@@ -353,7 +353,7 @@ export class Casestudiesform implements OnInit, OnDestroy {
 
     this.http.post<{ success: boolean; message: string }>(
       // 'http://localhost:5000/send-mail',
-       `${environment.apiUrl}/send-mail`,
+       `${environment.apiUrl}/send-user-mail`,
       payload
     ).subscribe({
       next: (res) => {

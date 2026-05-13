@@ -769,7 +769,7 @@ max-width: 220px;
    THANK YOU SECTION (full page — after form submit)
 ══════════════════════════════════════════════ */
 .ct-thankyou-section {
-  padding: 80px 24px 60px;
+  padding: 120px 24px 60px;
   background: #ffffff;
   display: flex;
   justify-content: center;
@@ -844,17 +844,18 @@ max-width: 220px;
 
 
 .ct-thankyou-desc {
-  font-size: 15px;
+  font-size: 12px;
   color: $text-body;
   line-height: 1.7;
   margin: 0;
+  text-align: justify;
   // border: 2px solid rgba(31, 66, 130, 0.1);
   // text-align: center;
-  margin-top: 15px;
+  // margin-top: 15px;
 }
 
 .ct-thankyou-sub {
-  font-size: 14px;
+  font-size: 12px;
   color: $text-muted;
   line-height: 1.7;
   margin: 0;

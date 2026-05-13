@@ -105,8 +105,7 @@
     </div>
 </section> -->
 
-<!-- form -->
-<section class="contact-form-section" *ngIf="!isSubmitting">
+<!-- form --><section class="contact-form-section" *ngIf="!submitSuccess">
     <div class="contact-form-container">
         <div class="contact-form-content">
 
@@ -118,55 +117,144 @@
                     Share your details and our team will get in touch with you shortly.
                 </p>
 
-                <!-- ── SUCCESS STATE ── -->
-                
-
                 <!-- ── FORM ── -->
-                <form class="contact-form" (ngSubmit)="onSubmit()">
+                <form class="contact-form" (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm" novalidate>
 
+                    <!-- Full Name -->
                     <div class="form-group">
-                        <label for="fullName">Full Name</label>
-                        <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name"
-                            [(ngModel)]="formData.fullName" required>
+                        <label for="fullName">Full Name <span class="required-star">*</span></label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter Your Full Name"
+                            [(ngModel)]="formData.fullName"
+                            #fullName="ngModel"
+                            required
+                            minlength="2"
+                            [class.is-invalid]="fullName.invalid && fullName.touched">
+                        <div class="error-msg" *ngIf="fullName.touched && fullName.errors?.['required']">
+                            Full name is required.
+                        </div>
+                        <div class="error-msg" *ngIf="fullName.touched && fullName.errors?.['minlength']">
+                            Name must be at least 2 characters.
+                        </div>
                     </div>
 
                     <div class="row">
+                        <!-- Work Email -->
                         <div class="form-group col-6">
-                            <label for="email">Work Email</label>
-                            <input type="email" id="email" name="email" placeholder="Enter Your Work Email"
-                                [(ngModel)]="formData.email" required>
+                            <label for="email">Work Email <span class="required-star">*</span></label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter Your Work Email"
+                                [(ngModel)]="formData.email"
+                                #email="ngModel"
+                                required
+                                email
+                                [class.is-invalid]="email.invalid && email.touched">
+                            <div class="error-msg" *ngIf="email.touched && email.errors?.['required']">
+                                Email is required.
+                            </div>
+                            <div class="error-msg" *ngIf="email.touched && email.errors?.['email']">
+                                Please enter a valid email address.
+                            </div>
                         </div>
+
+                        <!-- Phone Number — Optional -->
                         <div class="form-group col-6">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Enter Your Phone Number"
-                                [(ngModel)]="formData.phone">
+                            <label for="phone">Phone Number <span class="optional-label">(Optional)</span></label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter Your Phone Number"
+                                [(ngModel)]="formData.phone"
+                                #phone="ngModel"
+                                pattern="^[+]?[0-9\s\-\(\)]{7,15}$"
+                                [class.is-invalid]="phone.invalid && phone.touched">
+                            <div class="error-msg" *ngIf="phone.touched && phone.errors?.['pattern']">
+                                Please enter a valid phone number (7–15 digits).
+                            </div>
                         </div>
                     </div>
 
                     <div class="row">
+                        <!-- Company Name -->
                         <div class="form-group col-6">
-                            <label for="company">Company Name</label>
-                            <input type="text" id="company" name="company" placeholder="Enter Your Company Name"
-                                [(ngModel)]="formData.company">
+                            <label for="company">Company Name <span class="required-star">*</span></label>
+                            <input
+                                type="text"
+                                id="company"
+                                name="company"
+                                placeholder="Enter Your Company Name"
+                                [(ngModel)]="formData.company"
+                                #company="ngModel"
+                                required
+                                minlength="2"
+                                [class.is-invalid]="company.invalid && company.touched">
+                            <div class="error-msg" *ngIf="company.touched && company.errors?.['required']">
+                                Company name is required.
+                            </div>
+                            <div class="error-msg" *ngIf="company.touched && company.errors?.['minlength']">
+                                Company name must be at least 2 characters.
+                            </div>
                         </div>
+
+                        <!-- Designation -->
                         <div class="form-group col-6">
-                            <label for="designation">Designation</label>
-                            <input type="text" id="designation" name="designation" placeholder="Enter Your Designation"
-                                [(ngModel)]="formData.designation">
+                            <label for="designation">Designation <span class="required-star">*</span></label>
+                            <input
+                                type="text"
+                                id="designation"
+                                name="designation"
+                                placeholder="Enter Your Designation"
+                                [(ngModel)]="formData.designation"
+                                #designation="ngModel"
+                                required
+                                minlength="2"
+                                [class.is-invalid]="designation.invalid && designation.touched">
+                            <div class="error-msg" *ngIf="designation.touched && designation.errors?.['required']">
+                                Designation is required.
+                            </div>
+                            <div class="error-msg" *ngIf="designation.touched && designation.errors?.['minlength']">
+                                Designation must be at least 2 characters.
+                            </div>
                         </div>
                     </div>
 
+                    <!-- Message -->
                     <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" placeholder="Tell us about your requirements..." rows="4"
-                            [(ngModel)]="formData.message">
+                        <label for="message">Message <span class="required-star">*</span></label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Tell us about your requirements..."
+                            rows="4"
+                            [(ngModel)]="formData.message"
+                            #message="ngModel"
+                            required
+                            minlength="10"
+                            maxlength="500"
+                            [class.is-invalid]="message.invalid && message.touched">
                         </textarea>
+                        <div class="error-msg" *ngIf="message.touched && message.errors?.['required']">
+                            Message is required.
+                        </div>
+                        <div class="error-msg" *ngIf="message.touched && message.errors?.['minlength']">
+                            Message must be at least 10 characters.
+                        </div>
+                        <div class="char-count" *ngIf="formData.message">
+                            {{ formData.message.length }}/500
+                        </div>
                     </div>
 
-                    <!-- Error message -->
+                    <!-- Server-side Error message -->
                     <p *ngIf="submitError" class="form-error">{{ submitError }}</p>
 
-                    <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+                    <button type="submit" class="submit-btn" [disabled]="isSubmitting || contactForm.invalid" href="https://calendly.com/amitbiyani">
                         <span *ngIf="!isSubmitting">SUBMIT INQUIRY</span>
                         <span *ngIf="isSubmitting">SENDING...</span>
                     </button>
@@ -186,11 +274,12 @@
 </section>
 
 
+
 <!-- ═══════════════════════════════════════════
      Thankyou Card
 ═══════════════════════════════════════════ -->
 
-<section class="ct-thankyou-section" *ngIf="isSubmitting">
+<!-- <section class="ct-thankyou-section" *ngIf="isSubmitting">
     <div class="ct-thankyou-container">
         <div class="ct-thankyou-img-wrap">
             <img src="../assets/thankyou.png" alt="Your Demo Is Confirmed" class="ct-thankyou-img" />
@@ -202,50 +291,21 @@
             </p>
             <h3 class="ct-thankyou-subtitle">You can book your demo slot by clicking the below button.</h3>
             <a class="submit-btn mt-0"  style="max-width: 180px !important;" href="https://calendly.com/amitbiyani" target="_blank">Book Your Slot</a>
-            <!-- <div class="ct-thankyou-items">
-                <div class="ct-thankyou-item">
-                    <div class="ct-thankyou-item-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg>
-                    </div>
-                    <span class="ct-thankyou-item-text">A calendar invite</span>
-                </div>
-                <div class="ct-thankyou-item">
-                    <div class="ct-thankyou-item-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                        </svg>
-                    </div>
-                    <span class="ct-thankyou-item-text">Meeting details</span>
-                </div>
-                <div class="ct-thankyou-item">
-                    <div class="ct-thankyou-item-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                        </svg>
-                    </div>
-                    <span class="ct-thankyou-item-text">Session access link (if virtual)</span>
-                </div>
-            </div> -->
+           
             <p class="ct-thankyou-sub">
                 To help us make the conversation more relevant, feel free to keep a few operational challenges or use cases in mind before the session.
             </p>
         </div>
     </div>
-</section>
+</section> -->
 
 <!-- ═══════════════════════════════════════════
      PREFERENCE CARDS SECTION
 ═══════════════════════════════════════════ -->
-<section class="preference-cards-section" *ngIf="isSubmitting">
+<!-- <section class="preference-cards-section" *ngIf="isSubmitting">
     <div class="preference-cards-container">
         <div class="preference-cards-grid">
-            <!-- Left Card - Dark Blue -->
+            
             <div class="preference-card preference-card--dark">
                 <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true">
@@ -266,7 +326,7 @@
                 </div>
             </div>
             
-            <!-- Right Card - Light Blue -->
+           
             <div class="preference-card preference-card--light">
                 <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true">
@@ -288,7 +348,7 @@
             </div>
         </div>
         
-        <!-- Text Below Cards -->
+       
         <p class="preference-cards__text">The most important decisions rarely happen inside dashboards. That's exactly why QubiSense exists.</p>
     </div>
-</section>
+</section> -->

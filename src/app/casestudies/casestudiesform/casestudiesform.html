@@ -54,30 +54,30 @@
       <form class="download-form" (submit)="submitCaseStudyForm($event)">
         <div class="form-row">
           <div class="form-group">
-            <label for="fullname" class="form-label">Full name</label>
-            <input type="text" id="fullname" name="fullname" class="form-input" placeholder="Enter your full name" required>
+            <label for="fullname" class="form-label">Full Name</label>
+            <input type="text" id="fullname" name="fullname" class="form-input" placeholder="Enter Your Full Name" required>
           </div>
         </div>
 
         <div class="form-row two-columns">
           <div class="form-group">
-            <label for="email" class="form-label">Work email</label>
-            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your work email" required>
+            <label for="email" class="form-label">Work Email</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="Enter Your Work Email" required>
           </div>
           <div class="form-group">
-            <label for="phone" class="form-label">Phone number</label>
-            <input type="tel" id="phone" name="phone" class="form-input" placeholder="Enter your phone number">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input type="tel" id="phone" name="phone" class="form-input" placeholder="Enter Your Phone Number">
           </div>
         </div>
 
         <div class="form-row two-columns">
           <div class="form-group">
-            <label for="company" class="form-label">Company name</label>
-            <input type="text" id="company" name="company" class="form-input" placeholder="Enter your company name" required>
+            <label for="company" class="form-label">Company Name</label>
+            <input type="text" id="company" name="company" class="form-input" placeholder="Enter Your Company Name" required>
           </div>
           <div class="form-group">
             <label for="designation" class="form-label">Designation</label>
-            <input type="text" id="designation" name="designation" class="form-input" placeholder="Enter your designation" required>
+            <input type="text" id="designation" name="designation" class="form-input" placeholder="Enter Your Designation" required>
           </div>
         </div>
 
@@ -131,7 +131,7 @@
         <div class="outcomes-track-outer" #trackOuter>
           <div class="outcomes-track" [style.transform]="'translateX(' + trackOffset + 'px)'">
 
-            <div class="outcome-card" *ngFor="let card of tabCards[activeTab]; let i = index">
+            <div class="outcome-card cursor-pointer"  *ngFor="let card of tabCards[activeTab]; let i = index" (click)="loadCard(card.route)">
               <div class="outcome-card-inner">
                 <div class="outcome-card-img">
                   <img [src]="card.img" [alt]="card.title">

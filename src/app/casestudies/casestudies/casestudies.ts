@@ -120,6 +120,7 @@ export class Casestudies {
 
   navigateTo(route: string): void {
     this.router.navigate([route]);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   ngOnInit() {

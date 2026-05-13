@@ -51,15 +51,15 @@ export class Overview implements AfterViewInit{
   tabCards: { img: string; title: string; desc: string; industries: string[]; outcome: string; route: string }[][] = [
     // Tab 0: SEE WHAT'S CHANGING
     [
-      { img: 'assets/usecase/cold-cover.png', title: 'Cold Chain Monitoring', desc: 'Ensure temperature-sensitive goods remain within safe thresholds across storage and transit.', industries: ['Logistics', 'Food Supply Chain', 'Pharmaceuticals'], outcome: 'Reduce spoilage and compliance risk', route: 'usecases/coldchain' },
-      { img: 'assets/usecase/building-cover.png', title: 'Smart Building', desc: 'Monitor occupancy, environmental conditions, and system performance across facilities.', industries: ['Commercial Real Estate', 'Airports', 'Campuses', 'Data Centers'], outcome: 'Improve efficiency, safety, and occupant experience', route: 'usecases/smartbuilding' },
-      { img: 'assets/usecase/patient-cover.png', title: 'Patient Monitoring', desc: 'Track patient conditions and facility environments in real time to support faster intervention.', industries: ['Hospitals', 'Clinics', 'Elder Care Facilities'], outcome: 'Enhance care quality and operational responsiveness', route: 'usecases/patientmanagement' },
+      { img: 'assets/usecase/cold-card.png', title: 'Cold Chain Monitoring', desc: 'Ensure temperature-sensitive goods remain within safe thresholds across storage and transit.', industries: ['Logistics', 'Food Supply Chain', 'Pharmaceuticals'], outcome: 'Reduce spoilage and compliance risk', route: 'usecases/coldchain' },
+      { img: 'assets/usecase/building-card.png', title: 'Smart Building', desc: 'Monitor occupancy, environmental conditions, and system performance across facilities.', industries: ['Commercial Real Estate', 'Airports', 'Campuses', 'Data Centers'], outcome: 'Improve efficiency, safety, and occupant experience', route: 'usecases/smartbuilding' },
+      { img: 'assets/usecase/patient-card.png', title: 'Patient Monitoring', desc: 'Track patient conditions and facility environments in real time to support faster intervention.', industries: ['Hospitals', 'Clinics', 'Elder Care Facilities'], outcome: 'Enhance care quality and operational responsiveness', route: 'usecases/patientmanagement' },
     ],
     // Tab 1: TRACK WHAT'S MOVING
     [
-      { img: 'assets/usecase/fleet-cover.png', title: 'Fleet Management', desc: 'Track vehicle movement, route efficiency, and operational performance across fleets.', industries: ['Logistics', 'Transportation', 'Field Services'], outcome: 'Improve utilization and reduce delays', route: 'usecases/fleetmanagement' },
-      { img: 'assets/usecase/badge-cover.png', title: 'Smart Badge', desc: 'Enable real-time tracking of personnel movement, access, and interactions across environments.', industries: ['Corporate Offices', 'Secure Facilities', 'Manufacturing'], outcome: 'Strengthen security and operational awareness', route: 'usecases/smartbadge' },
-      { img: 'assets/usecase/asset-cover.png', title: 'Asset Tracking', desc: 'Enable real-time tracking of personnel movement, access, and interactions across environments.', industries: ['Corporate Offices', 'Secure Facilities', 'Manufacturing'], outcome: 'Strengthen security and operational awareness', route: 'usecases/assettracking' },
+      { img: 'assets/usecase/fleet-card.png', title: 'Fleet Management', desc: 'Track vehicle movement, route efficiency, and operational performance across fleets.', industries: ['Logistics', 'Transportation', 'Field Services'], outcome: 'Improve utilization and reduce delays', route: 'usecases/fleetmanagement' },
+      { img: 'assets/usecase/badge-card.png', title: 'Smart Badge', desc: 'Enable real-time tracking of personnel movement, access, and interactions across environments.', industries: ['Corporate Offices', 'Secure Facilities', 'Manufacturing'], outcome: 'Strengthen security and operational awareness', route: 'usecases/smartbadge' },
+      { img: 'assets/usecase/asset-card.png', title: 'Asset Tracking', desc: 'Enable real-time tracking of personnel movement, access, and interactions across environments.', industries: ['Corporate Offices', 'Secure Facilities', 'Manufacturing'], outcome: 'Strengthen security and operational awareness', route: 'usecases/assettracking' },
     ],
     // Tab 2: PREVENT WHAT BREAKS
     [
@@ -110,9 +110,11 @@ export class Overview implements AfterViewInit{
 
   constructor(private fb: FormBuilder, private http: HttpClient, private router: Router, private route: ActivatedRoute) { }
 
-  navigateTo(route: string): void {
-    this.router.navigate([route]);
-  }
+ navigateTo(route: string): void {
+  this.router.navigate([route]).then(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+}
 
   
   ngAfterViewInit(): void {

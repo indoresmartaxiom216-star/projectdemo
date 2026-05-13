@@ -507,12 +507,49 @@ $border:      rgba(27, 106, 255, 0.12);
     &::placeholder {
       color: #9ca3af;
     }
+
+    &.is-invalid {
+      border-color: #e53e3e !important;
+      background-color: #fff5f5;
+      box-shadow: none;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+      }
+    }
   }
   
   textarea {
     resize: vertical;
     min-height: 150px;
   }
+}
+
+.required-star {
+  color: #e53e3e;
+  margin-left: 2px;
+}
+
+.optional-label {
+  color: #9ca3af;
+  font-size: 8px;
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+.error-msg {
+  color: #e53e3e;
+  font-size: 9px;
+  margin-top: 2px;
+  display: block;
+  line-height: 1.4;
+}
+
+.char-count {
+  font-size: 9px;
+  color: #9ca3af;
+  text-align: right;
+  margin-top: 2px;
 }
 
 .submit-btn {
@@ -527,14 +564,21 @@ $border:      rgba(27, 106, 255, 0.12);
   transition: all 0.2s ease;
   margin-top: 16px;
   
-  &:hover {
+  &:hover:not(:disabled) {
     background: #1a365d;
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(31, 66, 130, 0.3);
   }
   
-  &:active {
+  &:active:not(:disabled) {
     transform: translateY(0);
+  }
+
+  &:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
   }
 }
 
@@ -1000,4 +1044,3 @@ $border:      rgba(27, 106, 255, 0.12);
   top: 110%;
   transform: translateY(-50%);
 }
-

@@ -1,0 +1,290 @@
+// ============================================================
+// Open Position Apply — Component Styles
+// Matches design from screenshot (QubiSense job detail page)
+// ============================================================
+
+:host {
+  display: block;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+// ── Tokens ──────────────────────────────────────────────────
+$color-bg:          #ffffff;
+$color-text:        #1a1a1a;
+$color-text-muted:  #555555;
+$color-border:      #e2e6ea;
+$color-card-bg:     #f4f6f8;
+$color-accent:      #3d6bff;
+$color-accent-dark: #2a50d8;
+$font-sans:         'Helvetica Neue', Arial, sans-serif;
+$font-serif:        'Georgia', 'Times New Roman', serif;
+
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+
+// ── Section Wrapper ──────────────────────────────────────────
+.job-detail-section {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+  background: $color-bg;
+  color: $color-text;
+  font-family: $font-sans;
+
+  @media (max-width: $bp-md) {
+    padding: 24px 16px 60px;
+  }
+}
+
+// ── Shared Section Title ─────────────────────────────────────
+.section-title {
+  font-family: $font-serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  color: $color-text;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+// ── Hero ─────────────────────────────────────────────────────
+.job-hero {
+//   display: flex;
+// //   gap: 40px;
+//   align-items: flex-start;
+  margin-bottom: 20px;
+
+//   @media (max-width: $bp-md) {
+//     flex-direction: column;
+//     gap: 28px;
+//   }
+}
+
+// .job-hero__left {
+//   flex: 1 1 0;
+// }
+
+.job-title {
+  font-family: $font-serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  color: $color-text;
+  margin: 0 0 16px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.job-description {
+  font-family: $font-sans;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+// .job-hero__right {
+// //   flex: 0 0 240px;
+
+//   @media (max-width: $bp-md) {
+//     flex: none;
+//     width: 100%;
+//   }
+// }
+
+// ── Meta Card ────────────────────────────────────────────────
+.job-meta-card {
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #82B6DB1A;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.job-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  font-family: $font-sans;
+}
+
+.job-meta-icon {
+  color: $color-text-muted;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.job-meta-label {
+  font-size: 0.82rem;
+  color: $color-text-muted;
+  flex: 1;
+}
+
+.job-meta-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.job-meta-divider {
+  height: 1px;
+  background: $color-border;
+  margin: 0 -4px;
+}
+
+// ── Apply Button ─────────────────────────────────────────────
+.apply-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 11px 20px;
+  background: $color-card-bg;
+  border: 1px solid $color-border;
+  border-radius: 24px;
+  font-family: $font-sans;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: $color-text;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  width: 100%;
+
+  &:hover {
+    background: darken($color-card-bg, 4%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    color: $color-accent;
+  }
+}
+
+// ── About the Role ───────────────────────────────────────────
+.about-role {
+  margin-bottom: 48px;
+}
+
+.about-role__text {
+  font-family: $font-sans;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+// ── Two Column Cards ─────────────────────────────────────────
+.job-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 64px;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.job-card {
+  background: $color-card-bg;
+  border-radius: 12px;
+  padding: 28px 28px 32px;
+
+  @media (max-width: $bp-sm) {
+    padding: 20px 18px 24px;
+  }
+}
+
+.job-card__title {
+  font-family: $font-sans;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: $color-text;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.job-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.job-card__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: $font-sans;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: $color-text-muted;
+}
+
+.bullet-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 2px solid #aab4c8;
+  background: transparent;
+  display: inline-block;
+}
+
+// ── Why Join ─────────────────────────────────────────────────
+.why-join {
+  text-align: center;
+}
+
+.why-join__title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.why-join__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.why-card {
+  background: $color-card-bg;
+  border-radius: 10px;
+  padding: 20px 16px;
+  font-family: $font-sans;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: $color-text-muted;
+  text-align: left;
+  border: 1px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    border-color: $color-border;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+}

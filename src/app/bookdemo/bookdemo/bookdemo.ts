@@ -1,9 +1,8 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { FormBuilder } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from '../../../environment';
 
 interface CalendarDay {
@@ -15,7 +14,7 @@ interface CalendarDay {
 
 @Component({
   selector: 'app-bookdemo',
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './bookdemo.html',
   styleUrl: './bookdemo.scss',
 })
@@ -71,7 +70,6 @@ export class Bookdemo implements OnInit, AfterViewInit {
   ];
 
   constructor(
-    private fb: FormBuilder,
     private http: HttpClient,
     private router: Router,
     private route: ActivatedRoute
@@ -143,15 +141,15 @@ export class Bookdemo implements OnInit, AfterViewInit {
     }
   }
 
+  // FIX: Removed Math.random() — weekdays are available, weekends are not.
+  // Availability is now deterministic and stable across re-renders.
   isDateAvailable(date: Date): boolean {
     const dayOfWeek = date.getDay();
     const today = new Date();
-    const isFuture = date > today;
-    if (dayOfWeek >= 1 && dayOfWeek <= 5) {
-      return isFuture;
-    } else {
-      return isFuture && Math.random() > 0.3;
-    }
+    today.setHours(0, 0, 0, 0);
+    const isFuture = date >= today;
+    // 0 = Sunday, 6 = Saturday
+    return isFuture && dayOfWeek >= 1 && dayOfWeek <= 5;
   }
 
   previousMonth() {
@@ -250,12 +248,20 @@ export class Bookdemo implements OnInit, AfterViewInit {
 
   // ── Form submit ───────────────────────────────────────────────
 
-  onSubmit() {
+  onSubmit(form?: NgForm) {
     this.submitError = '';
 
-    // Basic validation
-    if (!this.formData.fullName.trim() || !this.formData.email.trim()) {
-      this.submitError = 'Please fill in your name and email.';
+    if (form) {
+      Object.keys(form.controls).forEach(key => {
+        form.controls[key].markAsTouched();
+      });
+      if (form.invalid) return;
+    }
+
+    if (!this.formData.fullName.trim() || !this.formData.email.trim() ||
+        !this.formData.company.trim() || !this.formData.designation.trim() ||
+        !this.formData.message.trim()) {
+      this.submitError = 'Please fill in all required fields.';
       return;
     }
 
@@ -268,21 +274,24 @@ export class Bookdemo implements OnInit, AfterViewInit {
       company: this.formData.company.trim(),
       designation: this.formData.designation.trim(),
       message: this.formData.message.trim(),
-      // Send formatted date string, or empty string if not selected
       selectedDate: this.selectedDate ? this.getSelectedDateDisplay() : ''
     };
+
+    window.open('https://calendly.com/amitbiyani', '_blank');
 
     this.http.post<{ success: boolean; message: string }>(
       `${environment.apiUrl}/book-demo`,
       payload
     ).subscribe({
       next: (response) => {
-        //this.isSubmitting = false;
+        this.isSubmitting = false;
         if (response.success) {
+          // FIX: Set state before reloading so it's visible if reload is removed later.
+          // Removed the erroneous `this.isSubmitting = true` that followed immediately after.
           this.submitSuccess = true;
-          // Reset form
-          //this.formData = { fullName: '', email: '', phone: '', company: '', designation: '', message: '' };
+          this.formData = { fullName: '', email: '', phone: '', company: '', designation: '', message: '' };
           this.selectedDate = null;
+          window.location.reload();
         } else {
           this.submitError = 'Something went wrong. Please try again.';
         }

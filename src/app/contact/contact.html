@@ -93,31 +93,31 @@
 
                             <!-- Full Name -->
                             <div class="ct-field-group">
-                                <label class="ct-label">Full name <span class="ct-required">*</span></label>
+                                <label class="ct-label">Full Name <span class="ct-required">*</span></label>
                                 <input class="ct-input" [class.ct-input--error]="f['name'].invalid && f['name'].touched"
-                                    type="text" placeholder="Enter your full name" formControlName="name" />
+                                    type="text" placeholder="Enter Your Full Name" formControlName="name" />
                                 <span class="ct-error" *ngIf="f['name'].invalid && f['name'].touched">
-                                    Please enter your full name.
+                                    Please Enter Your Full Name.
                                 </span>
                             </div>
 
                             <!-- Work Email -->
                             <div class="ct-field-group">
-                                <label class="ct-label">Work email <span class="ct-required">*</span></label>
+                                <label class="ct-label">Work Email <span class="ct-required">*</span></label>
                                 <input class="ct-input"
                                     [class.ct-input--error]="f['email'].invalid && f['email'].touched" type="email"
-                                    placeholder="Enter your work email" formControlName="email" />
+                                    placeholder="Enter Your Work Email" formControlName="email" />
                                 <span class="ct-error" *ngIf="f['email'].invalid && f['email'].touched">
-                                    Please enter a valid email address.
+                                    Please Enter a Valid Email Address.
                                 </span>
                             </div>
 
                             <!-- Phone Number -->
                             <div class="ct-field-group">
-                                <label class="ct-label">Phone number <span class="ct-required">*</span></label>
+                                <label class="ct-label">Phone Number <span class="ct-required">*</span></label>
                                 <input class="ct-input"
                                     [class.ct-input--error]="f['contact'].invalid && f['contact'].touched" type="tel"
-                                    placeholder="Enter your phone number" formControlName="contact" />
+                                    placeholder="Enter Your Phone Number" formControlName="contact" />
                                 <span class="ct-error" *ngIf="f['contact'].invalid && f['contact'].touched">
                                     Please enter a valid phone number.
                                 </span>
@@ -128,7 +128,7 @@
                                 <label class="ct-label">Company Name <span class="ct-required">*</span></label>
                                 <input class="ct-input"
                                     [class.ct-input--error]="f['company'].invalid && f['company'].touched" type="text"
-                                    placeholder="Enter your company name" formControlName="company" />
+                                    placeholder="Enter Your Company Name" formControlName="company" />
                                 <span class="ct-error" *ngIf="f['company'].invalid && f['company'].touched">
                                     Please enter your company name.
                                 </span>
@@ -139,7 +139,7 @@
                                 <label class="ct-label">Designation <span class="ct-required">*</span></label>
                                 <input class="ct-input"
                                     [class.ct-input--error]="f['designation'].invalid && f['designation'].touched"
-                                    type="text" placeholder="Enter your designation" formControlName="designation" />
+                                    type="text" placeholder="Enter Your Designation" formControlName="designation" />
                                 <span class="ct-error" *ngIf="f['designation'].invalid && f['designation'].touched">
                                     Please enter your designation.
                                 </span>
@@ -150,7 +150,7 @@
                             <p class="ct-error-msg" *ngIf="errorMsg">{{ errorMsg }}</p>
 
                             <!-- Submit Button -->
-                            <button class="ct-btn" type="submit" [disabled]="isLoading">
+                            <button class="ct-btn" type="submit" [disabled]="isLoading || contactForm.invalid">
                                 <span *ngIf="!isLoading">SUBMIT</span>
                                 <span *ngIf="isLoading">SENDING...</span>
                                 <span class="ct-btn__arrow" *ngIf="!isLoading">

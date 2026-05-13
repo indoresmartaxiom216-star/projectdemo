@@ -77,15 +77,15 @@
                 <!-- <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
                     aria-label="Previous">&#8249;</button> -->
 
-                <div class="outcomes-track-outer">
+                <div class="outcomes-track-outer" >
                     <div class="outcomes-track" [style.transform]="'translateX(-' + outcomeSlide * 20 + '%)'">
 
                         <div class="outcome-card" *ngFor="let card of tabCards[activeTab]">
-                            <div class="outcome-card-inner">
+                            <div class="outcome-card-inner" (click)="navigateTo(card.route)">
                                 <div class="outcome-card-img">
                                     <img [src]="card.img" [alt]="card.title">
                                 </div>
-                                <div class="outcome-card-body">
+                                <div class="outcome-card-body" (click)="navigateTo(card.route)">
                                     <h3 class="outcome-card-title">{{card.title}}</h3>
                                     <p class="outcome-card-desc">{{card.desc}}</p>
                                     <p class="outcome-card-title_industries">Industries</p>

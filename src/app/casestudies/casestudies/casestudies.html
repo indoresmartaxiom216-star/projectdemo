@@ -36,7 +36,7 @@
                 <div class="outcomes-track-outer" #trackOuter>
                     <div class="outcomes-track" [style.transform]="'translateX(' + trackOffset + 'px)'">
 
-                        <div class="outcome-card" *ngFor="let card of tabCards[activeTab]; let i = index">
+                        <div class="outcome-card" *ngFor="let card of tabCards[activeTab]; let i = index" [routerLink]="['/casestudies/casestudiesform']" [queryParams]="{ card: card.route, exclude: card.route }">
                             <div class="outcome-card-inner">
                                 <div class="outcome-card-img">
                                     <img [src]="card.img" [alt]="card.title">

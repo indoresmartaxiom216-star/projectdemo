@@ -667,7 +667,7 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ab-leadership__title {
-  font-size: 2.1rem;
+  font-size: 25px;
   // font-weight: 800;
   color: $blue-dark;
   line-height: 1.2;
@@ -677,10 +677,10 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ab-leadership__desc {
-  font-size: 18px;
+  font-size: 16px;
   color: $text-body;
   line-height: 1.7;
-  margin-bottom: 40px;
+  margin-bottom: 10px;
   
   @media (max-width: 768px) { font-size: 0.95rem; }
 }
@@ -727,23 +727,22 @@ $border:      rgba(27, 106, 255, 0.12);
 
 /* Right profile cards */
 .ab-leadership__profiles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
   
-  @media (max-width: 540px) {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
 }
 
 .ab-leadership__card {
   background: #ECECECCC;
   border: 1px solid $border;
   border-radius: 16px;
-  padding: 20px;
+  padding: 15px;
   text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 200px;
+  height: 300px;
   
   &:hover {
     transform: translateY(-4px);
@@ -757,7 +756,7 @@ $border:      rgba(27, 106, 255, 0.12);
 
 .ab-leadership__img-wrap {
   width: 100%;
-  height: 185px;
+  height: 180px;
   margin: 0 auto 16px;
   border-radius: 12px;
   overflow: hidden;
