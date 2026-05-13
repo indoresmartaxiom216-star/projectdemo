@@ -126,7 +126,7 @@
       </div>
 
       <!-- Case studies Dropdown -->
-      <!-- <div class="nav-dropdown" [class.active]="openDropdown==='case-studies'"
+      <div class="nav-dropdown" [class.active]="openDropdown==='case-studies'"
            (mouseenter)="setDropdown('case-studies')" (mouseleave)="setDropdown(null)">
         <span class="nav-link dropdown-trigger" (click)="toggleDropdown('case-studies')">
           Resources
@@ -136,29 +136,29 @@
         </span>
         <div class="dropdown-menu">        
           <a routerLink="/casestudies/casestudies" class="dropdown-item" (click)="closeNav()">Case Studies</a>
-          <a class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Blog</a>
-          <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">CASE 3</a>
+          <a routerLink="/blog/blogoverview" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Blog</a>
+          <!-- <a  class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Career</a> -->
         </div>
-      </div> -->
-      <a routerLink="/casestudies/casestudies" class="nav-link" (click)="mobileMenuOpen=false">Case Studies</a>
+      </div>
+      <!-- <a routerLink="/casestudies/casestudies" class="nav-link" (click)="mobileMenuOpen=false">Case Studies</a> -->
       
       <!-- Partners Dropdown -->
-      <!-- <div class="nav-dropdown" [class.active]="openDropdown==='partners'"
+      <div class="nav-dropdown" [class.active]="openDropdown==='partners'"
       (mouseenter)="setDropdown('partners')" (mouseleave)="setDropdown(null)">
       <span class="nav-link dropdown-trigger" (click)="toggleDropdown('partners')">
-        PARTNERS
+        Company
         <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
           <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </span>
       <div class="dropdown-menu">
-        <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Technology Partners</a>
-        <a href="#" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Integration Partners</a>
+        <a routerLink="/about" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">About</a>
+        <a routerLink="/career/career" class="dropdown-item" (click)="mobileMenuOpen=false;openDropdown=null">Career </a>
       </div>
-    </div> -->
+    </div>
     <!-- <a routerLink="/casestudies/casestudies" class="nav-link" (click)="mobileMenuOpen=false">CASE STUDIES</a> -->
 
-    <a routerLink="/about" class="nav-link" (click)="mobileMenuOpen=false">Company</a>
+    <!-- <a routerLink="/about" class="nav-link" (click)="mobileMenuOpen=false">Company</a> -->
 
     <a routerLink="/contact" class="nav-link" (click)="mobileMenuOpen=false">Contact</a>
     </div>

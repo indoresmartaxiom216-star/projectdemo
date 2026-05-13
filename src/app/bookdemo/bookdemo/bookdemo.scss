@@ -677,7 +677,7 @@ $border:      rgba(27, 106, 255, 0.12);
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  gap: 25px;
   align-items: center;
 
   @media (max-width: 768px) {
@@ -700,7 +700,7 @@ $border:      rgba(27, 106, 255, 0.12);
 .ct-thankyou-img {
   width: 100%;
   max-width: 500px;
-  height: 400px;
+  height: 260px;
   display: block;
   object-fit: cover;
   border-radius: 12px;
@@ -736,7 +736,7 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ct-thankyou-desc {
-  font-size: 14px;
+  font-size: 12px;
   color: #4a5568;
   line-height: 1.6;
   margin: 0;
@@ -749,9 +749,9 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ct-thankyou-subtitle {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 500;
-  color: #1a202c;
+  color: #1F4282;
   margin: 0;
   // margin-top: 8px;
 
@@ -813,13 +813,13 @@ $border:      rgba(27, 106, 255, 0.12);
 }
 
 .ct-thankyou-item-text {
-  font-size: 17px;
+  font-size: 12px;
   font-weight: 500;
   color: #334155;
 }
 
 .ct-thankyou-sub {
-  font-size: 14px;
+  font-size: 12px;
   color: #64748b;
   line-height: 1.6;
   margin: 0;

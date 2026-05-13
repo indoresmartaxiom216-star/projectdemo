@@ -28,8 +28,14 @@ export const routes: Routes = [
       { path: 'usecases/smartbuilding', loadComponent: () => import('./usecases/smartbuilding/smartbuilding').then(m => m.Smartbuilding) },
       { path: 'casestudies/casestudies', loadComponent: () => import('./casestudies/casestudies/casestudies').then(m => m.Casestudies) },
       { path: 'casestudies/casestudiesform', loadComponent: () => import('./casestudies/casestudiesform/casestudiesform').then(m => m.Casestudiesform) },
+      { path: 'career/career', loadComponent: () => import('./career/career/career').then(m => m.Career) },
+      { path: 'career/openposition', loadComponent: () => import('./career/openposition/openposition').then(m => m.Openposition) },
+      { path: 'career/openpositionapply', loadComponent: () => import('./career/openpositionapply/openpositionapply').then(m => m.Openpositionapply) },
+      { path: 'blog/blogoverview', loadComponent: () => import('./blog/blogoverview/blogoverview').then(m => m.Blogoverview) },
+      { path: 'blog/blogmain', loadComponent: () => import('./blog/blogmain/blogmain').then(m => m.Blogmain) },
       { path: 'bookdemo/bookdemo', loadComponent: () => import('./bookdemo/bookdemo/bookdemo').then(m => m.Bookdemo) },
       { path: 'contact', loadComponent: () => import('./contact/contact').then(m => m.Contact) },
+
       { path: '**', redirectTo: '' }
     ]
   }
