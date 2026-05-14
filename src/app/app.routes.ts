@@ -35,6 +35,7 @@ export const routes: Routes = [
       { path: 'blog/blogmain', loadComponent: () => import('./blog/blogmain/blogmain').then(m => m.Blogmain) },
       { path: 'bookdemo/bookdemo', loadComponent: () => import('./bookdemo/bookdemo/bookdemo').then(m => m.Bookdemo) },
       { path: 'contact', loadComponent: () => import('./contact/contact').then(m => m.Contact) },
+      { path: 'architecture', loadComponent: () => import('./Architecture/architecture/architecture').then(m => m.Architecture) },
 
       { path: '**', redirectTo: '' }
     ]

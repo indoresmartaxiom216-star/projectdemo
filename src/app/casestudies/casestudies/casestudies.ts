@@ -111,10 +111,14 @@ export class Casestudies {
     if (this.outcomeSlide > 0) this.outcomeSlide--;
   }
 
-  nextOutcomeSlide(): void {
-    const max = this.getMaxOutcomeSlide();
-    if (this.outcomeSlide < max) this.outcomeSlide++;
+nextOutcomeSlide(): void {
+  const max = this.getMaxOutcomeSlide();
+  if (this.outcomeSlide < max) {
+    this.outcomeSlide++;
+  } else {
+    this.outcomeSlide = 0;
   }
+}
 
   constructor(private fb: FormBuilder, private http: HttpClient, private router: Router, private cdr: ChangeDetectorRef, private sanitizer: DomSanitizer) { }
 

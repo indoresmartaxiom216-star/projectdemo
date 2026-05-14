@@ -15,45 +15,39 @@
         <div class="col-lg-2 col-md-4 col-sm-4 col-6">
           <h4 class="footer-heading">Products</h4>
           <ul class="footer-list">
-            <li><a routerLink="/products/qubitenacious" class="footer-link">Q-Fabric</a></li>
-            <li><a routerLink="/products/qubimodel" class="footer-link">Q-Model</a></li>
-            <li><a routerLink="/products/q-robo" class="footer-link">Q-Robo</a></li>
-            <li><a routerLink="/products/qubisecure" class="footer-link">Q-Secure</a></li>
-            <!-- <li><a routerLink="/products/ai-inference" class="footer-link">AI Inference</a></li> -->
+            <li><a routerLink="/products/qubitenacious" (click)="scrollToTop()" class="footer-link">Q-Fabric</a></li>
+            <li><a routerLink="/products/qubimodel" (click)="scrollToTop()" class="footer-link">Q-Model</a></li>
+            <li><a routerLink="/products/q-robo" (click)="scrollToTop()" class="footer-link">Q-Robo</a></li>
+            <li><a routerLink="/products/qubisecure" (click)="scrollToTop()" class="footer-link">Q-Secure</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-4 col-sm-4 col-6">
           <h4 class="footer-heading">Use Cases</h4>
           <ul class="footer-list">
-            <!-- <li><a routerLink="/usecases/overview" class="footer-link">Overview</a></li> -->
-            <li><a  class="footer-link">See What's Changing</a></li>
-            <li><a routerLink="" class="footer-link">Track What's Moving</a></li>
-            <li><a routerLink="" class="footer-link">Prevent What Breaks</a></li>
-            <li><a routerLink="" class="footer-link">Act When It Matters</a></li>
-            <!-- <li><a routerLink="/usecases/healthcare" class="footer-link">Healthcare</a></li> -->
+            <li><a routerLink="/usecases/overview" (click)="scrollToTop()" class="footer-link">See What's Changing</a></li>
+            <li><a routerLink="/usecases/overview" (click)="scrollToTop()" class="footer-link">Track What's Moving</a></li>
+            <li><a routerLink="/usecases/overview" (click)="scrollToTop()" class="footer-link">Prevent What Breaks</a></li>
+            <li><a routerLink="/usecases/overview" (click)="scrollToTop()" class="footer-link">Act When It Matters</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-4 col-sm-4 col-6">
-          <h4  class="footer-heading">Case Studies</h4>
+          <h4 class="footer-heading">Case Studies</h4>
           <ul class="footer-list">
-            <li><a routerLink="/casestudies/cold-chain-monitoring" class="footer-link">Cold Chain Monitoring</a></li>          
-            <li><a routerLink="/casestudies" class="footer-link">Fleet Management</a></li>
-            <li><a routerLink="/casestudies" class="footer-link">Predictive & Preventive Maintenance</a></li>
-            <li><a routerLink="/casestudies" class="footer-link">Incident Coordination</a></li>
-            <li><a routerLink="/casestudies" class="footer-link">Smart Building</a></li>
+            <li><a routerLink="/usecases/coldchain" (click)="scrollToTop()" class="footer-link">Cold Chain Monitoring</a></li>
+            <li><a routerLink="/usecases/fleetmanagement" (click)="scrollToTop()" class="footer-link">Fleet Management</a></li>
+            <li><a routerLink="/usecases/predictivemaintenance" (click)="scrollToTop()" class="footer-link">Predictive & Preventive Maintenance</a></li>
+            <li><a routerLink="/usecases/incident-coordination" (click)="scrollToTop()" class="footer-link">Incident Coordination</a></li>
+            <li><a routerLink="/usecases/smartbuilding" (click)="scrollToTop()" class="footer-link">Smart Building</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-4 col-sm-4 col-6">
           <h4 class="footer-heading">Company</h4>
           <ul class="footer-list">
-            <li><a routerLink="/about" class="footer-link">About Us</a></li>
-            <!-- <li><a  class="footer-link">Blog</a></li>
-            <li><a  class="footer-link">Careers</a></li> -->
-            <!-- <li><a  class="footer-link">Partners</a></li> -->
-            <li><a (click)="scrollToContact()" class="footer-link" style="cursor: pointer;">Contact</a></li>
+            <li><a routerLink="/about" (click)="scrollToTop()" class="footer-link">About Us</a></li>
+            <li><a (click)="scrollToContact()" routerLink="/contact" class="footer-link" style="cursor: pointer;">Contact</a></li>
           </ul>
         </div>
 
@@ -65,9 +59,9 @@
         &copy; 2026 QubiSense Platforms, Inc. All rights reserved.
       </div>
       <div class="footer-legal">
-        <a href="#" class="footer-legal-link">Privacy Policy</a>
-        <a href="#" class="footer-legal-link">Terms of Service</a>
-        <a href="#" class="footer-legal-link">Cookie Settings</a>
+        <a  class="footer-legal-link">Privacy Policy</a>
+        <a class="footer-legal-link">Terms of Service</a>
+        <a class="footer-legal-link">Cookie Settings</a>
       </div>
     </div>
   </div>

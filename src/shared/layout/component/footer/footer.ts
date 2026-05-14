@@ -10,7 +10,9 @@ import { RouterLink } from '@angular/router';
 })
 export class Footer {
 
-
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 
   scrollToContact(): void {
     const contactSection = document.getElementById('contact-us');

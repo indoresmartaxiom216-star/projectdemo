@@ -24,7 +24,25 @@ export class Technology implements AfterViewInit {
     const slider = this.sliderRef?.nativeElement;
     if (!slider) return;
     const step = slider.clientWidth;
-    slider.scrollBy({ left: dir === 'next' ? step : -step, behavior: 'smooth' });
+    const maxScroll = slider.scrollWidth - slider.clientWidth;
+ 
+    if (dir === 'next') {
+      if (slider.scrollLeft >= maxScroll - 1) {
+        // Already at the end — loop back to the beginning
+        slider.scrollTo({ left: 0, behavior: 'smooth' });
+        this.activeDot = 0;
+      } else {
+        slider.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else {
+      if (slider.scrollLeft <= 1) {
+        // Already at the beginning — loop to the end
+        slider.scrollTo({ left: maxScroll, behavior: 'smooth' });
+        this.activeDot = this.totalDots - 1;
+      } else {
+        slider.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    }
   }
 
   onSliderScroll(): void {
@@ -33,7 +51,7 @@ export class Technology implements AfterViewInit {
     const maxScroll = slider.scrollWidth - slider.clientWidth;
     this.activeDot = slider.scrollLeft > maxScroll * 0.5 ? 1 : 0;
   }
-
+ 
   setDot(index: number): void {
     const slider = this.sliderRef?.nativeElement;
     if (!slider) return;

@@ -1,0 +1,618 @@
+<!-- QubiSense Sparse Distributed AI Fabric Architecture Page -->
+
+<div class="arch-page">
+
+  <!-- ═══════════════════════════════ HERO HEADER ═══════════════════════════════ -->
+  <header class="arch-hero">
+    <div class="arch-hero__logo">
+      <div class="arch-hero__logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4L36 13V27L20 36L4 27V13L20 4Z" stroke="#00D4FF" stroke-width="2" fill="none"/>
+          <path d="M20 10L30 16V24L20 30L10 24V16L20 10Z" fill="#00D4FF" opacity="0.3"/>
+          <text x="14" y="24" font-size="12" fill="#00D4FF" font-weight="bold">Q</text>
+        </svg>
+      </div>
+      <span class="arch-hero__logo-text">QubiSense</span>
+    </div>
+    <h1 class="arch-hero__title">QubiSense Sparse Distributed AI Fabric</h1>
+    <p class="arch-hero__subtitle">Distributed, Decentralized AI using MoE and Sparsity</p>
+    <p class="arch-hero__desc">
+      <strong>QubiSense distributes intelligence across devices, gateways, regional edge, and cloud</strong> to deliver real-time
+      insights with enterprise-grade governance. Using sparse Mixture-of-Experts (MoE) routing, only the right
+      experts are activated for each event—reducing compute and bandwidth, improving latency and resilience,
+      and enabling continuous learning across the ecosystem.
+    </p>
+  </header>
+
+  <!-- ═══════════════════════════════ REFERENCE ARCHITECTURE ═══════════════════ -->
+  <section class="arch-section">
+    <h2 class="arch-section__title">REFERENCE ARCHITECTURE</h2>
+
+    <div class="arch-ref">
+
+      <!-- ROW 1: Trust Bar (full width, left of cloud column) + Cloud box (right, spans rows) -->
+      <div class="arch-ref__layout">
+
+        <!-- LEFT COLUMN: Trust → Arrows → Regional Edge box → Arrows up → Gateway → FRL -->
+        <div class="arch-ref__left">
+
+          <!-- Trust & Governance Bar -->
+          <div class="arch-trust">
+            <div class="arch-trust__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/>
+                <circle cx="12" cy="11" r="2" fill="currentColor" opacity="0.3"/>
+                <path d="M12 9v4"/>
+              </svg>
+            </div>
+            <div class="arch-trust__content">
+              <h3>Trust, Governance &amp; Identity Fabric</h3>
+              <div class="arch-trust__pills">
+                <span>Device Identity</span>
+                <span class="dot">•</span>
+                <span>Attestation</span>
+                <span class="dot">•</span>
+                <span>Model Provenance</span>
+                <span class="dot">•</span>
+                <span>Policy Control</span>
+                <span class="dot">•</span>
+                <span>Audit Trail</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 down-arrows from Trust into Regional Edge -->
+          <div class="arch-arrows-row">
+            <div class="arch-arrow-seg down"></div>
+            <div class="arch-arrow-seg down"></div>
+            <div class="arch-arrow-seg down"></div>
+            <div class="arch-arrow-seg down"></div>
+            <div class="arch-arrow-seg down"></div>
+            <div class="arch-arrow-seg down"></div>
+          </div>
+
+          <!-- Regional Edge Sparse MoE Layer box -->
+          <div class="arch-regional__box">
+            <h3 class="arch-regional__title">Regional Edge Sparse MoE Layer</h3>
+
+            <!-- Sparse MoE Router pill -->
+            <div class="arch-moe-router">
+              <svg class="arch-moe-router__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <circle cx="5"  cy="5"  r="2"/>
+                <circle cx="19" cy="5"  r="2"/>
+                <circle cx="5"  cy="19" r="2"/>
+                <circle cx="19" cy="19" r="2"/>
+                <line x1="7"  y1="7"  x2="10" y2="10"/>
+                <line x1="17" y1="7"  x2="14" y2="10"/>
+                <line x1="7"  y1="17" x2="10" y2="14"/>
+                <line x1="17" y1="17" x2="14" y2="14"/>
+              </svg>
+              <span>Sparse MoE Router</span>
+            </div>
+
+            <!-- Arrows down from Router to 6 Experts -->
+            <div class="arch-router-arrows">
+              <div class="arch-arrow-seg down sm"></div>
+              <div class="arch-arrow-seg down sm"></div>
+              <div class="arch-arrow-seg down sm"></div>
+              <div class="arch-arrow-seg down sm"></div>
+              <div class="arch-arrow-seg down sm"></div>
+              <div class="arch-arrow-seg down sm"></div>
+            </div>
+
+            <!-- 6 Expert Cards -->
+            <div class="arch-experts">
+
+              <div class="arch-expert">
+                <div class="arch-expert__icon">
+                  <!-- Occupancy: group of people -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="9" cy="6" r="3"/>
+                    <path d="M3 20v-1a6 6 0 0112 0v1"/>
+                    <circle cx="17" cy="6" r="2.5"/>
+                    <path d="M20 20v-1a5 5 0 00-4-4.9"/>
+                  </svg>
+                </div>
+                <span>Occupancy<br>Expert</span>
+              </div>
+
+              <div class="arch-expert">
+                <div class="arch-expert__icon">
+                  <!-- Anomaly: heartbeat/waveform -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <polyline points="2 12 6 12 8 5 11 19 14 9 16 14 18 12 22 12"/>
+                  </svg>
+                </div>
+                <span>Anomaly<br>Expert</span>
+              </div>
+
+              <div class="arch-expert">
+                <div class="arch-expert__icon">
+                  <!-- Vision: eye -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </div>
+                <span>Vision<br>Expert</span>
+              </div>
+
+              <div class="arch-expert">
+                <div class="arch-expert__icon">
+                  <!-- Audio: sound bars -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="2"  y="9"  width="3" height="6" rx="1"/>
+                    <rect x="7"  y="6"  width="3" height="12" rx="1"/>
+                    <rect x="12" y="3"  width="3" height="18" rx="1"/>
+                    <rect x="17" y="6"  width="3" height="12" rx="1"/>
+                  </svg>
+                </div>
+                <span>Audio<br>Expert</span>
+              </div>
+
+              <div class="arch-expert">
+                <div class="arch-expert__icon">
+                  <!-- Predictive Maintenance: gear with pulse -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/>
+                    <path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/>
+                  </svg>
+                </div>
+                <span>Predictive<br>Maintenance<br>Expert</span>
+              </div>
+
+              <div class="arch-expert">
+                <div class="arch-expert__icon">
+                  <!-- Workflow: hierarchy/org chart -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="9"  y="2"  width="6" height="4" rx="1"/>
+                    <rect x="2"  y="16" width="6" height="4" rx="1"/>
+                    <rect x="9"  y="16" width="6" height="4" rx="1"/>
+                    <rect x="16" y="16" width="6" height="4" rx="1"/>
+                    <line x1="12" y1="6"  x2="12" y2="10"/>
+                    <line x1="5"  y1="10" x2="19" y2="10"/>
+                    <line x1="5"  y1="10" x2="5"  y2="16"/>
+                    <line x1="12" y1="10" x2="12" y2="16"/>
+                    <line x1="19" y1="10" x2="19" y2="16"/>
+                  </svg>
+                </div>
+                <span>Workflow<br>Expert</span>
+              </div>
+
+            </div><!-- /arch-experts -->
+
+          </div><!-- /arch-regional__box -->
+
+          <!-- 6 up-arrows from Gateway into Experts -->
+          <div class="arch-arrows-row up">
+            <div class="arch-arrow-seg up"></div>
+            <div class="arch-arrow-seg up"></div>
+            <div class="arch-arrow-seg up"></div>
+            <div class="arch-arrow-seg up"></div>
+            <div class="arch-arrow-seg up"></div>
+            <div class="arch-arrow-seg up"></div>
+          </div>
+
+          <!-- Gateway / On-Site Edge -->
+          <div class="arch-gateway">
+            <div class="arch-gateway__left">
+              <div class="arch-gateway__icon">
+                <!-- Router/gateway device -->
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <!-- device body -->
+                  <rect x="4" y="20" width="34" height="14" rx="3"/>
+                  <!-- indicator dots -->
+                  <circle cx="10" cy="27" r="2" fill="currentColor" opacity="0.7"/>
+                  <circle cx="17" cy="27" r="2" fill="currentColor" opacity="0.7"/>
+                  <!-- antennas -->
+                  <line x1="28" y1="20" x2="28" y2="10"/>
+                  <line x1="34" y1="20" x2="34" y2="8"/>
+                  <!-- wifi arcs -->
+                  <path d="M38 27 Q44 20 38 13" stroke-linecap="round" fill="none"/>
+                  <path d="M40 27 Q48 18 40 10" stroke-linecap="round" fill="none" opacity="0.6"/>
+                </svg>
+              </div>
+              <div class="arch-gateway__title">
+                <strong>Gateway /</strong><br>
+                <strong>On-Site Edge</strong>
+              </div>
+            </div>
+            <div class="arch-gateway__bullets">
+              <div class="arch-gateway__col">
+                <p>• Local event ingestion</p>
+                <p>• Safety rules / local autonomy</p>
+              </div>
+              <div class="arch-gateway__col">
+                <p>• Feature extraction</p>
+                <p>• MQTT / Modbus / BACnet / API bridge</p>
+              </div>
+              <div class="arch-gateway__col">
+                <p>• Fast local inference</p>
+              </div>
+            </div>
+          </div><!-- /arch-gateway -->
+
+          <!-- FRL + Federated Learning bar -->
+          <div class="arch-frl">
+            <div class="arch-frl__icon">
+              <!-- Brain/neural network icon -->
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="24" cy="24" r="18"/>
+                <circle cx="24" cy="24" r="8"/>
+                <circle cx="24" cy="10" r="3"/>
+                <circle cx="24" cy="38" r="3"/>
+                <circle cx="10" cy="24" r="3"/>
+                <circle cx="38" cy="24" r="3"/>
+                <line x1="24" y1="13" x2="24" y2="16"/>
+                <line x1="24" y1="32" x2="24" y2="35"/>
+                <line x1="13" y1="24" x2="16" y2="24"/>
+                <line x1="32" y1="24" x2="35" y2="24"/>
+              </svg>
+            </div>
+            <div class="arch-frl__content">
+              <h3>FRL + Federated Learning Optimization</h3>
+              <div class="arch-frl__pills">
+                <span>• Reward signals</span>
+                <span>• expert routing</span>
+                <span>• latency/energy balance</span>
+                <span>• policy updates</span>
+              </div>
+            </div>
+          </div><!-- /arch-frl -->
+
+        </div><!-- /arch-ref__left -->
+
+        <!-- RIGHT COLUMN: Cloud / Global AI with dashed arrows -->
+        <div class="arch-ref__right">
+
+          <!-- TOP: horizontal dashed arrow pointing RIGHT → into cloud box (at MoE Router level) -->
+          <div class="arch-cloud-connector top">
+            <div class="arch-dashed-arrowhead right"></div>
+            <div class="arch-dashed-line"></div>
+          </div>
+
+          <div class="arch-cloud__box">
+            <div class="arch-cloud__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>
+              </svg>
+            </div>
+            <h3>Cloud / Global AI</h3>
+            <ul>
+              <li>• Global analytics</li>
+              <li>• Model lifecycle</li>
+              <li>• Digital twin</li>
+              <li>• Federated aggregation</li>
+              <li>• Long-horizon<br>&nbsp;&nbsp;optimization</li>
+            </ul>
+
+            <!-- Two upward dashed arrows rising into bottom of cloud box -->
+            <div class="arch-cloud__up-arrows">
+              <div class="arch-cloud__up-arrow">
+                <div class="arch-dashed-arrowhead up"></div>
+                <div class="arch-dashed-vert"></div>
+              </div>
+              <div class="arch-cloud__up-arrow">
+                <div class="arch-dashed-arrowhead up"></div>
+                <div class="arch-dashed-vert"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM: horizontal dashed arrow pointing RIGHT → into cloud box (at Gateway level) -->
+          <div class="arch-cloud-connector bottom">
+            <div class="arch-dashed-arrowhead right"></div>
+            <div class="arch-dashed-line"></div>
+          </div>
+
+        </div><!-- /arch-ref__right -->
+
+      </div><!-- /arch-ref__layout -->
+
+    </div><!-- /arch-ref -->
+  </section>
+
+  <!-- ═══════════════════════════════ OPERATIONAL DATA FLOW ════════════════════ -->
+  <section class="arch-section">
+    <h2 class="arch-section__title">OPERATIONAL DATA FLOW</h2>
+
+    <div class="arch-flow">
+
+      <!-- Step 1 -->
+      <div class="arch-flow__step">
+        <div class="arch-flow__num">1</div>
+        <div class="arch-flow__label">Sense</div>
+        <div class="arch-flow__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M5.4 5.4a10 10 0 000 13.2M18.6 5.4a10 10 0 010 13.2"/>
+            <path d="M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7"/>
+          </svg>
+        </div>
+        <ul>
+          <li>Cameras, PIR, BLE, HVAC, meters</li>
+          <li>Robotics / PLC / enterprise events</li>
+          <li>Telemetry &amp; local context</li>
+        </ul>
+      </div>
+      <div class="arch-flow__arrow">→</div>
+
+      <!-- Step 2 -->
+      <div class="arch-flow__step">
+        <div class="arch-flow__num">2</div>
+        <div class="arch-flow__label">Ingest</div>
+        <div class="arch-flow__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M6 10h.01M6 14h.01M10 10h4M10 14h4"/>
+          </svg>
+        </div>
+        <ul>
+          <li>Local buffering</li>
+          <li>Feature extraction</li>
+          <li>Protocol normalization</li>
+          <li>Safety rules</li>
+        </ul>
+      </div>
+      <div class="arch-flow__arrow">→</div>
+
+      <!-- Step 3 -->
+      <div class="arch-flow__step">
+        <div class="arch-flow__num">3</div>
+        <div class="arch-flow__label">Route via Sparse MoE</div>
+        <div class="arch-flow__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12"/>
+          </svg>
+        </div>
+        <ul>
+          <li>Score event context</li>
+          <li>Latency / energy / trust aware</li>
+          <li>Select top-k experts only</li>
+        </ul>
+      </div>
+      <div class="arch-flow__arrow">→</div>
+
+      <!-- Step 4 -->
+      <div class="arch-flow__step">
+        <div class="arch-flow__num">4</div>
+        <div class="arch-flow__label">Activate Experts</div>
+        <div class="arch-flow__icon experts-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+          </svg>
+        </div>
+        <ul>
+          <li>Sparse activation: only top-k experts run per event</li>
+        </ul>
+      </div>
+      <div class="arch-flow__arrow">→</div>
+
+      <!-- Step 5 -->
+      <div class="arch-flow__step">
+        <div class="arch-flow__num">5</div>
+        <div class="arch-flow__label">Fuse &amp; Decide</div>
+        <div class="arch-flow__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <ul>
+          <li>Combine expert outputs</li>
+          <li>Apply policy &amp; thresholds</li>
+          <li>Generate next-best action</li>
+        </ul>
+      </div>
+      <div class="arch-flow__arrow">→</div>
+
+      <!-- Step 6 -->
+      <div class="arch-flow__step">
+        <div class="arch-flow__num">6</div>
+        <div class="arch-flow__label">Act</div>
+        <div class="arch-flow__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <ul>
+          <li>MQTT / BACnet / Modbus / API</li>
+          <li>Alerts, controls, workflow</li>
+          <li>Local autonomy or escalation</li>
+        </ul>
+      </div>
+      <div class="arch-flow__arrow">→</div>
+
+      <!-- Step 7 -->
+      <div class="arch-flow__step">
+        <div class="arch-flow__num">7</div>
+        <div class="arch-flow__label">Learn &amp; Govern</div>
+        <div class="arch-flow__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        <ul>
+          <li>FRL reward signals</li>
+          <li>Federated updates</li>
+          <li>Model provenance</li>
+          <li>Audit trail &amp; policy control</li>
+        </ul>
+      </div>
+
+    </div><!-- /arch-flow -->
+
+    <!-- Feedback rows -->
+    <div class="arch-feedback">
+      <div class="arch-feedback__row primary">
+        <span class="arch-feedback__label">Feedback + policy updates</span>
+        <div class="arch-feedback__line"></div>
+      </div>
+      <div class="arch-feedback__row secondary">
+        <span class="arch-feedback__label">FRL / federated optimization</span>
+        <div class="arch-feedback__line"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════ KEY CAPABILITIES + USE CASES ══════════════ -->
+  <section class="arch-bottom">
+
+    <div class="arch-capabilities">
+      <h2 class="arch-capabilities__title">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        KEY CAPABILITIES
+      </h2>
+      <ul>
+        <li>
+          <span class="arch-check">✓</span>
+          Sparse expert activation lowers compute and bandwidth cost
+        </li>
+        <li>
+          <span class="arch-check">✓</span>
+          Distributed edge execution improves latency and resilience
+        </li>
+        <li>
+          <span class="arch-check">✓</span>
+          Local autonomy supports disconnected operation
+        </li>
+        <li>
+          <span class="arch-check">✓</span>
+          Federated learning and FRL optimize policies continuously
+        </li>
+        <li>
+          <span class="arch-check">✓</span>
+          Governance fabric secures identity, models, and decisions
+        </li>
+      </ul>
+    </div>
+
+    <div class="arch-divider-v"></div>
+
+    <div class="arch-usecases">
+      <h2 class="arch-usecases__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        IDEAL USE CASES
+      </h2>
+      <div class="arch-usecases__grid">
+        <div class="arch-usecase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="18" rx="1"/>
+            <path d="M9 3v18M15 3v18M2 9h20M2 15h20"/>
+          </svg>
+          <span>Smart Buildings</span>
+        </div>
+        <div class="arch-usecase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+          <span>Healthcare</span>
+        </div>
+        <div class="arch-usecase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="7" width="20" height="14" rx="1"/>
+            <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+            <path d="M12 12v5M9.5 14.5l2.5-2.5 2.5 2.5"/>
+          </svg>
+          <span>Industrial Automation</span>
+        </div>
+        <div class="arch-usecase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+          </svg>
+          <span>Oil &amp; Gas Pipelines</span>
+        </div>
+        <div class="arch-usecase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="1" y="3" width="15" height="13" rx="1"/>
+            <path d="M16 8h4l3 3v5h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <span>Logistics &amp; Supply Chain</span>
+        </div>
+        <div class="arch-usecase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="11" width="18" height="10" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+            <circle cx="12" cy="16" r="1"/>
+          </svg>
+          <span>Robotics</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER PIPELINE ══════════════════════════ -->
+  <footer class="arch-footer">
+    <div class="arch-footer__pipeline">
+      <div class="arch-footer__step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M5.4 5.4a10 10 0 000 13.2M18.6 5.4a10 10 0 010 13.2"/>
+        </svg>
+        <span>Sense</span>
+      </div>
+      <span class="arch-footer__arr">→</span>
+      <div class="arch-footer__step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+        </svg>
+        <span>Route</span>
+      </div>
+      <span class="arch-footer__arr">→</span>
+      <div class="arch-footer__step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4l3 3"/>
+        </svg>
+        <span>Infer</span>
+      </div>
+      <span class="arch-footer__arr">→</span>
+      <div class="arch-footer__step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span>Decide</span>
+      </div>
+      <span class="arch-footer__arr">→</span>
+      <div class="arch-footer__step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <span>Act</span>
+      </div>
+      <span class="arch-footer__arr">→</span>
+      <div class="arch-footer__step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+        </svg>
+        <span>Learn</span>
+      </div>
+      <span class="arch-footer__arr">→</span>
+      <div class="arch-footer__step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/>
+        </svg>
+        <span>Govern</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /arch-page -->

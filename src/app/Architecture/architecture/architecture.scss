@@ -1,0 +1,938 @@
+// ============================================================
+// QubiSense Sparse Distributed AI Fabric — Architecture Page
+// ============================================================
+
+// ── Variables ────────────────────────────────────────────────
+$bg-dark:      #0a1628;
+$bg-hero:      #0d1f3c;
+$bg-section:   #ffffff;
+$teal:         #00a8b5;
+$teal-light:   #00d4e0;
+$teal-dark:    #007a84;
+$blue-accent:  #1a3a6b;
+$blue-mid:     #1e4d8c;
+$navy:         #0f2547;
+$cyan:         #00d4ff;
+$border-light: #d0e8ef;
+$border-teal:  #00a8b5;
+$text-dark:    #0d1f3c;
+$text-body:    #2c3e50;
+$text-light:   #ffffff;
+$text-muted:   #5a7a8a;
+$green-check:  #2ecc71;
+$font-sans:    'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+// ── Mixins ───────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+@mixin card {
+  background: #ffffff;
+  border: 1.5px solid $border-light;
+  border-radius: 8px;
+}
+
+// ── Root Page ────────────────────────────────────────────────
+.arch-page {
+  font-family: $font-sans;
+  color: $text-body;
+  background: #f4f8fb;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.5;
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+}
+
+// ═══════════════════════════════ HERO ════════════════════════
+.arch-hero {
+  background: $bg-hero;
+  background-image: radial-gradient(ellipse at 80% 20%, rgba(0,168,181,0.15) 0%, transparent 60%),
+                    radial-gradient(ellipse at 10% 80%, rgba(0,90,160,0.2) 0%, transparent 50%);
+  color: $text-light;
+  padding: 28px 32px 24px;
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+
+    &-icon {
+      width: 36px;
+      height: 36px;
+      svg { width: 100%; height: 100%; }
+    }
+
+    &-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-light;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  &__title {
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: $text-light;
+    margin: 0 0 6px;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 1rem;
+    color: $teal-light;
+    font-weight: 500;
+    margin: 0 0 16px;
+  }
+
+  &__desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 780px;
+    line-height: 1.65;
+    margin: 0;
+
+    strong { color: $text-light; }
+  }
+}
+
+// ═══════════════════════════════ SECTIONS ════════════════════
+.arch-section {
+  background: $bg-section;
+  margin: 0;
+  padding: 24px 28px;
+  border-top: 1px solid $border-light;
+
+  &__title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: $text-dark;
+    margin: 0 0 20px;
+    text-transform: uppercase;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: $border-light;
+      margin-top: 8px;
+    }
+  }
+}
+
+// ═══════════════════════════════ REFERENCE ARCHITECTURE ══════
+
+.arch-ref {
+  // wrapper, no extra styles needed
+}
+
+// ── Two-column layout ─────────────────────────────────────────
+.arch-ref__layout {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  gap: 14px;
+  align-items: start;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arch-ref__left {
+  display: flex;
+  flex-direction: column;
+  gap: 0; // arrows/spacing handled individually
+}
+
+// ── Trust & Governance Bar ────────────────────────────────────
+.arch-trust {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1.5px solid $border-teal;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: rgba(0,168,181,0.04);
+
+  &__icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    color: $teal;
+    svg { width: 100%; height: 100%; }
+  }
+
+  &__content {
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin: 0 0 5px;
+    }
+  }
+
+  &__pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 6px;
+    font-size: 0.76rem;
+    color: $text-muted;
+
+    .dot { color: $teal; font-weight: bold; line-height: 1; }
+  }
+}
+
+// ── Arrow segments (down / up) ────────────────────────────────
+.arch-arrows-row {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 8%;
+  // height drives visual gap
+  height: 20px;
+  align-items: center;
+  position: relative;
+
+  &.up {
+    // same, but arrows point up
+  }
+}
+
+// Single arrow segment
+.arch-arrow-seg {
+  position: relative;
+  width: 2px;
+  background: $teal;
+  flex-shrink: 0;
+
+  &.down {
+    height: 20px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 7px solid $teal;
+    }
+  }
+
+  &.up {
+    height: 20px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 7px solid $teal;
+    }
+  }
+
+  &.sm {
+    height: 14px;
+  }
+}
+
+// ── Regional Edge Box ─────────────────────────────────────────
+.arch-regional__box {
+  border: 1.5px solid $teal;
+  border-radius: 8px;
+  padding: 14px 14px 10px;
+  background: rgba(0,168,181,0.03);
+}
+
+.arch-regional__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: $text-dark;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+// ── Sparse MoE Router pill ────────────────────────────────────
+.arch-moe-router {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: $teal;
+  color: #fff;
+  border-radius: 6px;
+  padding: 8px 24px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  max-width: 260px;
+  margin: 0 auto;
+
+  &__icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    svg { width: 100%; height: 100%; }
+  }
+}
+
+// ── Router → Experts arrows ───────────────────────────────────
+.arch-router-arrows {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 2%;
+  height: 16px;
+  align-items: center;
+}
+
+// ── Expert Cards (6 in a row) ─────────────────────────────────
+.arch-experts {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 0;
+
+  @media (max-width: 860px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.arch-expert {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 10px 4px 8px;
+  text-align: center;
+  min-height: 96px;
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    color: $teal;
+    flex-shrink: 0;
+    svg { width: 100%; height: 100%; }
+  }
+
+  span {
+    font-size: 0.68rem;
+    color: $text-dark;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+}
+
+// ── Gateway / On-Site Edge ────────────────────────────────────
+.arch-gateway {
+  border: 1.5px solid $border-light;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #f4fafc;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    color: $teal-dark;
+    svg { width: 100%; height: 100%; }
+  }
+
+  &__title {
+    font-size: 0.82rem;
+    color: $text-dark;
+    line-height: 1.4;
+    white-space: nowrap;
+    strong { font-weight: 700; }
+  }
+
+  &__bullets {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    p {
+      margin: 0;
+      font-size: 0.73rem;
+      color: $text-body;
+      line-height: 1.45;
+    }
+  }
+}
+
+// ── FRL + Federated Learning Bar ─────────────────────────────
+.arch-frl {
+  border: 1.5px solid $border-teal;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: rgba(0,168,181,0.04);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+
+  &__icon {
+    width: 50px;
+    height: 50px;
+    color: $teal;
+    flex-shrink: 0;
+    svg { width: 100%; height: 100%; }
+  }
+
+  &__content {
+    h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin: 0 0 5px;
+    }
+  }
+
+  &__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 14px;
+    font-size: 0.73rem;
+    color: $text-muted;
+  }
+}
+
+// ── Cloud / Global AI (right column) ─────────────────────────
+.arch-ref__right {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  @media (max-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+// Horizontal dashed connectors (top and bottom) — point RIGHT → into cloud
+.arch-cloud-connector {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0 2px;
+
+  &.top {
+    margin-top: 72px;   // align with MoE Router pill level
+    margin-bottom: 0;
+  }
+
+  &.bottom {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+// Horizontal dashed line
+.arch-dashed-line {
+  flex: 1;
+  border-top: 2px dashed $teal;
+  opacity: 0.85;
+}
+
+// Vertical dashed line for up-arrows inside cloud box
+.arch-dashed-vert {
+  width: 2px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    to bottom,
+    $teal 0px,
+    $teal 5px,
+    transparent 5px,
+    transparent 9px
+  );
+  opacity: 0.85;
+  margin: 0 auto;
+}
+
+// Arrowheads — all four directions
+.arch-dashed-arrowhead {
+  width: 0;
+  height: 0;
+  flex-shrink: 0;
+
+  &.right {
+    // tip points RIGHT → (placed at LEFT end of dashed line)
+    border-top:    6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left:   9px solid $teal;
+    opacity: 0.85;
+  }
+
+  &.left {
+    border-top:    6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-right:  9px solid $teal;
+    opacity: 0.85;
+  }
+
+  &.up {
+    // tip points UP ↑ (placed at TOP end of vertical line)
+    border-left:   6px solid transparent;
+    border-right:  6px solid transparent;
+    border-bottom: 9px solid $teal;
+    opacity: 0.85;
+    margin: 0 auto;
+    display: block;
+  }
+
+  &.down {
+    border-left:  6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top:   9px solid $teal;
+    opacity: 0.85;
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+// Cloud box — teal border matching image 1
+.arch-cloud__box {
+  border: 1.5px solid $teal;
+  border-radius: 10px;
+  padding: 16px 14px 10px;
+  background: #fff;
+  flex: 1;
+
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 8px 0 10px;
+    text-align: center;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      font-size: 0.75rem;
+      color: $text-body;
+      padding: 3px 0;
+      line-height: 1.45;
+    }
+  }
+}
+
+// Two upward dashed arrows inside bottom of cloud box
+.arch-cloud__up-arrows {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 15% 2px;
+  margin-top: 6px;
+  border-top: 1px dashed rgba(0,168,181,0.2);
+}
+
+.arch-cloud__up-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.arch-cloud__icon {
+  width: 44px;
+  height: 44px;
+  color: $teal;
+  margin: 0 auto;
+  display: block;
+  svg { width: 100%; height: 100%; }
+}
+
+// ═══════════════════════════════ DATA FLOW ════════════════════
+.arch-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0;
+  overflow-x: auto;
+
+  @media (max-width: 900px) {
+    flex-wrap: wrap;
+  }
+}
+
+.arch-flow__step {
+  @include card;
+  flex: 1;
+  min-width: 110px;
+  max-width: 155px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+
+  @media (max-width: 900px) {
+    min-width: 130px;
+    max-width: 160px;
+  }
+  @media (max-width: 500px) {
+    min-width: 45%;
+    max-width: 48%;
+  }
+}
+
+.arch-flow__num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: $teal;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.arch-flow__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: $text-dark;
+  line-height: 1.2;
+}
+
+.arch-flow__icon {
+  width: 36px;
+  height: 36px;
+  color: $teal;
+  svg { width: 100%; height: 100%; }
+}
+
+.arch-flow__step ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  text-align: left;
+
+  li {
+    font-size: 0.68rem;
+    color: $text-muted;
+    padding: 1px 0;
+    line-height: 1.4;
+
+    &::before {
+      content: '• ';
+      color: $teal;
+    }
+  }
+}
+
+.arch-flow__arrow {
+  @include flex-center;
+  font-size: 1.3rem;
+  color: $teal;
+  font-weight: bold;
+  padding: 0 2px;
+  align-self: center;
+  flex-shrink: 0;
+
+  @media (max-width: 500px) {
+    display: none;
+  }
+}
+
+// Feedback rows
+.arch-feedback {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &.primary .arch-feedback__line {
+      border-top-color: $teal;
+    }
+    &.secondary .arch-feedback__line {
+      border-top-color: $teal-dark;
+      border-top-style: dashed;
+    }
+  }
+
+  &__label {
+    font-size: 0.72rem;
+    color: $text-muted;
+    white-space: nowrap;
+    padding: 3px 8px;
+    border: 1px solid $border-teal;
+    border-radius: 4px;
+    background: rgba(0,168,181,0.06);
+  }
+
+  &__line {
+    flex: 1;
+    border-top: 1.5px solid $teal;
+    margin-right: 16px;
+  }
+}
+
+// ═══════════════════════════════ BOTTOM SECTION ═══════════════
+.arch-bottom {
+  display: flex;
+  gap: 0;
+  background: $bg-section;
+  border-top: 1px solid $border-light;
+  padding: 0;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+  }
+}
+
+.arch-divider-v {
+  width: 1px;
+  background: $border-light;
+  flex-shrink: 0;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    height: 1px;
+  }
+}
+
+// Key Capabilities
+.arch-capabilities {
+  flex: 1;
+  padding: 24px 28px;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: $text-dark;
+    margin: 0 0 14px;
+    text-transform: uppercase;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      color: $teal;
+    }
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: $text-body;
+      line-height: 1.4;
+    }
+  }
+}
+
+.arch-check {
+  color: $green-check;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+// Use Cases
+.arch-usecases {
+  flex: 1;
+  padding: 24px 28px;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: $text-dark;
+    margin: 0 0 14px;
+    text-transform: uppercase;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      color: $teal;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+
+    @media (max-width: 400px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.arch-usecase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: $text-body;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    color: $teal;
+    flex-shrink: 0;
+  }
+}
+
+// ═══════════════════════════════ FOOTER ══════════════════════
+.arch-footer {
+  background: $bg-dark;
+  padding: 16px 28px;
+
+  &__pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: $text-light;
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      stroke: $teal-light;
+    }
+  }
+
+  &__arr {
+    color: $teal-light;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0 2px;
+  }
+}
+
+// ═══════════════════════════════ RESPONSIVE ══════════════════
+@media (max-width: 768px) {
+
+  .arch-hero {
+    padding: 20px 16px;
+  }
+
+  .arch-section {
+    padding: 18px 16px;
+  }
+
+  .arch-trust {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .arch-experts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .arch-gateway {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .arch-capabilities,
+  .arch-usecases {
+    padding: 16px;
+  }
+
+  .arch-footer {
+    padding: 14px 16px;
+
+    &__pipeline {
+      justify-content: flex-start;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .arch-experts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .arch-flow {
+    gap: 6px;
+  }
+
+  .arch-footer__step span {
+    display: none;
+  }
+}

@@ -521,6 +521,13 @@ Reduced verbal repetition and miscommunication during transfer `,
     });
   }
 
+  scrollToSection(sectionId: string): void {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   scrollToContact(): void {
     const contactSection = document.getElementById('contact-us');
     contactSection?.scrollIntoView({ behavior: 'smooth' });
