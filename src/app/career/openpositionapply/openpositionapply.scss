@@ -157,7 +157,7 @@ $bp-lg: 1024px;
   width: 100%;
 
   &:hover {
-    background: darken($color-card-bg, 4%);
+    // background: color.adjust($color-card-bg, $lightness: -4%);
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
 
