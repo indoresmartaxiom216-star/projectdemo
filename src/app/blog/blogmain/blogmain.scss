@@ -1,0 +1,196 @@
+
+
+/* ── ARTICLE WRAPPER ── */
+.article {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 120px 48px 72px;
+}
+
+/* ── DATE ── */
+.article__date {
+  text-align: center;
+  font-size: 12px;
+  
+  color: var(--date-color);
+  letter-spacing: 0.025em;
+  margin-bottom: 11px;
+}
+
+/* ── MAIN TITLE ── */
+.article__title {
+  font-family: var(--serif);
+  font-size:34px;
+  font-weight: 500;
+  line-height: 1.27;
+  color: var(--heading);
+  text-align: center;
+  letter-spacing: -0.015em;
+  margin-bottom: 24px;
+}
+
+/* ── HERO IMAGE ── */
+.article__hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  background: #0b1829;
+}
+
+.article__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── SUMMARY BOX ── */
+.summary {
+  background: var(--summary-bg);
+  border-radius: 5px;
+  margin-bottom: 32px;
+}
+
+.summary__label {
+  
+  font-size: 11px;
+  font-weight: 600;
+  color: #444444;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  margin-bottom: 6px;
+}
+
+.summary__text {
+  
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+/* ── H2 — Section Heading ── */
+h2 {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--heading);
+  line-height: 1.30;
+  letter-spacing: -0.01em;
+  margin: 36px 0 11px;
+}
+
+/* ── H3 — Numbered Subheading ── */
+h3 {
+  font-family: var(--serif);
+  font-size: clamp(15px, 2.5vw, 19px);
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  margin: 32px 0 10px;
+}
+
+/* ── BODY PARAGRAPHS ── */
+p {
+  
+  font-size: 13.5px;
+  line-height: 1.80;
+  color: var(--text);
+  text-align: justify;
+//   margin-bottom: 13px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── CTA BANNER ── */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #ECF4FA;
+  border-radius: 7px;
+  padding: 15px 18px;
+  margin-top: 36px;
+}
+
+.cta__text {
+  
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--cta-muted);
+//   flex: 1 1 160px;
+}
+
+.cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  background: none;
+  color: #1F4282;
+  
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 9px 13px;
+  border-radius: 25px;
+  white-space: nowrap;
+  transition: background 0.18s ease;
+  border: 1px solid #1F4282;
+}
+
+
+
+/* Circle icon inside button */
+.cta__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cta__icon svg {
+  width: 9px;
+  height: 9px;
+  fill: none;
+  stroke: #1F4282;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── RESPONSIVE — Tablet ── */
+@media (max-width: 680px) {
+  .article {
+    padding: 28px 22px 56px;
+  }
+}
+
+/* ── RESPONSIVE — Mobile ── */
+@media (max-width: 440px) {
+  .article {
+    padding: 20px 16px 44px;
+  }
+
+  .cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cta__btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

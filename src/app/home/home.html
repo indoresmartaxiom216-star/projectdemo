@@ -25,10 +25,10 @@
             <a routerLink="/contact" fragment="contact-form" class="btn-slider-cta">
               START THE CONVERSATION &#8599;
             </a>
-            <button class="btn-slider-cta cta-1 ms-1" routerLink="/architecture"  type="button"  style="background: #82B6DB !important;">
+            <!-- <button class="btn-slider-cta cta-1 ms-1" routerLink="/architecture"  type="button"  style="background: #82B6DB !important;">
               UNDERSTAND ARCHITECTURE  &#8599;
               
-            </button>
+            </button> -->
           </div>
         </div>
         
@@ -295,10 +295,10 @@
       <p class="platform-footer-text">
         This integrated approach allows organizations to move beyond monitoring and build systems that can interpret, decide, and act in real time.
       </p>
-      <button class="btn btn-platform-cta" routerLink="/architecture" type="button" (click)="scrollToContact()">
+      <!-- <button class="btn btn-platform-cta" routerLink="/architecture" type="button" (click)="scrollToContact()">
         EXPLORE THE PLATFORM ARCHITECTURE &#8599;
         
-      </button>
+      </button> -->
     </div>
 
   </div>
@@ -477,13 +477,13 @@
   <div class="industries-card-image-wrap">
    
     <div class="industries-card-cta-wrap">
-      <button class="industries-cta-pill-btn" type="button" routerLink="/architecture">
+      <!-- <button class="industries-cta-pill-btn" type="button" routerLink="/architecture">
         UNDERSTAND HOW THE ARCHITECTURE SUPPORTS &#8599;
         <svg width="0" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" />
         </svg>
-      </button>
+      </button> -->
     </div>
   </div>
   </div>
@@ -1058,173 +1058,4 @@
     </div>
   </div>
 </section>
-
-<!-- FAQ Section -->
-<!-- <section class="faq-section" data-testid="faq-section">
-  <div class="container-custom">
-    <div class="faq-container">
-      <div class="faq-header">
-        <h2 class="faq-heading">
-          <span class="faq-heading-black">Frequently Asked</span><br>
-          <span class="faq-heading-blue">Questions</span>
-        </h2>
-      </div>
-
-      <div class="faq-grid">
-        <div class="faq-col" role="list">
-          <div class="faq-card" role="listitem" *ngFor="let item of faqLeftItems; trackBy: trackByFaqId"
-            [class.is-open]="isFaqOpen(item.id)">
-            <button type="button" class="faq-card-btn" (click)="toggleFaq(item.id)"
-              [attr.aria-expanded]="isFaqOpen(item.id)" [attr.aria-controls]="'faq-panel-' + item.id">
-              <span class="faq-question">{{ item.question }}</span>
-              <span class="faq-toggle" aria-hidden="true">{{ isFaqOpen(item.id) ? '−' : '+' }}</span>
-            </button>
-
-            <div class="faq-panel" *ngIf="isFaqOpen(item.id)" [id]="'faq-panel-' + item.id" role="region"
-              [attr.aria-label]="item.question">
-              <p class="faq-answer">{{ item.answer }}</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-col" role="list">
-          <div class="faq-card" role="listitem" *ngFor="let item of faqRightItems; trackBy: trackByFaqId"
-            [class.is-open]="isFaqOpen(item.id)">
-            <button type="button" class="faq-card-btn" (click)="toggleFaq(item.id)"
-              [attr.aria-expanded]="isFaqOpen(item.id)" [attr.aria-controls]="'faq-panel-' + item.id">
-              <span class="faq-question">{{ item.question }}</span>
-              <span class="faq-toggle" aria-hidden="true">{{ isFaqOpen(item.id) ? '−' : '+' }}</span>
-            </button>
-
-            <div class="faq-panel" *ngIf="isFaqOpen(item.id)" [id]="'faq-panel-' + item.id" role="region"
-              [attr.aria-label]="item.question">
-              <p class="faq-answer">{{ item.answer }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-
-<!-- Conversation Section (Below FAQ) -->
-<!-- <section class="conversation-section" data-testid="conversation-section" id="contact-us">
-  <div class="container-custom">
-    <div class="conversation-inner">
-      <div class="row align-items-start">
-        <div class="col-lg-6 col-md-12">
-          <h2 class="conversation-heading">
-            Start With the<br>
-            Right Conversation
-          </h2>
-
-          <p class="conversation-text">
-            Every operation faces different risks and<br>
-            constraints. Effective deployments begin by<br>
-            understanding where decisions slow down and<br>
-            losses occur.
-          </p>
-
-          <p class="conversation-text">
-            If you are exploring how Distributed AI can change<br>
-            operational control, this is the right place to start.
-          </p>
-
-          
-        </div>
-
-        <div class="col-lg-6 col-md-12" data-aos="fade-up"
-        data-aos-anchor-placement="center-center">
-          <form class="conversation-form" data-testid="conversation-form" [formGroup]="conversationForm"
-            (ngSubmit)="onSubmit()" novalidate *ngIf="!isSubmitted">
-            <div class="conversation-field-wrap">
-              <input class="conversation-field" type="text" placeholder="Enter your Name" formControlName="name" />
-            
-              <small class="text-danger" *ngIf="f['name'].touched && f['name'].errors?.['required']">
-                Name is required
-              </small>
-              
-              <small class="text-danger" *ngIf="f['name'].errors?.['minlength']">
-                Minimum 3 characters required
-              </small>
-              
-              <small class="text-danger" *ngIf="f['name'].errors?.['pattern']">
-                Only letters allowed
-              </small>
-            </div>
-
-            <div class="conversation-field-wrap">
-              <input class="conversation-field" type="text" placeholder="Enter your Contact Number" formControlName="contact" />
-            
-              <small class="text-danger" *ngIf="f['contact'].touched && f['contact'].errors?.['required']">
-                Contact number is required
-              </small>
-              
-              <small class="text-danger" *ngIf="f['contact'].errors?.['pattern']">
-                Enter valid 10 digit number
-              </small>
-            </div>
-
-            <div class="conversation-field-wrap">
-              <input class="conversation-field" type="email" placeholder="Enter your Business Email ID" formControlName="email" />
-            
-              <small class="text-danger" *ngIf="f['email'].touched && f['email'].errors?.['required']">
-                Email is required
-              </small>
-              
-              <small class="text-danger" *ngIf="f['email'].errors?.['email']">
-                Enter valid email address
-              </small>
-            </div>
-
-            <div class="conversation-field-wrap">
-              <textarea class="conversation-field conversation-textarea" rows="4" placeholder="Enter your message here"
-                formControlName="message">
-              </textarea>
-            
-              <small class="text-danger" *ngIf="f['message'].touched && f['message'].errors?.['required']">
-                Message is required
-              </small>
-              
-              <small class="text-danger" *ngIf="f['message'].errors?.['minlength']">
-                Minimum 10 characters required
-              </small>
-            </div>
-
-            <button
-              class="conversation-btn"
-              type="submit"
-              data-testid="conversation-btn"
-              [disabled]="isSubmitting"
-              [class.is-loading]="isSubmitting"
-              [attr.aria-busy]="isSubmitting"
-            >
-              <span *ngIf="isSubmitting" class="conversation-btn__spinner" aria-hidden="true"></span>
-              <span>Start the Conversation</span>
-            </button>
-          </form>
-          <div *ngIf="isSubmitted" class=" thank-you-box">
-            <h2>Thank You! 🎉</h2>
-            <p>
-              Your message has been successfully submitted.
-              Our team will get back to you shortly.
-            </p>
-            <button class="conversation-btn" (click)="isSubmitted = false">
-              Submit Another Response
-            </button>
-          </div>
-        </div>
-        
-
-      </div>
-    </div>
-  </div>
-
-
-
-
-
-
-
-</section> -->
 

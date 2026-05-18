@@ -1,1 +1,195 @@
-<p>blogoverview works!</p>
+<!-- section 1 -->
+<section class="ab-hero">
+    <div class="ab-hero__inner">
+        <h1 class="ab-hero__title">Insights at the Edge</h1>
+        <p class="ab-hero__sub">
+            A collection of perspectives, frameworks, and real-world applications around Distributed & Decentralized
+            Edge AI, Sparse Distributed AI (SDAI), and real-time operational intelligence. Built for leaders navigating
+            environments where latency, reliability, coordination, and real-time decisions directly impact operations.
+
+        </p>
+        <!-- <button class="purpose-btn-outline mt-3" style="background: #82B6DB !important; color: white !important;"
+            routerLink="/career/openposition">Explore Open Roles &#8599;</button> -->
+    </div>
+</section>
+
+<!-- section - 2 -->
+<section class="q-product">
+    <div class="container-custom">
+        <div class="q-product__grid">
+            <div class="q-product__media">
+                <img src="../../assets/blog/blog-1.png" class="q-product__img" />
+            </div>
+            <div class="q-product__content">
+                <!-- See What's Changing Box -->
+                <div class="see-what-changing-box">
+                    <span class="see-what-changing-text">12 May 2026</span>
+                </div>
+                <h2 class="q-product__title">
+                    Distributed Edge AI Explained: A Practical Guide for Enterprise Leaders
+                </h2>
+                <p class="q-product__desc">
+                    Understanding how distributed intelligence works across edge, regional, and cloud layers, and why
+                    centralized AI models struggle in operational environments.
+                </p>
+                <button class="btn-slider-cta">Read More &#8599;</button>
+            </div>
+
+
+
+        </div>
+    </div>
+</section>
+
+<!-- section 3 -->
+<section class="decision-section-scale">
+    <div class="container-custom">
+        <div class="decision-scale-wrap">
+
+
+            <!-- Cards Carousel -->
+            <div class="outcomes-carousel-wrap">
+                <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
+                    aria-label="Previous">&#8249;</button>
+
+                <div class="outcomes-track-outer">
+                    <div class="outcomes-track" [style.transform]="'translateX(-' + outcomeSlide * 20 + '%)'">
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-1.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">Edge AI vs Cloud AI: Where Each Belongs in Modern
+                                        Operations</h3>
+                                    <p class="outcome-card-desc">A practical comparison of cloud-led and edge-led AI
+                                        architectures across latency, reliability, scalability, and operational
+                                        responsiveness.
+                                    </p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta" routerLink="/blog/blogmain">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-2.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">Designing Distributed AI Systems for Unreliable
+                                        Networks</h3>
+                                    <p class="outcome-card-desc">How distributed AI systems continue operating across
+                                        remote, bandwidth-constrained, and intermittently connected environments.</p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-3.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">From Reactive Monitoring to Predictive Control in
+                                        Cold Chains</h3>
+                                    <p class="outcome-card-desc">Why cold chain operations are shifting from alerts and
+                                        dashboards toward real-time predictive intervention and autonomous coordination.
+                                    </p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-4.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">How Edge AI Enables Predictive Operations at Scale
+                                    </h3>
+                                    <p class="outcome-card-desc">Exploring how localized intelligence and sparse
+                                        execution help organizations move from monitoring systems to predictive
+                                        operational control.
+                                    </p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-5.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">The Role of Edge Intelligence in Mission-Critical
+                                        Environments</h3>
+                                    <p class="outcome-card-desc">How edge intelligence supports real-time coordination
+                                        across manufacturing, logistics, healthcare, utilities, and safety-critical
+                                        operations.
+                                    </p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+                <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
+                    aria-label="Next">&#8250;</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Purpose Section (Above FAQ) -->
+<section class="purpose-section" data-testid="purpose-section">
+  <div class="purpose-banner">
+    <!-- Decorative wave SVGs -->
+    <svg class="purpose-wave purpose-wave--left" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M-60 150 C 20 80, 80 220, 160 150 S 260 80, 320 150" stroke="rgba(255,255,255,0.08)" stroke-width="60" fill="none"/>
+      <path d="M-80 200 C 0 130, 60 270, 140 200 S 240 130, 300 200" stroke="rgba(255,255,255,0.05)" stroke-width="50" fill="none"/>
+    </svg>
+    <svg class="purpose-wave purpose-wave--right" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M-20 100 C 60 30, 120 170, 200 100 S 300 30, 360 100" stroke="rgba(255,255,255,0.08)" stroke-width="60" fill="none"/>
+      <path d="M0 160 C 80 90, 140 230, 220 160 S 320 90, 380 160" stroke="rgba(255,255,255,0.05)" stroke-width="50" fill="none"/>
+    </svg>
+
+    <div class="purpose-banner-content">
+      <h2 class="purpose-banner-title">Decisions Define Outcomes</h2>
+      <p class="purpose-banner-sub">
+        Operational failures rarely stem from a lack of data; they occur when decisions are delayed.
+QubiSense enables organizations to move from monitoring operations to controlling outcomes, across environments where timing, coordination, and reliability matter most.
+
+      </p>
+      <div class="purpose-banner-cta">
+        
+        <button class="purpose-btn-outline" type="button" routerLink="/contact" fragment="contact-form" data-testid="purpose-btn-architect">
+          SEE HOW THIS APPLIES TO YOU &#8599;
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
