@@ -847,7 +847,7 @@
    PLATFORM SECTION
    ======================================== */
 .platform-section {
-  padding: 40px 0 ;
+  padding: 10px 0 ;
   background: #fff;
 }
 
@@ -994,7 +994,7 @@
    ARCHITECTURE SECTION
    ======================================== */
 .architecture-section {
-  padding: 40px 0;
+  padding: 10px 0;
   background: #fff;
 }
 
@@ -1243,7 +1243,7 @@
    ======================================== */
 
 .core-cap-section {
-  padding: 50px 0px;
+  padding: 10px 0px;
   background-color: var(--bg-white);
 }
 
@@ -1907,7 +1907,7 @@
    MEASURED OUTCOMES SECTION
    ======================================== */
 .decision-section-scale {
-  padding: 70px 0 60px;
+  padding: 20px 0 20px;
   background-color: var(--bg-white);
 }
 
@@ -2052,6 +2052,10 @@
     content: '✓';
     font-size: 11px;
   }
+  @media(max-width:767px){
+    font-size: 10px;
+    padding: 4px 10px;
+  }
 }
 
 .outcome-result {
@@ -2075,7 +2079,7 @@
   line-height: 1.6;
   color: var(--text-gray);
   margin: 0;
-  height: 50px;
+  height: 100px;
 }
 
 /* Arrow Buttons */
@@ -2159,6 +2163,10 @@
   .outcome-card {
     padding: 0;
   }
+   .carousel-arrow {
+  width: 30px !important;
+  height: 38px !important;
+}
 }
 
 .outcomes-cta-arrow {

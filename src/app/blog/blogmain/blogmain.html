@@ -70,18 +70,7 @@
 
     <p>When timing determines outcomes, decision locality matters more than processing scale.</p>
 
-    <!-- CTA Banner 1
-  <div class="cta">
-    <p class="cta__text">Decisions still routed through the cloud?</p>
-    <button class="cta__btn">
-      SEE WHERE LATENCY SLOWS RESPONSE
-      <span class="cta__icon">
-        <svg viewBox="0 0 10 10" aria-hidden="true">
-          <path d="M2 5h6M5 2l3 3-3 3"/>
-        </svg>
-      </span>
-    </button>
-  </div> -->
+ 
 
     <!-- Numbered Section 2 -->
     <h3>2. Cloud AI Plays an Essential Role for Learning, Not Acting</h3>
@@ -201,3 +190,129 @@
 
 
 </article>
+
+<!-- section 3 -->
+<section class="decision-section-scale">
+    <div class="container-custom">
+        <div class="decision-scale-wrap">
+                <div class="card-heading mb-4">
+                    <h4 class="text-center" style="font-size: 30px; font-weight: 500;">Explore Other Blogs</h4>
+                    <p style="text-align: center; font-size: 12px;">Discover more real-world success stories</p>
+                </div>
+
+            <!-- Cards Carousel -->
+            <div class="outcomes-carousel-wrap">
+                <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
+                    aria-label="Previous">&#8249;</button>
+
+                <div class="outcomes-track-outer">
+                    <div class="outcomes-track" [style.transform]="'translateX(-' + outcomeSlide * 20 + '%)'">
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-1.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">Edge AI vs Cloud AI: Where Each Belongs in Modern
+                                        Operations</h3>
+                                    <p class="outcome-card-desc">A practical comparison of cloud-led and edge-led AI
+                                        architectures across latency, reliability, scalability, and operational
+                                        responsiveness.
+                                    </p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta" routerLink="/blog/blogmain">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-2.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">Designing Distributed AI Systems for Unreliable
+                                        Networks</h3>
+                                    <p class="outcome-card-desc">How distributed AI systems continue operating across
+                                        remote, bandwidth-constrained, and intermittently connected environments.</p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-3.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">From Reactive Monitoring to Predictive Control in
+                                        Cold Chains</h3>
+                                    <p class="outcome-card-desc">Why cold chain operations are shifting from alerts and
+                                        dashboards toward real-time predictive intervention and autonomous coordination.
+                                    </p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-4.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">How Edge AI Enables Predictive Operations at Scale
+                                    </h3>
+                                    <p class="outcome-card-desc">Exploring how localized intelligence and sparse
+                                        execution help organizations move from monitoring systems to predictive
+                                        operational control.
+                                    </p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="outcome-card">
+                            <div class="outcome-card-inner">
+                                <div class="outcome-card-img">
+                                    <img src="assets/blog/blogcard-5.png" alt="Manufacturing and Industrial Automation">
+                                </div>
+                                <div class="outcome-card-body">
+                                    <p class="outcome-card-descr">13 May 2026</p>
+                                    <h3 class="outcome-card-title">The Role of Edge Intelligence in Mission-Critical
+                                        Environments</h3>
+                                    <p class="outcome-card-desc">How edge intelligence supports real-time coordination
+                                        across manufacturing, logistics, healthcare, utilities, and safety-critical
+                                        operations.
+                                    </p>
+                                    <div class="outcome-result">
+                                        <button class="btn-slider-cta">read more &#8599;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+                <button class="carousel-arrow carousel-arrow-right" (click)="nextOutcomeSlide()"
+                    aria-label="Next">&#8250;</button>
+            </div>
+        </div>
+    </div>
+</section>

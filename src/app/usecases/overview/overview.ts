@@ -43,7 +43,7 @@ export class Overview implements AfterViewInit{
   private sliderInterval: ReturnType<typeof setInterval> | null = null;
 
   outcomeSlide = 0;
-  totalOutcomeSlides = 5;
+  totalOutcomeSlides = 3;
   activeTab = 0;
 
 
