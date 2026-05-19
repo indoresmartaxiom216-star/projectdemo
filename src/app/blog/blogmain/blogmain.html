@@ -1,311 +1,84 @@
-<article class="article">
+<article class="article" *ngIf="selectedBlog">
 
-    <!-- Date -->
-    <p class="article__date">12 May 2026</p>
+    <p class="article__date">{{ selectedBlog.date }}</p>
 
-    <!-- Title -->
     <h1 class="article__title">
-        Edge AI vs Cloud AI: Six Contexts Where Each
-        Belongs in Modern Operations
+        {{ selectedBlog.title }}
     </h1>
 
-    <!-- Hero Image -->
     <div class="article__hero">
-        <img src="../../assets/blog/blogcard-1.png" alt="Edge AI vs Cloud AI — network nodes visualization" />
+        <img [src]="selectedBlog.image" [alt]="selectedBlog.imageAlt" />
     </div>
 
-    <!-- Summary Box -->
     <div class="summary">
         <p class="summary__label">Summary</p>
         <p class="summary__text">
-            As enterprises pursue real-time, resilient operations, the debate is no longer Edge AI versus Cloud AI. The
-            winning architectures combine both. This article explains where each belongs and why decisions increasingly
-            need to happen at the edge.
+            {{ selectedBlog.summary }}
         </p>
     </div>
 
-    <!-- Section 1 -->
-    <h2>Why the Edge vs Cloud Question Is Being Reframed</h2>
+    <ng-container *ngFor="let section of selectedBlog.introSections">
+        <h2>{{ section.heading }}</h2>
+        <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
+    </ng-container>
 
-    <p>Enterprise operations today are fundamentally different from the environments in which most AI systems were
-        originally designed. Supply chains stretch across geographies. Manufacturing plants operate continuously.
-        Infrastructure assets operate in environments where connectivity is inconsistent, and risks can emerge without
-        warning. Yet operational decision-making often remains centralised. Many organisations still rely on cloud-only
-        systems, periodic analysis, and manual escalation workflows. These models assume stable telemetry, predictable
-        environments, and sufficient time to respond. Real-world operations rarely provide any of these.</p>
+    <ng-container *ngFor="let section of selectedBlog.numberedSections">
+        <h3>{{ section.heading }}</h3>
+        <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
 
-    <p>What follows is credit failure: issues are understood only after impact, compliance gaps surface late, and teams
-        spend more time responding than preventing. This is why the conversation is shifting from Edge AI versus Cloud
-        AI to a more practical question: where should intelligence actually live in modern operations?</p>
+        <div class="cta" *ngIf="section.cta as cta">
+            <p class="cta__text">{{ cta.text }}</p>
+            <button class="cta__btn">
+                {{ cta.buttonText }}
+                <span class="cta__icon">
+                    <svg viewBox="0 0 10 10" aria-hidden="true">
+                        <path d="M2 5h6M5 2l3 3-3 3" />
+                    </svg>
+                </span>
+            </button>
+        </div>
+    </ng-container>
 
-    <!-- Section 2 -->
-    <h2>Edge AI and Cloud AI Serve Different Operational Purposes</h2>
-
-    <p>Edge AI and Cloud AI are often framed as competing approaches. In practice, they solve very different problems.
-    </p>
-
-    <p>Cloud AI excels at aggregation, long-term analysis, model training, simulation, and enterprise-wide coordination.
-        It provides visibility, governance, and strategic insight across systems and locations.</p>
-
-    <p>Edge AI, by contrast, exists to handle immediacy. It processes data near where it is generated and where
-        decisions need to be taken. Instead of sending every signal upstream, intelligence is applied locally, enabling
-        systems to respond as events unfold.</p>
-
-    <p>The distinction is not technical. It is operational.</p>
-
-    <p>To understand why hybrid architectures are becoming the norm, it helps to examine six areas where each approach
-        excels and breaks down.</p>
-
-    <!-- Numbered Section 1 -->
-    <h3>1. Real-Time Decisions Belong Where Latency Is Lowest</h3>
-
-    <p>Latency is not a technical inconvenience in operations. It is a business risk.</p>
-
-    <p>In cloud-centric architectures, signals must travel to centralised systems before action is taken. Even small
-        delays can compound into missed interventions, safety incidents, or service failures. While working with one of
-        our logistics clients, we realised that temperature, location, and handling data were being captured accurately.
-        The problem was that corrective actions arrived after conditions had already crossed critical thresholds. Edge
-        AI addresses this by enabling local inference. Decisions are made close to assets, vehicles, or facilities,
-        without waiting for round-trip trips to centralised platforms.</p>
-
-    <p>When timing determines outcomes, decision locality matters more than processing scale.</p>
-
- 
-
-    <!-- Numbered Section 2 -->
-    <h3>2. Cloud AI Plays an Essential Role for Learning, Not Acting</h3>
-
-    <p>Cloud AI plays an essential role in modern operations, but its strengths lie outside the critical decision path.
-        Centralised platforms are ideal for training models using historical data, identifying long-term trends, running
-        simulations, and coordinating activity across sites. They provide the enterprise-wide intelligence inventory.
-        What they struggle with is action under uncertainty. When connectivity fluctuates or environments change
-        rapidly, cloud-dependent decision-making creates fragility. Modern architectures increasingly separate learning
-        and acting. The cloud learns, orchestrates, and governs. The edge acts. This separation preserves the strengths
-        of Cloud AI without compromising time-sensitive decisions.</p>
-
-    <!-- CTA Banner 2 -->
-    <div class="cta">
-        <p class="cta__text">Decisions still routed through the cloud?</p>
-        <button class="cta__btn">
-            SEE WHERE LATENCY SLOWS RESPONSE
-            <span class="cta__icon">
-                <svg viewBox="0 0 10 10" aria-hidden="true">
-                    <path d="M2 5h6M5 2l3 3-3 3" />
-                </svg>
-            </span>
-        </button>
-    </div>
-
-    <!-- Numbered Section 3 -->
-    <h3>3. Offline and Low-Connectivity Environments Demand Edge Intelligence</h3>
-
-    <p>Many operational environments do not guarantee reliable connectivity. Fleet routes pass through low-coverage
-        zones. Infrastructure assets operate in remote locations. Manufacturing floors and utility sites experience
-        intermittent network disruptions as part of normal operations.
-        In these environments, cloud-only systems force teams into workarounds or delayed responses.
-        Edge AI allows operations to continue functioning independently. Intelligence remains active locally and
-        synchronizes insights once connectivity is restored. Decisions do not pause because networks degrade.
-        <br>
-        This capability is especially critical in logistics, manufacturing, and infrastructure, where continuity is
-        non-negotiable.
-    </p>
-
-    <!-- Numbered Section 4 -->
-    <h3>4. Monitoring Is Not the Same as Managing Outcomes
-    </h3>
-
-    <p>Cloud-based systems are often optimized for monitoring. They collect data, generate dashboards, and raise alerts
-        <br>
-        Alerts alone do not prevent loss. <br>
-        Managing outcomes requires systems that can interpret context, detect anomalies early, and trigger predefined
-        responses without waiting for human intervention or centralized review.
-        When one of our clients approached us after repeated safety incidents, sensors and cameras were already in
-        place. The failure was not in data collection, but in translating live signals into timely operational
-        decisions. Edge AI enables this shift from observation to control by embedding intelligence at the source of
-        signals.
-    </p>
-
-    <!-- CTA Banner 2 -->
-    <div class="cta">
-        <p class="cta__text">Struggling with delayed operational decisions?</p>
-        <button class="cta__btn">
-            Identify where latency creates risk.
-
-            <span class="cta__icon">
-                <svg viewBox="0 0 10 10" aria-hidden="true">
-                    <path d="M2 5h6M5 2l3 3-3 3" />
-                </svg>
-            </span>
-        </button>
-    </div>
-
-    <!-- Numbered Section 5 -->
-    <h3>5. Cloud AI Excels at Coordination Across Distributed Systems</h3>
-
-    <p>While Edge AI handles immediacy, Cloud AI remains indispensable for coordination. Centralized platforms aggregate
-        insights from across edge nodes, retrain models, simulate scenarios, and integrate with enterprise systems such
-        as ERP, WMS, and fleet platforms. They provide governance, auditability, and long-term optimization. <br>
-        In modern architectures, the cloud does not disappear; its role evolves. Rather than sitting in the middle of
-        every decision, cloud AI operates as the coordinating intelligence that aligns distributed actions with
-        enterprise objectives <br>
-        This balance allows organizations to scale intelligence without centralizing risk.
-    </p>
-
-    <!-- Numbered Section 6 -->
-    <h3>6. Hybrid Architectures Reduce Operational Fragility</h3>
-
-    <p>Operations built entirely around centralized decision-making are inherently fragile. Short disruptions can
-        cascade into missed SLAs, safety risks, or compliance exposure. Manual escalation becomes the fallback. Hybrid
-        architectures reduce this fragility by distributing execution while maintaining centralized oversight. Edge AI
-        ensures continuity under pressure. Cloud AI ensures consistency and learning at scale</p>
-
-    <p>This approach reflects operational reality rather than ideal conditions.</p>
-
-
-
-    <h3>Where QubiSense’s Perspective Fits In</h3>
-
-    <p>At QubiSense, our work across logistics, manufacturing, and infrastructure environments consistently reinforces
-        one insight: most operational failures are architectural. By distributing intelligence to the edge while
-        retaining cloud-level coordination, enterprises regain control over when and how decisions are made.
-        Intelligence operates where work happens, supported by centralized systems that provide visibility and
-        governance. This approach allows organizations to move from reactive monitoring to proactive control without
-        replacing existing platforms or disrupting operations.
-    </p>
-    <h3>Choosing Where Intelligence Belongs
-    </h3>
-
-    <p>The future of enterprise AI is not Edge AI replacing Cloud AI. It is clarity about roles.
-        Decisions that are time-sensitive, context-dependent, and operationally critical belong at the edge. Learning,
-        coordination, and optimization belong in the cloud. Enterprises that design with this distinction gain
-        resilience, speed, and control in environments where delay translates directly into loss.
-    </p>
-    <h3>The Strategic Takeaway</h3>
-
-    <p>Edge AI and Cloud AI are not opposing choices. They are complementary layers in a modern AI architecture. As
-        operations become more distributed and unpredictable, enterprises must ensure that decisions are made closer to
-        reality while intelligence remains centralized. The future is hybrid. And in that future, decisions belong at
-        the edge.
-    </p>
-
-
+    <ng-container *ngFor="let section of selectedBlog.closingSections">
+        <h3>{{ section.heading }}</h3>
+        <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
+    </ng-container>
 </article>
 
-<!-- section 3 -->
-<section class="decision-section-scale">
+<section class="decision-section-scale" *ngIf="selectedBlog">
     <div class="container-custom">
         <div class="decision-scale-wrap">
-                <div class="card-heading mb-4">
-                    <h4 class="text-center" style="font-size: 30px; font-weight: 500;">Explore Other Blogs</h4>
-                    <p style="text-align: center; font-size: 12px;">Discover more real-world success stories</p>
-                </div>
+            <div class="card-heading mb-4">
+                <h4 class="text-center" style="font-size: 30px; font-weight: 500;">Explore Other Blogs</h4>
+                <p style="text-align: center; font-size: 12px;">Discover more real-world success stories</p>
+            </div>
 
-            <!-- Cards Carousel -->
             <div class="outcomes-carousel-wrap">
                 <button class="carousel-arrow carousel-arrow-left" (click)="prevOutcomeSlide()"
                     aria-label="Previous">&#8249;</button>
 
                 <div class="outcomes-track-outer">
-                    <div class="outcomes-track" [style.transform]="'translateX(-' + outcomeSlide * 20 + '%)'">
+                    <div class="outcomes-track" [style.width.%]="outcomeTrackWidth"
+                        [style.transform]="'translateX(-' + outcomeSlide * outcomeTranslateStep + '%)'">
 
-                        <div class="outcome-card">
+                        <div class="outcome-card" *ngFor="let blog of relatedBlogs"
+                            [style.flex-basis.%]="outcomeCardBasis" [style.width.%]="outcomeCardBasis">
                             <div class="outcome-card-inner">
                                 <div class="outcome-card-img">
-                                    <img src="assets/blog/blogcard-1.png" alt="Manufacturing and Industrial Automation">
+                                    <img [src]="blog.image" [alt]="blog.imageAlt">
                                 </div>
                                 <div class="outcome-card-body">
-                                    <p class="outcome-card-descr">13 May 2026</p>
-                                    <h3 class="outcome-card-title">Edge AI vs Cloud AI: Where Each Belongs in Modern
-                                        Operations</h3>
-                                    <p class="outcome-card-desc">A practical comparison of cloud-led and edge-led AI
-                                        architectures across latency, reliability, scalability, and operational
-                                        responsiveness.
-                                    </p>
+                                    <p class="outcome-card-descr">{{ blog.date }}</p>
+                                    <h3 class="outcome-card-title">{{ blog.cardTitle }}</h3>
+                                    <p class="outcome-card-desc">{{ blog.description }}</p>
                                     <div class="outcome-result">
-                                        <button class="btn-slider-cta" routerLink="/blog/blogmain">read more &#8599;</button>
+                                        <button class="btn-slider-cta" type="button" (click)="selectBlog(blog)">
+                                            read more &#8599;
+                                        </button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="outcome-card">
-                            <div class="outcome-card-inner">
-                                <div class="outcome-card-img">
-                                    <img src="assets/blog/blogcard-2.png" alt="Manufacturing and Industrial Automation">
-                                </div>
-                                <div class="outcome-card-body">
-                                    <p class="outcome-card-descr">13 May 2026</p>
-                                    <h3 class="outcome-card-title">Designing Distributed AI Systems for Unreliable
-                                        Networks</h3>
-                                    <p class="outcome-card-desc">How distributed AI systems continue operating across
-                                        remote, bandwidth-constrained, and intermittently connected environments.</p>
-                                    <div class="outcome-result">
-                                        <button class="btn-slider-cta">read more &#8599;</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="outcome-card">
-                            <div class="outcome-card-inner">
-                                <div class="outcome-card-img">
-                                    <img src="assets/blog/blogcard-3.png" alt="Manufacturing and Industrial Automation">
-                                </div>
-                                <div class="outcome-card-body">
-                                    <p class="outcome-card-descr">13 May 2026</p>
-                                    <h3 class="outcome-card-title">From Reactive Monitoring to Predictive Control in
-                                        Cold Chains</h3>
-                                    <p class="outcome-card-desc">Why cold chain operations are shifting from alerts and
-                                        dashboards toward real-time predictive intervention and autonomous coordination.
-                                    </p>
-                                    <div class="outcome-result">
-                                        <button class="btn-slider-cta">read more &#8599;</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="outcome-card">
-                            <div class="outcome-card-inner">
-                                <div class="outcome-card-img">
-                                    <img src="assets/blog/blogcard-4.png" alt="Manufacturing and Industrial Automation">
-                                </div>
-                                <div class="outcome-card-body">
-                                    <p class="outcome-card-descr">13 May 2026</p>
-                                    <h3 class="outcome-card-title">How Edge AI Enables Predictive Operations at Scale
-                                    </h3>
-                                    <p class="outcome-card-desc">Exploring how localized intelligence and sparse
-                                        execution help organizations move from monitoring systems to predictive
-                                        operational control.
-                                    </p>
-                                    <div class="outcome-result">
-                                        <button class="btn-slider-cta">read more &#8599;</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="outcome-card">
-                            <div class="outcome-card-inner">
-                                <div class="outcome-card-img">
-                                    <img src="assets/blog/blogcard-5.png" alt="Manufacturing and Industrial Automation">
-                                </div>
-                                <div class="outcome-card-body">
-                                    <p class="outcome-card-descr">13 May 2026</p>
-                                    <h3 class="outcome-card-title">The Role of Edge Intelligence in Mission-Critical
-                                        Environments</h3>
-                                    <p class="outcome-card-desc">How edge intelligence supports real-time coordination
-                                        across manufacturing, logistics, healthcare, utilities, and safety-critical
-                                        operations.
-                                    </p>
-                                    <div class="outcome-result">
-                                        <button class="btn-slider-cta">read more &#8599;</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-
 
                     </div>
                 </div>
