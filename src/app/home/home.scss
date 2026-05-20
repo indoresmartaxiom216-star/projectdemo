@@ -1249,7 +1249,7 @@
 
 .core-cap-header {
   text-align: center;
-  margin-bottom: 52px;
+  margin-bottom: 25px;
 }
 
 .core-cap-title {
@@ -1260,7 +1260,7 @@
   line-height: 1.15;
 
   @media (max-width: 767px) {
-    font-size: 32px;
+    font-size: 30px;
   }
 }
 
@@ -1273,6 +1273,9 @@
   color: #888;
   font-style: italic;
   margin: 0;
+  @media (max-width: 767px) {
+    font-size: 14px;
+  }
 }
 
 /* 3-column grid */
@@ -1753,6 +1756,9 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  @media(max-width:767px){
+    font-size: 28px;
+  }
 }
 
 .control-flow-heading-highlight {
@@ -2605,10 +2611,10 @@
   .platform-heading {
     font-size: 32px;
   }
-
+    // padding: 40px 16px; /* Adjust the top and bottom paddings according to your design requirements */
   /* Results Section */
   .results-section {
-    padding: 60px 0;
+    padding: 20px 0;
   }
 
   .results-left {
@@ -2641,7 +2647,7 @@
   }
 
   .platform-heading {
-    font-size: 36px;
+    font-size: 30px;
   }
 
   .platform-intro {
@@ -2675,11 +2681,11 @@
 
   /* Architecture Section */
   .architecture-section {
-    padding: 60px 0;
+    padding: 10px 0;
   }
 
   .architecture-heading {
-    font-size: 32px;
+    font-size: 30px;
     text-align: center;
   }
 
@@ -2695,7 +2701,7 @@
 
   /* Industries Section */
   .industries-section {
-    padding: 60px 0;
+    padding: 10px 0;
   }
 
   .industries-dark-card {
@@ -2755,7 +2761,7 @@
 
   /* Operational Reality Section */
   .operational-reality-section {
-    padding: 40px 0 0;
+    padding: 20px 0 0;
   }
 
   .operational-reality-layout {
@@ -2906,7 +2912,7 @@
   }
 
   .decision-section-scale {
-    padding: 48px 0;
+    padding: 20px 0;
   }
 
   .outcomes-header {
@@ -2974,7 +2980,7 @@
   }
 
   .platform-section {
-    padding: 40px 0 !important;
+    padding: 20px 0 !important;
   }
 
   .btn-cta {

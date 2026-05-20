@@ -74,7 +74,7 @@
   padding: 40px 0;
   background: #fff;
 
-  @media (max-width: 768px) { padding: 64px 0; }
+  @media (max-width: 768px) { padding: 20px 0; }
 }
 
 .q-product__grid {
@@ -148,7 +148,7 @@
 .q-ce__part {
   padding: 40px 0 60px;
 
-  @media (max-width: 768px) { padding: 60px 0 40px; }
+  @media (max-width: 768px) { padding: 20px 0 ; }
 }
 
 .q-ce__grid {
@@ -211,7 +211,7 @@
     font-style: italic;
   }
 
-  @media (max-width: 768px) { font-size: 0.9rem; }
+  @media (max-width: 768px) { font-size:12px; }
 }
 
 .q-ce__list {
@@ -242,7 +242,7 @@
 .q-ce__enables {
   padding: 10px 0 ;
 
-  @media (max-width: 768px) { padding: 40px 0 60px; }
+  @media (max-width: 768px) { padding: 20px 0 ; }
 }
 
 .q-ce__enables-header {
@@ -328,7 +328,7 @@
   padding: 30px 0;
   background: #ffffff;
 
-  @media (max-width: 768px) { padding: 64px 0; }
+  @media (max-width: 768px) { padding: 24px 0; }
 }
 
 .key-cap__header {
@@ -423,7 +423,7 @@
   padding: 40px 0;
   background: #fff;
 
-  @media (max-width: 768px) { padding: 60px 0; }
+  @media (max-width: 768px) { padding: 20px 0; }
 }
 
 .q-cta__top {
@@ -453,7 +453,7 @@
   line-height: 1.15;
   letter-spacing: -0.5px;
 
-  @media (max-width: 768px) { font-size: 2rem; }
+  @media (max-width: 768px) { font-size: 1.8rem; }
 }
 
 .q-cta__accent {
@@ -465,6 +465,9 @@
   color: #4a4a4a;
   line-height: 1.75;
   font-style: italic;
+  @media (max-width: 767px) {
+    font-size: 16px;
+  }
 }
 
 .q-cta__list {
@@ -491,6 +494,9 @@
       color:  #1f4282a2 ;
       font-weight: 700;
     }
+    @media (max-width: 767px) {
+    font-size: 16px;
+  }
   }
 }
 
@@ -560,7 +566,7 @@
   padding: 20px 0;
   background: #fff;
 
-  @media (max-width: 768px) { padding: 64px 0; }
+  @media (max-width: 768px) { padding: 20px 0; }
 }
 
 .q-matters__card {
@@ -642,12 +648,16 @@
   padding: 40px 0;
   background: #fff;
 
-  @media (max-width: 768px) { padding: 64px 0; }
+  @media (max-width: 768px) { padding: 20px 0; }
 }
 
 .q-different__header {
   text-align: center;
   margin-bottom: 64px;
+  @media (max-width: 767px) {
+  margin-bottom: 25px;
+   
+  }
 }
 
 .q-different__title {
@@ -658,7 +668,7 @@
   letter-spacing: -0.5px;
   margin-bottom: 20px;
 
-  @media (max-width: 768px) { font-size: 2rem; }
+  @media (max-width: 768px) { font-size: 1.8rem; }
 }
 
 .q-different__subtitle {
@@ -706,7 +716,7 @@
   @media (max-width: 768px) { 
     padding: 20px;
     gap: 10px;
-    min-height: 240px;
+    min-height: 200px;
   }
 }
 
@@ -751,12 +761,16 @@
   padding: 15px 0;
   background: #fff;
 
-  @media (max-width: 768px) { padding: 64px 0; }
+  @media (max-width: 768px) { padding: 20px 0; }
 }
 
 .key-offering__header {
   text-align: center;
   margin-bottom: 56px;
+  @media (max-width: 767px) {
+  margin-bottom:25px;
+
+  }
 }
 
 .key-offering__title {
@@ -872,6 +886,8 @@ url(../../assets/q-product-2.png) top / cover no-repeat;
   margin: 0 auto;
   background-position: center;
   background-size: 100% 160%;
+  @media (max-width: 768px) {   padding: 72px 20px 135px;
+ }
 }
 
 .purpose-wave {
@@ -906,6 +922,7 @@ url(../../assets/q-product-2.png) top / cover no-repeat;
   letter-spacing: -0.5px;
   margin: 0 0 10px;
   text-align: center;
+  @media (max-width: 768px) { font-size: 1.8rem; }
 }
 
 .purpose-banner-sub {
@@ -965,6 +982,8 @@ url(../../assets/q-product-2.png) top / cover no-repeat;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
   white-space: nowrap;
+   @media (max-width: 768px) { font-size: 12px; }
+  
 }
 
 .purpose-btn-outline:hover {
