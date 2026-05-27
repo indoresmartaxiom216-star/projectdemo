@@ -56,13 +56,134 @@
 
     <div class="footer-bottom">
       <div class="footer-copyright">
-        &copy; 2026 QubiSense Platforms, Inc. All rights reserved.
+        &copy; 2026 QubiSense, Inc. All rights reserved.
       </div>
       <div class="footer-legal">
         <a  class="footer-legal-link">Privacy Policy</a>
         <a class="footer-legal-link">Terms of Service</a>
-        <a class="footer-legal-link">Cookie Settings</a>
+        <a class="footer-legal-link cookie-settings-btn" (click)="openCookieSettings()">Cookie Settings</a>
       </div>
     </div>
   </div>
 </footer>
+
+<!-- ===== Cookie Consent Banner (first visit) ===== -->
+<div class="cookie-banner" *ngIf="showCookieBanner" role="region" aria-label="Cookie consent">
+  <div class="cookie-banner-inner">
+    <div class="cookie-banner-left">
+      <span class="cookie-banner-icon">🍪</span>
+      <div class="cookie-banner-text">
+        <p class="cookie-banner-title">We use cookies</p>
+        <p class="cookie-banner-desc">
+          We use cookies to enhance your experience, analyze site traffic, and serve personalized content.
+          By clicking <strong>Accept All</strong>, you consent to our use of cookies.
+          <a class="cookie-banner-link" (click)="bannerOpenSettings()">Customize settings</a>
+        </p>
+      </div>
+    </div>
+    <div class="cookie-banner-actions">
+      <button class="cookie-banner-btn reject" (click)="bannerRejectAll()">Reject All</button>
+      <button class="cookie-banner-btn accept" (click)="bannerAcceptAll()">Accept All</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Cookie Settings Modal ===== -->
+<div class="cookie-modal-overlay" *ngIf="showCookieModal" (click)="onOverlayClick($event)">
+  <div class="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title">
+
+    <!-- Header -->
+    <div class="cookie-modal-header">
+      <div class="cookie-modal-title-row">
+        <span class="cookie-modal-icon">🍪</span>
+        <h2 class="cookie-modal-title" id="cookie-modal-title">Cookie Settings</h2>
+      </div>
+      <button class="cookie-modal-close" (click)="closeCookieModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M1 1L17 17M17 1L1 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Description -->
+    <div class="cookie-modal-body">
+      <p class="cookie-modal-desc">
+        We use cookies to enhance your experience on our website. You can choose which categories you'd like to allow below.
+      </p>
+
+      <!-- Cookie Categories -->
+      <div class="cookie-categories">
+
+        <!-- Necessary -->
+        <div class="cookie-category">
+          <div class="cookie-category-info">
+            <div class="cookie-category-header">
+              <span class="cookie-category-name">Necessary Cookies</span>
+              <span class="cookie-badge always-on">Always On</span>
+            </div>
+            <p class="cookie-category-desc">Required for the website to function properly. These cannot be disabled.</p>
+          </div>
+          <div class="cookie-toggle disabled">
+            <div class="toggle-track active">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="cookie-category">
+          <div class="cookie-category-info">
+            <div class="cookie-category-header">
+              <span class="cookie-category-name">Analytics Cookies</span>
+            </div>
+            <p class="cookie-category-desc">Help us understand how visitors interact with our website by collecting anonymous usage data.</p>
+          </div>
+          <div class="cookie-toggle" (click)="cookiePreferences.analytics = !cookiePreferences.analytics">
+            <div class="toggle-track" [class.active]="cookiePreferences.analytics">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marketing -->
+        <div class="cookie-category">
+          <div class="cookie-category-info">
+            <div class="cookie-category-header">
+              <span class="cookie-category-name">Marketing Cookies</span>
+            </div>
+            <p class="cookie-category-desc">Used to deliver personalized advertisements and track campaign effectiveness.</p>
+          </div>
+          <div class="cookie-toggle" (click)="cookiePreferences.marketing = !cookiePreferences.marketing">
+            <div class="toggle-track" [class.active]="cookiePreferences.marketing">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Functional -->
+        <div class="cookie-category">
+          <div class="cookie-category-info">
+            <div class="cookie-category-header">
+              <span class="cookie-category-name">Functional Cookies</span>
+            </div>
+            <p class="cookie-category-desc">Enable enhanced functionality like remembering your preferences and language settings.</p>
+          </div>
+          <div class="cookie-toggle" (click)="cookiePreferences.functional = !cookiePreferences.functional">
+            <div class="toggle-track" [class.active]="cookiePreferences.functional">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="cookie-modal-footer">
+      <button class="cookie-btn reject" (click)="rejectAllCookies()">Reject All</button>
+      <button class="cookie-btn save" (click)="saveCookiePreferences()">Save Preferences</button>
+      <button class="cookie-btn accept" (click)="acceptAllCookies()">Accept All</button>
+    </div>
+
+  </div>
+</div>
